@@ -8,7 +8,7 @@ Tags: bulk edit, bulk editor, prices, bulk edit products, inventory
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 9.2.0
+Stable tag: 9.3.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -293,6 +293,11 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 
 == Changelog ==
 
+= 9.3.0 (03.12.2026) =
+* Fix: Unnecessary and duplicate database queries running on pages outside the Smart Manager dashboard
+* Fix: Smart Manager settings loading on pages outside the Smart Manager dashboard
+* Update: POT file
+
 = 9.2.0 (25.11.2026) =
 * Fix: Advanced Custom Fields (ACF) True / False fields not saving correct values using Bulk Edit (Pro)
 * Fix: Advanced Custom Fields (ACF) True / False fields showing '#bad-value#' instead of a checkbox and not editable using Inline Edit
@@ -354,6 +359,9 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 [Full changelog](https://www.storeapps.org/docs/sm-changelog/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme).
 
 == Upgrade Notice ==
+
+= 9.3.0 =
+Fixes related to Unnecessary and duplicate database queries running on pages outside the Smart Manager dashboard, Smart Manager settings loading on pages outside the Smart Manager dashboard. Recommended upgrade.
 
 = 9.2.0 =
 Fixes related to Advanced Custom Fields (ACF) True / False fields not saving correct values using Bulk Edit (Pro), Advanced Custom Fields (ACF) True / False fields showing '#bad-value#' instead of a checkbox and not editable using Inline Edit, Advanced Search returning no results when searching Advanced Custom Fields (ACF) True / False fields for unchecked values. Recommended upgrade.

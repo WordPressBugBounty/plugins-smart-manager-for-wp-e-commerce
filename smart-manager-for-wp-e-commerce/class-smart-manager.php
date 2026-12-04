@@ -44,6 +44,13 @@ class Smart_Manager {
 		return self::$_instance;
 	}
 
+	/**
+	 * Whether the dashboards' views have already been loaded in this request.
+	 *
+	 * @var bool
+	 */
+	private $are_views_loaded = false;
+
 	public function __construct() {
 		$this->define_constants(); // for defining constants
 		$this->includes(); // for including necessary files
@@ -328,11 +335,14 @@ class Smart_Manager {
 
 	//Function for getting all eligible views
 	public function get_views() {
-
 		if( !( defined('SMPRO') && true === SMPRO ) ) {
 			return;
 		}
-
+		// Load only once per request.
+		if ( $this->are_views_loaded ) {
+			return;
+		}
+		$this->are_views_loaded = true;
 		if( class_exists( 'Smart_Manager_Pro_Views' ) ) {
 			$view_obj = Smart_Manager_Pro_Views::get_instance();
 			if( is_callable( array( $view_obj, 'get_all_accessible_views' ) ) ){
@@ -506,14 +516,12 @@ class Smart_Manager {
 		add_action( 'admin_footer', array( &$this, 'add_plugin_social_links' ) );
 
 		add_action( 'admin_footer', array( $this, 'smart_manager_support_ticket_content' ) );
-		if( 'yes' === Smart_Manager_Settings::get( 'show_manage_with_smart_manager_button' ) ) {
-			add_action( 'admin_footer', array( $this, 'manage_with_smart_manager' ) );
-		}
+		// The setting is checked inside the callback so that it is not read from the DB on every (frontend) request.
+		add_action( 'admin_footer', array( $this, 'manage_with_smart_manager' ) );
 
 		add_action( 'admin_menu', array( $this, 'add_menu_access' ), 9 );
-		if( 'yes' === Smart_Manager_Settings::get( 'show_smart_manager_menu_in_admin_bar' ) ) {
-			add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_menu' ), 99 );
-		}
+		// The setting is checked inside the callback so that it is not read from the DB on every (frontend) request.
+		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_menu' ), 99 );
 
 		if (is_admin() ) {
 			add_action ( 'wp_ajax_sm_update_to_pro', array( $this, 'update_to_pro' ) );
@@ -543,11 +551,46 @@ class Smart_Manager {
 		add_action( 'wp_ajax_sm_book_call_remind_later', array( $this, 'handle_book_call_remind_later' ) );
 		add_action( 'wp_ajax_sa_sm_analytics_optin_action', array( $this, 'handle_analytics_optin_action' ) );
 		add_filter( 'sa_sm_manager_request_handler_allowed_dir_path', array( $this, 'request_handler_allowed_dir_path' ), 10 );
-		if ( ( defined('SMPRO') ) && ( SMPRO === true ) && ( class_exists( 'Smart_Manager_Settings' ) ) && ( is_callable( array( 'Smart_Manager_Settings', 'get' ) ) ) && ( 'yes' === Smart_Manager_Settings::get( 'track_external_product_changes' ) ) && ! class_exists( 'Smart_Manager_Pro_Product_Changes_Tracker' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/classes/class-smart-manager-pro-product-changes-tracker.php' ) ) {
+		// The 'track_external_product_changes' setting is checked lazily inside the tracker's callbacks (not on every request).
+		if ( ( defined('SMPRO') ) && ( SMPRO === true ) && ! class_exists( 'Smart_Manager_Pro_Product_Changes_Tracker' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/classes/class-smart-manager-pro-product-changes-tracker.php' ) ) {
 			require_once 'pro/classes/class-smart-manager-pro-product-changes-tracker.php';
 		}
 		//Add custom body class to Smart Manager dashboard page.
 		add_filter( 'admin_body_class', array( $this, 'add_dashboard_body_class' ) );
+	}
+
+	/**
+	 * Whether the current request needs to know if the WooCommerce HPOS tables exist.
+	 * Needed for Smart Manager screens, AJAX, cron (background processes) and WP-CLI only.
+	 *
+	 * @return boolean
+	 */
+	public static function is_hpos_check_required() {
+		$is_required = ( ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) || ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) || ( defined( 'WP_CLI' ) && WP_CLI ) );
+		if ( empty( $is_required ) && is_admin() && ! empty( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$page        = sanitize_text_field( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			$tab         = ! empty( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+			// 'action-scheduler' (Tools > Scheduled Actions) and WooCommerce > Status > Scheduled Actions can run actions manually in a normal admin request.
+			$is_required = ( 0 === strpos( $page, 'smart-manager' ) || in_array( $page, array( 'sm-storeapps-plugins', 'action-scheduler' ), true ) || ( 'wc-status' === $page && 'action-scheduler' === $tab ) );
+		}
+		return (bool) apply_filters( 'sm_is_hpos_check_required', $is_required );
+	}
+
+	/**
+	 * Checks (once per request) whether the WooCommerce HPOS tables exist and sets self::$sm_is_wc_hpos_tables_exists.
+	 *
+	 * @return boolean
+	 */
+	public static function check_hpos_tables_exists() {
+		static $is_checked = false;
+		if ( $is_checked ) {
+			return ! empty( self::$sm_is_wc_hpos_tables_exists );
+		}
+		$is_checked = true;
+		if ( self::$sm_is_woo79 && function_exists( 'wc_get_container' ) && class_exists( 'Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer' ) && wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer::class )->check_orders_table_exists() ) {
+			self::$sm_is_wc_hpos_tables_exists = true;
+		}
+		return ! empty( self::$sm_is_wc_hpos_tables_exists );
 	}
 
 	// Find latest StoreApps Upgrade file
@@ -601,8 +644,9 @@ class Smart_Manager {
 		self::$sm_is_woo22 = (defined('SM_IS_WOO22')) ? SM_IS_WOO22 : '';
 		self::$sm_is_woo21 = (defined('SM_IS_WOO21')) ? SM_IS_WOO21 : '';
 
-		if( self::$sm_is_woo79 && function_exists( 'wc_get_container' ) && class_exists( 'Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer' ) && wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer::class )->check_orders_table_exists() ){
-			self::$sm_is_wc_hpos_tables_exists = true;
+		// WooCommerce's check_orders_table_exists() runs dbDelta (DESCRIBE/SHOW INDEX on 4 order tables), so do it only where Smart Manager actually uses the result (not on frontend / unrelated admin pages).
+		if ( self::is_hpos_check_required() ) {
+			self::check_hpos_tables_exists();
 		}
 
 		//Code for handling the in app offer
@@ -691,6 +735,11 @@ class Smart_Manager {
 		if ( ! defined('SM_SKU') ) {
 			return $plugin_info;
 		}
+		// Skip the option lookups (DB queries) on every request that reads the update transient when there is nothing to change.
+		$plugin_base_file = plugin_basename( SM_PLUGIN_FILE );
+		if ( empty( $plugin_info ) || ! is_object( $plugin_info ) || empty( $plugin_info->response[ $plugin_base_file ] ) ) {
+			return $plugin_info;
+		}
 
 		$data = get_option( '_storeapps_connector_data', array() );
 		$sm_license_key = !empty($data[SM_SKU]) ? $data[SM_SKU]['license_key'] : '';
@@ -698,7 +747,6 @@ class Smart_Manager {
 		$sm_download_url = $this->get_pro_download_url();
 
 		if ( file_exists((dirname( SM_PLUGIN_FILE )) . '/pro/sm.js') && (empty($sm_license_key) || empty($sm_download_url)) ) {
-			$plugin_base_file = plugin_basename( SM_PLUGIN_FILE );
 
 			$live_version = !empty($data[SM_SKU]['live_version']) ? $data[SM_SKU]['live_version'] : '';
 			$installed_version = !empty($data[SM_SKU]['installed_version']) ? $data[SM_SKU]['installed_version'] : '';
@@ -726,8 +774,12 @@ class Smart_Manager {
 	}
 
 	public function is_pro_available() {
+		// Pro is already installed: no need to look up the download URL (avoids a DB query).
+		if ( file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/assets/js/smart-manager.js' ) ) {
+			return false;
+		}
 		$sm_download_url = $this->get_pro_download_url();
-		if ( ! file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/assets/js/smart-manager.js' ) && ! empty( $sm_download_url ) ) {
+		if ( ! empty( $sm_download_url ) ) {
 			return true;
 		}
 		return false;
@@ -737,9 +789,13 @@ class Smart_Manager {
 	* Function to to handle media links on plugin page
 	*/
 	public function add_plugin_social_links() {
-		$is_pro_available = $this->is_pro_available();
-		if( $is_pro_available === true ) { //request ftp credentials form
-			wp_print_request_filesystem_credentials_modal();
+		global $pagenow;
+		// The FTP credentials modal is needed only on the Plugins page (Pro install/update). Checking it elsewhere reads the connector option (DB query) on every admin page.
+		if ( ! empty( $pagenow ) && 'plugins.php' === $pagenow ) {
+			$is_pro_available = $this->is_pro_available();
+			if( $is_pro_available === true ) { //request ftp credentials form
+				wp_print_request_filesystem_credentials_modal();
+			}
 		}
 
 		?>
@@ -952,7 +1008,7 @@ class Smart_Manager {
 		}
 		$this->get_dashboards();
 		$this->get_taxonomies();
-		$this->get_views();
+		// Views are only consumed while enqueuing the Smart Manager dashboard scripts (see enqueue_admin_scripts()), so they are loaded there instead of on every admin page.
 
 		$plugin = plugin_basename( SM_PLUGIN_FILE );
 		$old_plugin = 'smart-manager/smart-manager.php';
@@ -1075,6 +1131,8 @@ class Smart_Manager {
 		if( !empty( $_GET['landing-page'] ) || !( !empty( $_GET['page'] ) && 'smart-manager' === $_GET['page'] ) ) {
 			return;
 		}
+
+		$this->get_views();
 
 		if ( !wp_script_is( 'jquery' ) ) {
 			wp_enqueue_script( 'jquery' );
@@ -2019,6 +2077,9 @@ class Smart_Manager {
 	}
 
 	function manage_with_smart_manager() {
+		if ( 'yes' !== Smart_Manager_Settings::get( 'show_manage_with_smart_manager_button' ) ) {
+			return;
+		}
 		$current_post_type = get_current_screen()->post_type;
 		$current_screen_id = get_current_screen()->id;
 
@@ -2069,6 +2130,9 @@ class Smart_Manager {
 	 */
 	public function add_admin_bar_menu( $wp_admin_bar = null ) {
 		if ( empty( $wp_admin_bar ) ) {
+			return;
+		}
+		if ( 'yes' !== Smart_Manager_Settings::get( 'show_smart_manager_menu_in_admin_bar' ) ) {
 			return;
 		}
 
@@ -2869,9 +2933,15 @@ class Smart_Manager {
 		if ( empty( $previous_feature_keys ) || ( ! is_array( $previous_feature_keys ) ) ) {
 			return;
 		}
-		// Dismiss previous notices.
+		// Dismiss previous notices (each delete_option() is a DB query, so do it only once per key in a request).
+		static $cleared_keys = array();
 		foreach ( $previous_feature_keys as $old_key ) {
-			delete_option( "sa_sm_hide_" . sanitize_key( $old_key ) . "_notice" );
+			$old_key = sanitize_key( $old_key );
+			if ( isset( $cleared_keys[ $old_key ] ) ) {
+				continue;
+			}
+			$cleared_keys[ $old_key ] = true;
+			delete_option( "sa_sm_hide_" . $old_key . "_notice" );
 		}
 	}
 

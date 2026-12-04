@@ -3,7 +3,7 @@
  * Smart Manager Uninstall class.
  *
  * @since       8.74.0
- * @version     8.74.0
+ * @version     8.75.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +39,19 @@ if ( ! class_exists( 'Smart_Manager_Uninstall' ) ) {
 		 * @return void
 		 */
 		public function __construct() {
-            register_uninstall_hook( SM_PLUGIN_FILE, array( __CLASS__, 'uninstall' ) );
+			// The uninstall hook is NOT registered here: register_uninstall_hook() reads the 'uninstall_plugins' option from the DB, which would happen on every request.
+			// It is registered only once, on activation / DB update (see Smart_Manager_Install::update_930_register_uninstall_hook()). WordPress keeps it saved in the 'uninstall_plugins' option.
+        }
+
+        /**
+         * Register the uninstall hook (stored by WordPress in the 'uninstall_plugins' option).
+         *
+         * @return void
+         */
+        public static function register_hook() {
+            if ( defined( 'SM_PLUGIN_FILE' ) ) {
+                register_uninstall_hook( SM_PLUGIN_FILE, array( __CLASS__, 'uninstall' ) );
+            }
         }
 
         /**

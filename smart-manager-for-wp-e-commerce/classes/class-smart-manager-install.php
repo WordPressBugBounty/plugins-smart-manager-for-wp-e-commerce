@@ -5,6 +5,13 @@ defined( 'ABSPATH' ) || exit;
 class Smart_Manager_Install {
 
 	/**
+	 * Per-request cache of tables already confirmed to exist (avoids repeated SHOW TABLES queries).
+	 *
+	 * @var array
+	 */
+	private static $existing_tables = array();
+
+	/**
 	 * DB updates and callbacks that need to be run per version.
 	 *
 	 * @var array
@@ -60,6 +67,9 @@ class Smart_Manager_Install {
 		),
 		'8.99.0' => array(
 			'update_899_alter_table'
+		),
+		'9.3.0' => array(
+			'update_930_register_uninstall_hook'
 		)
 	);
 
@@ -84,12 +94,15 @@ class Smart_Manager_Install {
 		if ( 'yes' === get_transient( 'sa_sm_installing' ) ) {
 			return;
         }
-        
         // If we made it till here nothing is running yet, lets set the transient now.
         set_transient( 'sa_sm_installing', 'yes', MINUTE_IN_SECONDS * 10 );
 		self::create_tables();
 		self::maybe_update_db_version();
 		delete_transient( 'sa_sm_installing' );
+		// Register the uninstall hook once on activation (not on every request).
+		if ( is_callable( array( 'Smart_Manager_Uninstall', 'register_hook' ) ) ) {
+			Smart_Manager_Uninstall::register_hook();
+		}
 
 		// Redirect to welcome screen
 		if ( ! is_network_admin() && ! isset( $_GET['activate-multi'] ) ) {
@@ -107,7 +120,6 @@ class Smart_Manager_Install {
 		if ( $table_name === $wpdb->get_var( "SHOW TABLES LIKE '$table_name'" ) ) {
 			$wpdb->query( "DROP TABLE IF EXISTS $table_name" );
 		}
-		
 		$wpdb->query( "DELETE FROM {$wpdb->prefix}options WHERE option_name LIKE '_transient_sa_sm_%' OR option_name LIKE '_transient_timeout_sa_sm_%'"); //for deleting post type transients
 	}
 
@@ -150,7 +162,8 @@ class Smart_Manager_Install {
 	 */
 	public static function update_db_version( $version = null ) {
 		if( ! empty( $version ) ) {
-			update_option( 'sa_sm_db_version', $version, 'no' );
+			// Autoloaded, as it is read on every request by needs_db_update() - avoids a separate DB query each time.
+			update_option( 'sa_sm_db_version', $version, true );
 		}
 	}
 
@@ -462,9 +475,17 @@ class Smart_Manager_Install {
 		if ( ( empty( $table_name ) ) ) {
 			return;
 		}
+		// Only a positive result is cached (per request), so a table created later in the same request is still detected.
+		if ( ! empty( self::$existing_tables[ $table_name ] ) ) {
+			return true;
+		}
 		global $wpdb;
 		$table_exists = $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $table_name ) );
-		return ( ( empty( $table_exists ) ) || ( is_wp_error( $table_exists ) ) ) ? false : true;
+		if ( ( empty( $table_exists ) ) || ( is_wp_error( $table_exists ) ) ) {
+			return false;
+		}
+		self::$existing_tables[ $table_name ] = true;
+		return true;
 	}
 
 	/**
@@ -565,6 +586,10 @@ class Smart_Manager_Install {
 				'is_public' => 1,
 			)
 		);
+		// The HPOS tables check is skipped on unrelated requests, so make sure it has been done before using it.
+		if ( is_callable( array( 'Smart_Manager', 'check_hpos_tables_exists' ) ) ) {
+			Smart_Manager::check_hpos_tables_exists();
+		}
 		$views['pending-for-shipping-orders']['params'] = ( empty( Smart_Manager::$sm_is_wc_hpos_tables_exists ) ) ? '{"columns":{"posts_id":{"width":122,"position":1},"posts_post_date_gmt":{"width":199,"position":2},"woocommerce_order_items_shipping_method":{"width":215,"position":3},"postmeta_meta_key__order_total_meta_value__order_total":{"width":136,"position":4},"custom_line_items":{"width":390,"position":5},"postmeta_meta_key__billing_email_meta_value__billing_email":{"width":281,"position":6},"postmeta_meta_key__billing_first_name_meta_value__billing_first_name":{"width":261,"position":7},"postmeta_meta_key__billing_last_name_meta_value__billing_last_name":{"width":224,"position":8},"postmeta_meta_key__billing_address_index_meta_value__billing_address_index":{"width":349,"position":9},"postmeta_meta_key__shipping_address_index_meta_value__shipping_address_index":{"width":372,"position":10},"postmeta_meta_key__payment_method_meta_value__payment_method":{"width":207,"position":11},"postmeta_meta_key__order_currency_meta_value__order_currency":{"width":199,"position":12},"custom_note_for_customer":{"width":250,"position":13}},"sort_params":{"orderby":"ID","order":"DESC","default":true},"search_params":{"isAdvanceSearch":"true","params":[{"condition":"OR","rules":[{"condition":"AND","rules":[{"type":"'.$wpdb->prefix.'posts.post_status","operator":"is","value":"wc-processing"}]}]}]}}' : $views['pending-for-shipping-orders']['params'];
 		// Fetch already existing slugs for predefined Custom Views in a single query.
 		$predefined_custom_views_slugs = array_keys( $views );
@@ -631,6 +656,22 @@ class Smart_Manager_Install {
 		// Check if the 'type' column already exists.
 		if ( true === ( self::check_table_column_exists( $wpdb->prefix . 'sm_tasks', 'type' ) ) ) {
 			$wpdb->query( $wpdb->prepare( "ALTER TABLE {$wpdb->prefix}sm_tasks MODIFY `type` ENUM(%s,%s,%s) NOT NULL COMMENT 'edit functionality type'", 'inline', 'bulk_edit', 'external' ) );
+		}
+	}
+
+	/**
+	 * Register the uninstall hook once and make the DB version option autoloaded (version 9.3.0).
+	 *
+	 * @return void
+	 */
+	public static function update_930_register_uninstall_hook() {
+		// Registers the uninstall hook once (for existing installs on update, and fresh installs), instead of on every request.
+		if ( is_callable( array( 'Smart_Manager_Uninstall', 'register_hook' ) ) ) {
+			Smart_Manager_Uninstall::register_hook();
+		}
+		// Make sure the DB version option is autoloaded (it is read on every request).
+		if ( function_exists( 'wp_set_option_autoload' ) ) {
+			wp_set_option_autoload( 'sa_sm_db_version', true );
 		}
 	}
 

@@ -4,7 +4,7 @@
  *
  * @package common-core/
  * @since       8.77.0
- * @version     8.99.0
+ * @version     9.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -184,9 +184,12 @@ if ( ! class_exists( 'SA_Manager_Background_Updater' ) ) {
 			$this->identifier = self::get_identifier();
 			if ( ! empty( $plugin_data ) && is_array( $plugin_data ) ) {
 				$this->plugin_data = $plugin_data;
-			} else {
+			} elseif ( self::is_background_process_context() ) {
 				$batch_params      = get_option( $this->identifier . '_params', array() );
 				$this->plugin_data = ( ! empty( $batch_params['plugin_data'] ) ) ? $batch_params['plugin_data'] : array();
+			} else {
+				// Plain frontend / unrelated admin request: no background process can run, so skip the DB lookup.
+				$this->plugin_data = array();
 			}
 			$this->action = self::$action_name;
 			// Child classes call this constructor too. Registering again would run every batch action twice.
@@ -202,6 +205,24 @@ if ( ! class_exists( 'SA_Manager_Background_Updater' ) ) {
 			add_filter('cron_schedules', array($this, 'cron_schedules'), 1000); // phpcs:ignore
 			add_filter('action_scheduler_run_schedule', array($this, 'modify_action_scheduler_run_schedule'), 1000); // phpcs:ignore
 			add_action( 'wp_ajax_sa_stop_background_process', array( $this, 'stop_background_process' ) );
+		}
+
+		/**
+		 * Whether the current request can execute/monitor a background process (Action Scheduler runner via cron/AJAX/CLI, or a Smart Manager admin screen).
+		 * On any other request (frontend pages, Media, Plugins, etc.) the stored background process params are not needed,
+		 * so they are not read from the DB.
+		 *
+		 * @return boolean
+		 */
+		public static function is_background_process_context() {
+			if ( ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) || ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+				return true;
+			}
+			if ( ! is_admin() || empty( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				return false;
+			}
+			$page = sanitize_text_field( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			return (bool) apply_filters( 'sa_is_background_process_context', ( 0 === strpos( $page, 'smart-manager' ) || 'sm-storeapps-plugins' === $page ), $page );
 		}
 
 		/**
@@ -922,6 +943,10 @@ if ( ! class_exists( 'SA_Manager_Background_Updater' ) ) {
 		 * @return void
 		 */
 		public function background_heartbeat() {
+			// The heartbeat script is only called from the Smart Manager screens, so skip the DB lookup & script output on other admin pages (Media, Plugins, etc.).
+			if ( ( ! is_admin() ) || ( ! self::is_background_process_context() ) ) {
+				return;
+			}
 			$batch_params                   = get_option( $this->identifier . '_params', array() );
 			$this->plugin_data              = ( ! empty( $batch_params['plugin_data'] ) ) ? $batch_params['plugin_data'] : array();
 			$this->plugin_sku               = ( ! empty( $batch_params['plugin_data']['plugin_sku'] ) ) ? $batch_params['plugin_data']['plugin_sku'] : '';

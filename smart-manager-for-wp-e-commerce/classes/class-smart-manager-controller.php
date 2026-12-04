@@ -163,6 +163,10 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 			if ( defined( 'SMPRO' ) && SMPRO === true && file_exists( SM_PRO_URL . 'classes/class-smart-manager-pro-batch-export.php' ) ) {
 				include_once SM_PRO_URL . 'classes/class-smart-manager-pro-batch-export.php';
 			}
+			// Scheduling housekeeping (Action Scheduler lookups) is only needed while using Smart Manager screens, so skip it on other admin pages (Media, Plugins, etc.).
+			if ( ! $this->is_smart_manager_admin_screen() ) {
+				return;
+			}
 			// Schedule batch export CSV cleanup (available in both lite and pro) - deletes files older than 7 days. Unschedules it if skipped via 'sa_sm_skip_batch_export_cleanup' filter.
 			if ( function_exists( 'as_next_scheduled_action' ) && class_exists( 'Smart_Manager_Pro_Batch_Export' ) && is_callable( array( 'Smart_Manager_Pro_Batch_Export', 'schedule_batch_export_cleanup' ) ) ) {
 				Smart_Manager_Pro_Batch_Export::schedule_batch_export_cleanup();
@@ -173,19 +177,37 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 				as_unschedule_all_actions( 'storeapps_smart_manager_scheduled_export_cleanup' );
 			}
 			// Code for scheduling action for deleting older tasks and export CSV file after x no. of days.
-			if ( defined('SMPRO') && SMPRO === true && function_exists( 'as_has_scheduled_action' ) && function_exists( 'as_next_scheduled_action' ) && ( ! as_has_scheduled_action( 'sm_schedule_tasks_cleanup' ) || ( ( empty( $skip_scheduled_export_cleanup ) ) && ( ! as_next_scheduled_action( 'storeapps_smart_manager_scheduled_export_cleanup' ) ) ) ) && ( file_exists( SM_PRO_URL . 'classes/class-smart-manager-pro-base.php' ) ) && ( file_exists( $this->plugin_path . '/class-smart-manager-base.php' ) ) ) {
+			if ( ! ( defined( 'SMPRO' ) && SMPRO === true && function_exists( 'as_has_scheduled_action' ) && function_exists( 'as_next_scheduled_action' ) ) ) {
+				return;
+			}
+			// Each lookup is a DB query, so do it only once.
+			$is_tasks_cleanup_scheduled = as_has_scheduled_action( 'sm_schedule_tasks_cleanup' );
+			$is_export_cleanup_pending  = ( empty( $skip_scheduled_export_cleanup ) ) && ( ! as_next_scheduled_action( 'storeapps_smart_manager_scheduled_export_cleanup' ) );
+			if ( ( ! $is_tasks_cleanup_scheduled || $is_export_cleanup_pending ) && ( file_exists( SM_PRO_URL . 'classes/class-smart-manager-pro-base.php' ) ) && ( file_exists( $this->plugin_path . '/class-smart-manager-base.php' ) ) ) {
 				include_once SM_PLUGIN_DIR_PATH . '/common-core/classes/class-sa-manager-base.php';
 				include_once SM_PLUGIN_DIR_PATH . '/pro/common-pro/classes/class-sa-manager-pro-base.php';
 				include_once $this->plugin_path . '/class-smart-manager-base.php';
 				include_once SM_PRO_URL . 'classes/class-smart-manager-pro-base.php';
-				if ( ! as_has_scheduled_action( 'sm_schedule_tasks_cleanup' ) && file_exists( SM_PRO_URL . 'classes/class-smart-manager-pro-task.php' ) ) {
+				if ( ! $is_tasks_cleanup_scheduled && file_exists( SM_PRO_URL . 'classes/class-smart-manager-pro-task.php' ) ) {
 					include_once SM_PRO_URL . 'classes/class-smart-manager-pro-task.php';
-					( is_callable( array( 'Smart_Manager_Pro_Task', 'schedule_task_deletion' ) ) ) ? Smart_Manager_Pro_Task::schedule_task_deletion() : '';
+					( is_callable( array( 'Smart_Manager_Pro_Task', 'schedule_task_deletion' ) ) ) ? Smart_Manager_Pro_Task::schedule_task_deletion( false ) : '';
 				}
-				if ( ( empty( $skip_scheduled_export_cleanup ) ) && ( ! as_next_scheduled_action( 'storeapps_smart_manager_scheduled_export_cleanup' ) ) ) {
+				if ( $is_export_cleanup_pending ) {
 					( is_callable( array( 'Smart_Manager_Pro_Base', 'schedule_scheduled_exports_cleanup' ) ) ) ? Smart_Manager_Pro_Base::schedule_scheduled_exports_cleanup() : '';
 				}
 			}
+		}
+
+		/**
+		 * Whether the current admin request is for a Smart Manager screen.
+		 *
+		 * @return boolean
+		 */
+		public function is_smart_manager_admin_screen() {
+			if ( ! is_admin() || empty( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				return false;
+			}
+			return in_array( sanitize_text_field( wp_unslash( $_GET['page'] ) ), array( 'smart-manager', 'smart-manager-settings', 'sm-storeapps-plugins', 'smart-manager-pricing' ), true );
 		}
 
 		/**
@@ -387,11 +409,11 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 			if( ! ( defined('SMPRO') && true === SMPRO ) ) {
 				return;
 			}
-
-			if ( $wpdb->prefix. 'sm_views' !== $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix. 'sm_views' ) ) ) {
+			// Reuse the installer's per-request cached table check (avoids a duplicate SHOW TABLES query).
+			$is_views_table_exists = ( is_callable( array( 'Smart_Manager_Install', 'check_table_exists' ) ) ) ? Smart_Manager_Install::check_table_exists( $wpdb->prefix . 'sm_views' ) : ( $wpdb->prefix . 'sm_views' === $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . 'sm_views' ) ) );
+			if ( empty( $is_views_table_exists ) ) {
 				return;
 			}
-
 			$views = $wpdb->get_results(
 				$wpdb->prepare(
 								"SELECT id,

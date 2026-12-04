@@ -5,7 +5,7 @@
  * @category    Class
  * @author      StoreApps
  * @package     StoreApps
- * @version     1.1.0
+ * @version     1.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -95,8 +95,12 @@ class SA_SM_In_App_Offer {
 		$this->end            = ( ! empty( $args['end'] ) ) ? $args['end'] : '';
 		$this->is_plugin_page = ( ! empty( $args['is_plugin_page'] ) ) ? $args['is_plugin_page'] : false;
 
-		add_action( 'admin_footer', array( $this, 'admin_styles_and_scripts' ) );
-		add_action( 'admin_notices', array( $this, 'in_app_offer' ) );
+		// Register display hooks only on screens where the offer can appear (skips Media Library, Plugins, frontend, etc.).
+		if ( $this->is_eligible_request() ) {
+			add_action( 'admin_footer', array( $this, 'admin_styles_and_scripts' ) );
+			add_action( 'admin_notices', array( $this, 'in_app_offer' ) );
+		}
+		// Must always stay registered: the dismiss AJAX request carries no page/post_type.
 		add_action( 'wp_ajax_' . $this->prefix . '_dismiss_action', array( $this, 'dismiss_action' ) );
 
 	}
@@ -117,26 +121,36 @@ class SA_SM_In_App_Offer {
 	}
 
 	/**
+	 * Cheap, request-based check (no DB access): is this a screen where the offer may appear?
+	 *
+	 * @return boolean
+	 */
+	public function is_eligible_request() {
+		// Offer is only relevant inside wp-admin.
+		if ( ! is_admin() ) {
+			return false;
+		}
+		$current_date = current_time( 'timestamp', true );
+		$start        = strtotime( $this->start );
+		$end          = strtotime( $this->end );
+		if ( ( $current_date < $start ) || ( $current_date > $end ) ) {
+			return false;
+		}
+		$get_post_type = isset( $_GET['post_type'] ) ? sanitize_text_field( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return ( 'product' === $get_post_type || $this->is_plugin_page );
+	}
+
+	/**
 	 * Whether to show or not
 	 *
 	 * @return boolean
 	 */
 	public function is_show() {
-
-		$current_date = current_time( 'timestamp', true );
-		$start        = strtotime( $this->start );
-		$end          = strtotime( $this->end );
-		if ( ( $current_date >= $start ) && ( $current_date <= $end ) ) {
-			$option_value  = get_option( $this->option_name, 'yes' );
-			$get_post_type = isset( $_GET['post_type'] ) ? sanitize_text_field( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-
-			if ( ( 'product' === $get_post_type || $this->is_plugin_page ) && 'yes' === $option_value ) {
-				return true;
-			}
+		// get_option() (DB lookup) is done last, only on eligible screens.
+		if ( ! $this->is_eligible_request() ) {
+			return false;
 		}
-
-		return false;
-
+		return ( 'yes' === get_option( $this->option_name, 'yes' ) );
 	}
 
 	/**
