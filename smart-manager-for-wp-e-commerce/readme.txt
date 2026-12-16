@@ -1,201 +1,287 @@
-﻿=== Smart Manager – WooCommerce Bulk Edit: Products, Orders, Users & More (Spreadsheet) ===
+﻿=== Smart Manager - Advanced WooCommerce Bulk Edit & Inventory Management ===
 
 Contributors: storeapps, niravmehta, tarunparswani, mansi-shah, ratnakardubey, gomathip, abhaypatel01
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=CPTHCDC382KVA
 Author URI: https://www.storeapps.org/woocommerce-plugins/
 Plugin URI: https://www.storeapps.org/product/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme
-Tags: bulk edit, bulk editor, prices, bulk edit products, inventory
+Tags: woocommerce bulk edit, woocommerce inventory management, woocommerce order management, woocommerce product manager, wordpress bulk edit
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 9.3.0
+Stable tag: 9.4.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce Bulk Edit for products, orders, coupons & any WordPress post type – all in one Excel-like spreadsheet. Manage stock & pricing too.
+WooCommerce Advanced Bulk Edit products, orders, & posts in an Excel-like sheet editor. Get advanced WooCommerce stock, pricing, & order management.
 
 == Description ==
 
-**One free editor for your whole WooCommerce store.**
+**Manage and bulk edit WooCommerce products, orders, coupons, posts, users, subscriptions; any WordPress post type and taxonomies (including custom) and custom fields using an Excel-like sheet editor**.
 
-Edit products, variations, prices, stock, orders, coupons, posts, users; any WordPress post type and taxonomies (including custom) and custom fields in one Excel-like spreadsheet inside WordPress. Advanced search finds exactly what you need, so you can fix it in seconds instead of opening screen after screen. When you're ready to change hundreds of records at once, Smart Manager Pro adds bulk edit and batch update.
+Add products, update prices, edit SKUs, change order statuses, manage coupons, edit blog posts - perform hundreds of store operations from one place, instantly.
 
-Trusted by 10,000+ stores. Handles catalogs with 100,000+ records.
+[Smart Manager](https://www.storeapps.org/product/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme) helps you stay in control and scale with ease — whether you manage 100,000+ products or just a small shop.
 
-[Try the live demo →](https://demo.storeapps.org/?demo=sm-woo&utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+> 🧑 **An Essential Plugin for WooCommerce – Smart Manager Exceeds All Expectations!**
+>
+> I wholeheartedly recommend Smart Manager. It is an essential plugin for any WooCommerce user looking to streamline their product management and increase efficiency. With its wide range of features, seamless integration and outstanding performance, Smart Manager has exceeded my expectations and **become an indispensable tool in my online store**. Give it a try and experience the benefits of this amazing plugin for yourself!
+>
+> **– Mio Creativ**
 
-**See how Smart Manager helps you save hours of work:**
+### Why does Smart Manager stand out from other WooCommerce bulk edit plugins?
 
-https://youtu.be/UnOG4sTvjCI
+🎯 Saves you time, prevents costly mistakes and manages your store.
 
----
+🎯 **Eliminates the need for multiple plugins to manage and edit different post types — saving you hundreds of dollars**.
 
-> **"It requires 10 different plugins to do what Smart Manager does with only 1 plugin."**
+🎯 All-in-one plugin for WooCommerce order management, stock management, product management…
+
+🎯 Handles bulk edits of 100,000+ records without breaking a sweat.
+
+🎯 Trusted by over 18,730 WooCommerce stores worldwide.
+
+🎯 Works seamlessly with 50+ popular WooCommerce & WordPress plugins.
+
+🎯 Built by the creators of Smart Coupons and Affiliate for WooCommerce.
+
+> 🧑 **"It requires 10 different plugins to do what Smart Manager does with only 1 plugin."**
 >
 > It is light, sleek, fast and I can manage coupons, users, products, orders, etc.
 >
-> — Nuno Palha
+> **– Nuno Palha**
 
----
+### Powerful and advanced WooCommerce bulk edit plugin
 
-## ✨ Smart Manager Lite – fast, efficient store management (Free)
+https://youtu.be/UnOG4sTvjCI
 
-**Edit WooCommerce products and variations**
+**✅ Spreadsheet interface**
+Excel-like sheet editor, works inside your WordPress dashboard. Simple, clean and super fast for managing any data.
 
-Edit titles, SKUs, descriptions, categories, tags, attributes, tax class and tax status right in the grid. Turn on "Show Variations" and edit variations as easily as simple products. Add new products straight from the spreadsheet, or duplicate selected products, filtered products or your whole catalog in one click.
+**✅ Bulk edit anything**
+Update thousands of records – products, orders, users, coupons or any post type – in a few clicks.
 
-**Edit prices and sale prices**
+**✅ Inline editing**
+Edit fields directly in the spreadsheet interface. No page reloads, no delays – just point, type and save instantly.
 
-Update regular and sale prices directly in the spreadsheet, with every product and variation in view, so you can spot and fix pricing mistakes at a glance.
+**✅ Advanced search & filters**
+Find anything fast with filters by category, SKU, price, date, status, user role, subscription status or any custom field.
 
-**Stock manager and inventory**
+**✅ Duplicate**
+Quickly duplicate selected records based on filters or your entire store. Great for creating product variations.
 
-Update stock quantity, stock status, manage stock and backorders in the grid. See a stock log for each product to know how fast stock moves, and sync stock log data from the Stock Manager for WooCommerce plugin. Export your stock columns to CSV whenever you need them.
+**✅ Delete**
+Delete all or specific records based on filters. Move them to trash or get rid of them forever.
 
-**Edit attributes, categories, tags and SKUs**
+**✅ Export to CSV**
+Export complete or filtered data sets – products, orders, users, posts, product stock log or custom post types – in just one click.
 
-Add or remove attributes, categories and tags, and fix SKUs, without leaving the spreadsheet.
+**✅ Import products**
+Import new products or update existing ones using a CSV file. Perfect for quick catalog updates or migrations.
 
-**Edit WooCommerce orders**
+**✅ Schedule bulk edits**
+Plan and automate future updates for prices, stock or other fields. Great for running promotions or seasonal changes.
 
-Change order status, billing and shipping details, shipping method and currency from one screen. Customers get the usual WooCommerce emails when an order status changes. HPOS compatible.
+**✅ Undo changes**
+Mistake in bulk or inline editing? Instantly roll back edits to keep your store error-free and consistent.
 
-**Edit WooCommerce coupons**
+**✅ WooCommerce HPOS Compatible**
+Works seamlessly with High-Performance Order Storage for better speed and scalability.
 
-Update coupon amounts, types, usage limits and expiry dates, and create new coupons from the grid.
-
-**Edit custom fields and ACF**
-
-Smart Manager detects custom fields added by other plugins automatically, including ACF, Pods and Meta Box, so you can edit them next to your standard fields.
-
-**Edit WordPress posts and pages**
-
-Change titles, images and post status (draft to publish) for posts and pages in the same spreadsheet.
-
-**Find exactly what to edit**
-
-* Simple search across all columns
-* Advanced Search with conditions like contains, is, greater than and less than
-* Search, date and column filters
-* Show, hide and sort columns, and reset to the default view
-
-**Work faster**
-
-* Import products from CSV
-* Add, duplicate, trash and delete records
-* Sticky headers, image previews and a distraction-free mode
-* Works with 50+ popular WooCommerce and WordPress plugins
-
-## 👤 Who uses Smart Manager
-
-* **Store owners and managers:** fix prices, stock, SKUs and product details in minutes instead of days.
-* **Agencies and freelancers:** manage large client catalogs from one spreadsheet.
-* **Marketers:** manage coupons and sale prices for campaigns.
-* **Support teams:** find and update any order without switching admin screens.
-* **Developers:** manage custom fields without building custom admin panels.
-
-## ⭐ Why stores choose Smart Manager
-
-* **One plugin instead of several:** products, variations, stock, orders, coupons, posts and custom fields in one place.
-* **Built for big catalogs:** handles 100,000+ records.
-* **Works with your stack:** 50+ popular WooCommerce and WordPress plugins.
-* **Built by StoreApps,** the team behind Smart Coupons and Affiliate for WooCommerce.
-
-## 🏆 Smart Manager Pro: Edit hundreds of records in bulk
-
-When editing record by record is no longer enough, Smart Manager Pro adds bulk edit, batch update and automation for growing stores.
-
-**Bulk edit and batch update**
-
-* Set to, increase or decrease by an amount or %
-* Append, prepend, search and replace
-* Copy values from another field
-* Run on selected records, all search results or the whole store, across 100,000+ records in the background
-* Unlimited inline edits
-
-**Bulk edit products, prices and stock**
-
-* Bulk edit prices and sale prices by category, attribute or any condition
-* Bulk edit stock and backorders, with color-coded low stock levels
-* Bulk assign, remove or replace attributes, categories and tags
-* Auto-generate SKUs and copy fields from one variation to another
-* Update featured and gallery images inline
-
-**Bulk edit orders, coupons and subscriptions**
-
-* Bulk edit WooCommerce orders and add, remove or copy line items
-* Bulk edit coupons across your whole store
-* Bulk edit WooCommerce Subscriptions; update existing subscriptions when a subscription product's price changes
-* Bulk edit ACF and other custom fields
-
-**Schedule, save and undo**
-
-* Schedule bulk edits to run later
-* Save bulk edit actions and reuse them
-* Undo bulk and inline edits from Edit History
-
-**More data, search and exports**
-
-* Users, media, memberships, bookings, custom post types and taxonomies
-* AND/OR Advanced Search, saved searches and Custom Views
-* Full CSV export of all or filtered records, and scheduled order exports
-* Customer lifetime value, purchase history, PDF invoices and packing slips
-* Role and user-based access to dashboards
-* WPML compatible
-
----
-
-> **"I would happily pay five times for this product!"**
+> 🧑 **There is no comparable solution**
 >
-> What really sold me on this was Bulk Edit. My assistant does not have to do any complex math now… Our repeat sales were up by 19.5%.
+> Smart Manager Pro is a powerful tool for handling large WooCommerce datasets, especially when bulk-deleting data from the SQL database. It stays fully in sync with WooCommerce and stands out for permanently deleting images from the server, database, and media library. With advanced search capabilities and exceptionally fast, helpful support, it's highly recommended for efficient store management.
 >
-> — Jeff Smith
+> **– Felix**
 
----
-
-**$199/year.** [Get Smart Manager Pro →](https://www.storeapps.org/product/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-
-[Full Lite vs Pro comparison →](https://www.storeapps.org/docs/sm-lite-vs-pro/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-
-## 🤝 Works with all your favorite plugins
-
-Advanced Custom Fields (ACF), Pods, Meta Box, WooCommerce Subscriptions, WooCommerce Memberships, WooCommerce Bookings, Product Add-Ons, Cost of Goods, Product Vendors, Smart Coupons, Affiliate for WooCommerce, Yoast SEO, Rank Math, WPML, LifterLMS, Tutor LMS, GiveWP and Germanized for WooCommerce.
-
-## 🤩 Case studies – Real customers, real results!
-
-- [Gold Coast Trading Cards manages 45,000 products without CSV files](https://www.storeapps.org/blog/case-study-how-gold-coast-trading-cards-simplified-managing-45000-products/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [Pacho Keys cut store management time by 90%](https://www.storeapps.org/blog/case-study-how-pachokeys-slashed-store-management-time-with-smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [TOLYMP saves 8+ hours every week on product updates](https://www.storeapps.org/blog/case-study-how-tolymp-saved-8-hours-a-week-in-woocommerce-product-management/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-
----
-
-> **"We updated the Tax class on all products in less than 3 minutes."**
+> 🧑 **Fabulous product – intuitive, practical & a lifesaver**
 >
-> We have over 6000 individual lines on our site and this has saved us huge amounts of time. Bulk edit works flawlessly… If you need to change all of your prices on the entire site by a % or value, you can with a couple of clicks!
+> We wanted to move a client's site from Magento to WooCommerce and update 3000+ products, with oodles and oodles of variations, so the products could be displayed better & more intuitively in WooCommerce. With Smart Manager, we were able to do mass updates and changes.
 >
-> — Kevin Goodchild, Obsolete Electronic Components
+> **– Hughes**
 
----
+[Try Smart Manager Live Demo](https://demo.storeapps.org/?demo=sm-woo&utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
 
-## 📒 How-to guides
+### How different people use Smart Manager
 
-- [Bulk edit sale prices](https://www.storeapps.org/woocommerce-sale-price/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [Bulk edit attributes](https://www.storeapps.org/woocommerce-bulk-edit-attributes/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [Bulk assign product categories](https://www.storeapps.org/woocommerce-product-categories/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [Export orders to CSV](https://www.storeapps.org/woocommerce-export-orders/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
-- [All Smart Manager docs →](https://www.storeapps.org/knowledgebase_category/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+**Store Owners:**
 
-Still evaluating bulk edit plugins?
+* Get a complete overview of products, orders and inventory from one screen
+* Save time on routine tasks and focus more on growing the business
 
-- [The 5 Best WooCommerce Bulk Edit Plugins (2026): A store owner's guide](https://www.storeapps.org/blog/woocommerce-bulk-edit-plugins/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+**Store Managers / Admins:**
 
-## More from StoreApps
+* Bulk edit prices, stock, SKUs and variations in seconds
+* Quickly update order statuses, customer details and shipping info
+* Check who did some particular changes and when
 
-1. [Smart Coupons](https://woocommerce.com/products/smart-coupons/) – gift cards, store credit and coupons.
-2. [Affiliate for WooCommerce](https://woocommerce.com/products/affiliate-for-woocommerce/) – affiliate and referral programs.
-3. [Smart Subscriptions](https://www.storeapps.org/product/smart-subscriptions-for-woocommerce/?utm_source=wprepo&utm_medium=web_ss&utm_campaign=smwp_readme) – simple, Stripe-native subscriptions.
+**Marketers:**
 
-Using Smart Manager? An [honest review](https://wordpress.org/support/plugin/smart-manager-for-wp-e-commerce/reviews/#new-post) helps other store owners decide.
+* Create, update and manage coupons and promotions easily
+* Edit blog posts, landing pages, modify sale prices in bulk before or during campaigns
+
+**Customer Support Teams:**
+
+* Instantly search and modify orders without switching between pages
+* Resolve order or customer issues quickly using in-grid editing
+
+**Developers / Power Users:**
+
+* Manage custom post types and custom fields effortlessly
+* Use Smart Manager as a unified admin tool instead of building custom panels
+
+### ✨ Smart Manager Lite – Fast, efficient store management (Free)
+
+* **Inline edits** – Make up to **three** direct edits at once without saving; get a save prompt after inline changes.
+* **Live preview and infinite scrolling** for smoother navigation.
+* **No restrictions on the post-type fields available**.
+    * **Products** – increase/decrease the sale price and regular price, manage backorders and SKUs, change product descriptions, categories, attributes, tags, tax class, tax status, etc.
+    * **Orders** – change status, billing details, shipping details, currency, etc.
+    * **Coupons** – modify coupon usage, amount, type, expiry date, etc.
+    * **Posts** – title, image, update post status from draft to publish, etc.
+* Edit post types using **search filters, date filters, and column filters**.
+* **Stock log** – see the stock history for each product and identify how quickly it is moving.
+* Sync stock log data from our Stock Manager for WooCommerce plugin into Smart Manager.
+* **Edit product variations for variable products** after clicking on the "Show Variations" button.
+* **Add new products, orders, coupons, and posts directly** using the spreadsheet.
+* **Import products CSV**
+* **Export CSV of stock-related data columns for products**.
+* **Delete/Move to trash** any records with ease.
+* Search using keywords, categories, attributes, or any other field.
+* **Advanced Search** with AND condition, search operators (<, >, =, <=, >=, is, contains, etc.) and drop-down filters. Filter by product category, backorders, manage stock, order status, coupon type, post status, product SKU, product title, term IDs, and a lot more… Example – Search for SKU is WC09 and price >= $600.
+* **Admin Columns** – Show/hide data columns for better usability. Sort data to personalize the dashboard view. For example, sort sale prices in ascending or descending order.
+* Reset the order of the admin columns to the default view.
+* **Automatic customer email notifications** on order status change.
+* Transactional notes auto-added to orders when status updates.
+* **Sticky header** for control while scrolling thousands of records.
+* Image preview for image type fields in the grid for easier identification of your WooCommerce inventory.
+* **Distraction-free mode** when performing store operations.
+
+> 🧑 **Smart Manager makes our day way more productive**
+>
+> We can now change our stock in just 2 clicks instead of hours of work. Also, the support is really quick and helpful!
+>
+> **– Jasper Vandiemen**
+
+### 🏋️ Smart Manager Pro – More powerful and advanced bulk editor for maximum efficiency
+
+* **Bulk edit/batch update** any post type: products (simple, variable, product variations, subscriptions, bundles, grouped products and even custom ones), orders, coupons, subscriptions, bookings, users, media, courses, events, genres, SEO fields, etc.
+* **Unlimited inline editing** of records directly from the grid – including order statuses, coupon expiry dates, featured images and more.
+* **Update single/multiple fields** across multiple records in seconds.
+* Perform operations like append, prepend, increase, decrease and search-replace on fields in bulk.
+* Save and reuse Bulk Edit actions.
+* WooCommerce stock management made simple – update inventory, change prices, **bulk edit based on categories**.
+* Auto generate SKUs for WooCommerce products with empty values during CSV import.
+* **Bulk edit order statuses** (including custom ones), export orders to CSV and filter using advanced conditions.
+* **Scheduled export orders** for better productivity.
+* Copy values between fields or from one record to another.
+* Add/remove/copy product and coupon line items for WooCommerce Orders and Subscriptions.
+* **Assign attributes** of one product to multiple others in bulk.
+* **Save your advanced searches** for reuse. Works across all dashboards.
+* Automatically update existing subscriptions when editing subscription product prices via Bulk Edit.
+* **Undo changes** (inline or bulk) using named Tasks for full control.
+* Log or undo product changes (inventory, price and other product fields) across edits from the admin screen, third-party plugins, or REST API.
+* Permanently delete or trash products/orders/coupons/media with filters and conditions.
+* Advanced search using multiple **AND/OR** conditions for precision filtering.
+* **AI-Powered** Advanced Search for Products dashboard.
+* Create and save **custom views/column sets** to see only what matters to you.
+* **Predefined custom views** for quick editing – Product Stock and Product Price List, Draft Products, Expired Coupons, Unattached Media, Customers and Pending for Shipping Orders.
+* Export filtered data using advanced **CSV export** (by date, search or column filters).
+* **Bulk print PDF invoices** for orders.
+* View **customer LTV** (Lifetime Value), total purchases and last order details.
+* **Manage WordPress user roles** – change roles, passwords, etc.
+* Assign dashboard-specific access to specific user roles or emails.
+* Manage and edit **WordPress custom taxonomies** easily.
+* **WPML compatible**
+
+> 🧑 **A massive time saver…flawless export!**
+>
+> We have over 6000 individual lines on our site and this has saved us huge amounts of time. Bulk edit works flawlessly, which is a massive time saver. If you need to change all of your prices on the entire site by a % or value, you can with a couple of clicks! We updated the Tax class on all products in less than 3 minutes. The CSV export tool actually works unlike some I have tried, with all 6000 odd lines neatly exported in one attempt. No missing or corrupt data.
+>
+> **– Kevin Goodchild, Obsolete Electronic Components**
+
+> 🧑 **I would happily pay five times for this product!**
+>
+> What really sold me on this was Bulk Edit. My assistant does not have to do any complex math now (earlier, I always feared she would make a mistake)! With Smart Manager, she has more free time at hand, hence I asked her to set up autoresponder emails for our customers. The response was phenomenal. Our repeat sales were up by 19.5%.
+>
+> **– Jeff Smith**
+
+### Compatibility with other WordPress plugins
+
+Manage, view, filter, and edit custom fields of top WooCommerce & WordPress plugins. **Smart Manager** automatically recognizes all custom fields added by other plugins.
+
+* Advanced Custom Fields (ACF)
+* [WooCommerce Subscriptions](http://automattic.pxf.io/5gN9zb)
+* [Affiliate For WooCommerce](https://woocommerce.com/products/affiliate-for-woocommerce/)
+* [WooCommerce Smart Coupons](https://woocommerce.com/products/smart-coupons/)
+* [WooCommerce Memberships](http://automattic.pxf.io/3e1N1A)
+* [WooCommerce Bookings](http://automattic.pxf.io/badoo6)
+* [WooCommerce Product Add-Ons](https://automattic.pxf.io/oqd99Y)
+* [WooCommerce Cost of Goods](https://automattic.pxf.io/5gJ9Y3)
+* [Min/Max Quantities](https://automattic.pxf.io/zNdLne)
+* Min and Max Quantity for WooCommerce
+* WooCommerce Minimum and Maximum Quantity
+* [Customer Email Verification](https://automattic.pxf.io/3e1DmX)
+* Yoast SEO
+* WordPress SEO Plugin – Rank Math
+* Germanized for WooCommerce
+* LifterLMS
+* TutorLMS
+* ShopEngine
+* [WooCommerce Dropshipping](https://automattic.pxf.io/B0LZRx)
+* [WooCommerce Product Vendors](https://automattic.pxf.io/LXkb4o)
+* [Orderable](https://stellarwp.pxf.io/c/3616375/1287872/9639)
+* [GiveWP](https://stellarwp.pxf.io/c/3616375/1287837/9639)
+* File Uploads Addon for WooCommerce
+* Pods – Custom Content Types and Fields
+* Meta Box
+* WPML
+
+The plugin is also GDPR-ready – usage tracking is optional and off by default, and no data is sent unless you opt in. See Privacy & Usage Tracking below.
+
+> 🧑 **This software is indispensable!**
+>
+> It is possible to operate in bulk on anything: categories, attributes, tags, moving products from one category to another… We had a problem and support walked us through the resolution, even creating a software update to test the resolution. In 20 years of working on the web, I have never found an assistance that does not abandon you and does not attribute the problem to other causes.
+>
+> **– Lolopo**
+
+[Get Smart Manager Pro](https://www.storeapps.org/product/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+
+### Case studies – Real customers, real results!
+
+* [Gold Coast Trading Cards manages 45,000 products without CSV files](https://www.storeapps.org/blog/case-study-how-gold-coast-trading-cards-simplified-managing-45000-products/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Pacho Keys cut store management time by 90%](https://www.storeapps.org/blog/case-study-how-pachokeys-slashed-store-management-time-with-smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [TOLYMP saves 8+ hours every week on product updates](https://www.storeapps.org/blog/case-study-how-tolymp-saved-8-hours-a-week-in-woocommerce-product-management/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+
+### Best Smart Manager use cases
+
+* [Bulk edit attributes](https://www.storeapps.org/woocommerce-bulk-edit-attributes/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Advanced orders export to CSV](https://www.storeapps.org/woocommerce-export-orders/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Delete all products](https://www.storeapps.org/woocommerce-delete-all-products/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Find products, orders, subscriptions by SKU](https://www.storeapps.org/woocommerce-search-by-sku/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Bulk edit sale price](https://www.storeapps.org/woocommerce-sale-price/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* [Bulk assign or remove product categories and sub-categories](https://www.storeapps.org/woocommerce-product-categories/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* Bulk edit WordPress posts and pages
+* Export customers and users
+
+[View more...](https://www.storeapps.org/category/guides/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+
+Still evaluating bulk edit plugins? Read [The 5 Best WooCommerce Bulk Edit Plugins (2026): A store owner's guide](https://www.storeapps.org/blog/woocommerce-bulk-edit-plugins/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme).
+
+**Smart Manager Pro Demo, Documentation, and other links...**
+
+* [Smart Manager Detailed Documentation](https://www.storeapps.org/knowledgebase_category/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+* Compatible with the latest version of [WooCommerce](https://wordpress.org/plugins/woocommerce/)
+* Questions? [Contact us](https://www.storeapps.org/support/contact-us/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
+
+**StoreApps' other Pro plugins**
+
+1. [Smart Subscriptions](https://www.storeapps.org/product/smart-subscriptions-for-woocommerce/?utm_source=wprepo&utm_medium=web_ss&utm_campaign=smwp_readme) - Launch and manage recurring products in just a few clicks.
+2. [Smart Rental & Booking](https://www.storeapps.org/product/smart-rental-and-booking-for-woocommerce/?utm_source=wprepo&utm_medium=web_srb&utm_campaign=smwp_readme) - Manage every rental from one dashboard, without spreadsheets.
+3. [WooCommerce Bulk Variations Manager](https://www.storeapps.org/product/bulk-variations-manager/?utm_source=wprepo&utm_medium=web_bvm&utm_campaign=smwp_readme) - Create & set prices for thousands of product variations at once.
+
+**Spread the love**
+
+Liked Smart Manager? Please consider leaving [five-stars](https://wordpress.org/support/plugin/smart-manager-for-wp-e-commerce/reviews/) for the plugin. It helps fellow website owners benefit from it!
 
 Security issues: please report via the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb391-884c-41c9-8f84-e0e334baa3d4).
 
@@ -267,6 +353,14 @@ Yes, with Smart Manager Pro, from Edit History. Keep a backup before large chang
 
 Mostly no. You edit directly in the grid. Product CSV import and stock column export are free; Pro exports all or filtered records.
 
+= Can I import data? =
+
+Yes. You can import WooCommerce products data into Smart Manager from a CSV file.
+
+= Which browser to choose for best performance? =
+
+Smart Manager works best in Chrome and Firefox. It is not compatible with Internet Explorer.
+
 = Is it compatible with HPOS? =
 
 Yes. Smart Manager works with WooCommerce High-Performance Order Storage.
@@ -279,8 +373,6 @@ Yes. Smart Manager is GDPR-ready. Usage tracking is optional and turned off by d
 
 Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb391-884c-41c9-8f84-e0e334baa3d4).
 
----
-
 == Screenshots ==
 
 1. Advanced Search – find the exact products, orders or coupons to edit.
@@ -289,9 +381,22 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 4. Cost savings - how much money Smart Manager will save you compared to other bulk edit plugins.
 5. Time savings table - how much time Smart Manager will save you compared to mundane store operations.
 
----
-
 == Changelog ==
+
+= 9.4.0 (15.12.2026) =
+* New: WordPress 7.2 compatible
+* New: WooCommerce 11.3.2 compatible
+* Fix: Default values of new records added from the grid not getting saved
+* Fix: Success message showing the wrong number of updated records after adding new records from the grid
+* Fix: Deleting users in the Users dashboard not using the standard WordPress user deletion process (Pro)
+* Fix: Administrators and the currently logged-in user could be deleted in the Users dashboard (Pro)
+* Fix: Missing permission check when deleting users in the Users dashboard (Pro)
+* Fix: Advanced Search remaining active after switching to the History dashboard (Pro)
+* Fix: Bulk Edit on 'All Items In Store' also changing products in other WPML languages (Pro)
+* Fix: Editing categories of a WPML translated product also changing the categories of its other translations (Pro)
+* Update: WooCommerce Orders and Subscriptions dashboard columns now refresh automatically when switching between HPOS and legacy order storage
+* Update: Faster dashboard loading with fewer database queries and autoloaded options
+* Update: POT file
 
 = 9.3.0 (03.12.2026) =
 * Fix: Unnecessary and duplicate database queries running on pages outside the Smart Manager dashboard
@@ -360,20 +465,5 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 
 == Upgrade Notice ==
 
-= 9.3.0 =
-Fixes related to Unnecessary and duplicate database queries running on pages outside the Smart Manager dashboard, Smart Manager settings loading on pages outside the Smart Manager dashboard. Recommended upgrade.
-
-= 9.2.0 =
-Fixes related to Advanced Custom Fields (ACF) True / False fields not saving correct values using Bulk Edit (Pro), Advanced Custom Fields (ACF) True / False fields showing '#bad-value#' instead of a checkbox and not editable using Inline Edit, Advanced Search returning no results when searching Advanced Custom Fields (ACF) True / False fields for unchecked values. Recommended upgrade.
-
-= 9.1.0 =
-WordPress 7.1.5 compatible, WooCommerce 11.3.1 compatible. Recommended upgrade.
-
-= 9.0.0 =
-WooCommerce 11.2.2 compatible. Recommended upgrade.
-
-= 8.99.0 =
-WordPress 7.1.4 compatible, WooCommerce 11.2.1 compatible, PHP 8.5 compatible, Fixes related to Bulk Edit running very slowly when updating prices of product variations on large stores (Pro), Bulk Edit, Export CSV and other background processes getting stuck or failing on large stores (Pro), Interrupted background processes repeating records that were already processed (Pro), Stop option not cancelling all queued background actions (Pro), Undo data being saved multiple times for the same record in some cases during Bulk Edit (Pro), Daily cleanup of old Export CSV files failing (Pro), Stock log import check for the Stock Manager for WooCommerce plugin running database queries on every page load in admin and on the frontend, Advanced Search and other panels not opening after clicking the 'View' action in the grid, Large background processes not continuing after reaching server limits, Updates related to Easy access to the default view from the Custom Views dashboard (Pro), Minimum required versions are now WordPress 6.9 and PHP 7.2, Action Scheduler library to 4.2.0. Recommended upgrade.
-
-= 8.98.0 =
-WordPress 7.1.2 compatible, WooCommerce 11.1.2 compatible, Fixes related to CSV export file failing to download automatically when exporting more than 50 records (Pro), Privilege escalation vulnerability via SQL Injection in Access Privilege Settings [Thanks to Wordfence team] (Pro). Recommended upgrade.
+= 9.4.0 =
+Fixes default values not saving for new records, the wrong updated records count, user deletion safety checks, WPML Bulk Edit and category issues, and Advanced Search staying active in History. Also faster dashboard loading. Recommended upgrade.

@@ -64,9 +64,10 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 			//Filter for setting the wp_editor default tab
 			add_filter( 'wp_default_editor', array(&$this,'sm_wp_default_editor'),10, 1 );
 
-			// Code for resetting the 'Shop_Order' and 'Shop_Subscription' col models on WC setting update
-			add_action( 'woocommerce_update_options_advanced_custom_data_stores', array( &$this, 'migrate_wc_orders_subscriptions_col_model' ) );
-			add_action( 'woocommerce_update_options_advanced_features', array( &$this, 'migrate_wc_orders_subscriptions_col_model' ) );
+			// Reset the 'Shop_Order' and 'Shop_Subscription' col models (and convert saved views) when the WC order storage is switched: on WC settings save, and on admin_init to also catch a switch made while the plugin was inactive or via WP-CLI.
+			add_action( 'woocommerce_update_options_advanced_custom_data_stores', array( &$this, 'reset_orders_col_model_on_hpos_switch' ) );
+			add_action( 'woocommerce_update_options_advanced_features', array( &$this, 'reset_orders_col_model_on_hpos_switch' ) );
+			add_action( 'admin_init', array( &$this, 'reset_orders_col_model_on_hpos_switch' ) );
 			add_filter( 'sa_common_module_available', array( $this, 'is_common_module_available' ), 10, 2 );
 		}
 
@@ -362,6 +363,113 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 		}
 
 		/**
+		 * Reset the 'Shop_Order' and 'Shop_Subscription' column models (store-level transient and every user's saved columns)
+		 * when the WC order storage is switched between HPOS and non-HPOS, so the default columns of the active storage are shown.
+		 * Saved views (Pro) are converted to the active storage. On first run (previous mode unknown) only the col models
+		 * that still belong to the other storage are cleared, i.e. sites already stuck after a switch.
+		 */
+		public function reset_orders_col_model_on_hpos_switch() {
+			global $wpdb;
+			if ( ! class_exists( 'Automattic\WooCommerce\Utilities\OrderUtil' ) ) {
+				return;
+			}
+			$is_hpos  = Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+			$prev_val = get_option( 'sa_sm_orders_hpos_enabled' );
+			if ( ( $is_hpos ? 'yes' : 'no' ) === $prev_val ) {
+				return;
+			}
+			update_option( 'sa_sm_orders_hpos_enabled', ( $is_hpos ? 'yes' : 'no' ), false );
+			foreach ( array( 'shop_order', 'shop_subscription' ) as $dashboard_key ) {
+				if ( false !== $prev_val ) { // Switched: reset for all users.
+					delete_transient( 'sa_sm_' . $dashboard_key );
+					delete_metadata( 'user', 0, 'sa_sm_' . $dashboard_key, '', true );
+					continue;
+				}
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT umeta_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", 'sa_sm_' . $dashboard_key ), ARRAY_A );
+				foreach ( (array) $rows as $row ) {
+					if ( self::is_other_storage_col_model( maybe_unserialize( $row['meta_value'] ), $is_hpos ) ) {
+						delete_metadata_by_mid( 'user', $row['umeta_id'] );
+						delete_transient( 'sa_sm_' . $dashboard_key );
+					}
+				}
+			}
+			$this->migrate_orders_views( $is_hpos );
+		}
+
+		/**
+		 * Whether a column model still holds columns of the storage that is NOT active
+		 * (HPOS columns are prefixed 'wc_orders_', non-HPOS ones 'posts_').
+		 *
+		 * @param mixed   $col_model Column model (array with 'columns').
+		 * @param boolean $is_hpos   Whether HPOS is the active storage.
+		 * @return boolean
+		 */
+		private static function is_other_storage_col_model( $col_model = array(), $is_hpos = false ) {
+			if ( ! is_array( $col_model ) || empty( $col_model['columns'] ) || ! is_array( $col_model['columns'] ) ) {
+				return false;
+			}
+			$prefix = ( $is_hpos ) ? 'posts_' : 'wc_orders_';
+			foreach ( array_keys( $col_model['columns'] ) as $col ) {
+				if ( 0 === strpos( $col, $prefix ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Load the 'Smart_Manager_Shop_Order' class if not already loaded.
+		 *
+		 * @return boolean True if its 'migrate_col_model' is callable.
+		 */
+		private function load_shop_order_class() {
+			if ( ! class_exists( 'Smart_Manager_Shop_Order' ) && file_exists( $this->plugin_path . '/class-smart-manager-shop-order.php' ) ) {
+				if ( ! class_exists( 'SA_Manager_Base' ) && file_exists( $this->plugin_path . '/../common-core/classes/class-sa-manager-base.php' ) ) {
+					include_once $this->plugin_path . '/../common-core/classes/class-sa-manager-base.php';
+				}
+				if ( ! class_exists( 'Smart_Manager_Base' ) && file_exists( $this->plugin_path . '/class-smart-manager-base.php' ) ) {
+					include_once $this->plugin_path . '/class-smart-manager-base.php';
+				}
+				include_once $this->plugin_path . '/class-smart-manager-shop-order.php';
+			}
+			return is_callable( array( 'Smart_Manager_Shop_Order', 'migrate_col_model' ) );
+		}
+
+		/**
+		 * Convert saved Orders/Subscriptions views and saved searches (Pro) to the active storage: columns that still belong
+		 * to the other storage, and advanced search rules. Anything already in the active storage is left as is, so this is safe to run repeatedly.
+		 *
+		 * @param boolean $is_hpos Whether HPOS is the active storage.
+		 */
+		private function migrate_orders_views( $is_hpos = false ) {
+			global $wpdb;
+			if ( ! ( defined( 'SMPRO' ) && true === SMPRO ) || ! $this->load_shop_order_class() ) {
+				return;
+			}
+			$table = $wpdb->prefix . 'sm_views';
+			if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
+				return;
+			}
+			$views = $wpdb->get_results( $wpdb->prepare( "SELECT id, params FROM {$table} WHERE post_type IN ( %s, %s )", 'shop_order', 'shop_subscription' ), ARRAY_A );
+			foreach ( (array) $views as $view ) {
+				$params = json_decode( $view['params'], true );
+				if ( empty( $params ) || ! is_array( $params ) ) {
+					continue;
+				}
+				$updated_params = $params;
+				if ( self::is_other_storage_col_model( $params, $is_hpos ) ) {
+					$updated_params = Smart_Manager_Shop_Order::migrate_col_model( $params );
+				}
+				if ( ! empty( $updated_params['search_params'] ) && is_array( $updated_params['search_params'] ) ) { // Saved searches and search-only views have no columns, only search rules.
+					$updated_params['search_params'] = Smart_Manager_Shop_Order::migrate_search_params( $updated_params['search_params'] );
+				}
+				if ( ! empty( $updated_params ) && $updated_params !== $params ) {
+					$wpdb->update( $table, array( 'params' => wp_json_encode( $updated_params ) ), array( 'id' => $view['id'] ) );
+				}
+			}
+		}
+
+		/**
 		 * Function to re-generate the column model for 'Shop_Order' and 'Shop_Subscription' on WC settings update.
 		 */
 		public function migrate_wc_orders_subscriptions_col_model() {
@@ -381,17 +489,7 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 				return;
 			}
 
-			if( ! class_exists( 'Smart_Manager_Shop_Order' ) && file_exists( $this->plugin_path . '/class-smart-manager-shop-order.php' ) ){
-				if (! class_exists('SA_Manager_Base') && file_exists($this->plugin_path . '/../common-core/classes/class-sa-manager-base.php')) {
-					include_once $this->plugin_path . '/../common-core/classes/class-sa-manager-base.php';
-				}
-				if( ! class_exists( 'Smart_Manager_Base' ) && file_exists( $this->plugin_path . '/class-smart-manager-base.php' ) ){
-					include_once $this->plugin_path . '/class-smart-manager-base.php';
-				}
-				include_once $this->plugin_path . '/class-smart-manager-shop-order.php';
-			}
-
-			if( ! is_callable( array( 'Smart_Manager_Shop_Order', 'migrate_col_model' ) ) ){
+			if( ! $this->load_shop_order_class() ){
 				return;
 			}
 

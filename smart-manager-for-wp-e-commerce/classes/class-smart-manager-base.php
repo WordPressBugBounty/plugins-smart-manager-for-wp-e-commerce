@@ -290,13 +290,37 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 		 */
 		public function port_store_model_old_structure( $store_model_and_old_model_transient = array() ) {
 			global $current_user;
-			//Check if upgrading from old mapping
+			// The checks below run even when there is no cached model (nothing to migrate then), so the dashboard still gets recorded as migrated.
+			$this->maybe_migrate_hpos_813();
+
+			// Dashboard already migrated (or fresh install): skip all legacy `_sm_update_*` lookups.
+			if ( is_callable( array( 'Smart_Manager_Install', 'is_dashboard_migrated' ) ) ) {
+				Smart_Manager_Install::maybe_fix_autoload();
+				if ( true === Smart_Manager_Install::is_dashboard_migrated( $this->dashboard_key ) ) {
+					return $store_model_and_old_model_transient;
+				}
+				// Existing site: `_sm_update_8590_user` proves all site-wide legacy migrations ran (recorded once, then their flags are removed).
+				if ( true === Smart_Manager_Install::is_globals_done() || false !== get_option( '_sm_update_8590_user' ) ) {
+					Smart_Manager_Install::mark_globals_done();
+					// Every dashboard-specific migration after 8.59 only resets the cached model, which `920` also does.
+					if ( false === get_option( '_sm_update_920_' . $this->dashboard_key ) ) {
+						delete_transient( 'sa_sm_' . $this->dashboard_key );
+						delete_transient( 'sa_sm_' . $this->dashboard_key . '_tasks' );
+						$store_model_and_old_model_transient['store_model_transient'] = false;
+					}
+					Smart_Manager_Install::mark_dashboard_migrated( $this->dashboard_key );
+					return $store_model_and_old_model_transient;
+				}
+			}
+
+			// Check if upgrading from old mapping.
 			$store_model_transient = $store_model_and_old_model_transient['store_model_transient'];
 			if ( false === $store_model_transient ) {
 				return $store_model_and_old_model_transient;
 			}
 			global $wpdb;
 			$old_col_model = $store_model_and_old_model_transient['old_col_model'];
+
 			if ( empty( $store_model_transient['columns'][0]['data'] ) ||
 			false === get_option( '_sm_update_414' ) ||
 			false === get_option( '_sm_update_419' . '_' . $this->dashboard_key ) ) {
@@ -382,85 +406,6 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 
 				delete_transient( 'sa_sm_' . $this->dashboard_key );
 				update_option( '_sm_update_415', 1, 'no' );
-			}
-			if ( false === get_option( '_sm_update_425' ) ) { // Code for handling mapping changes in v4.2.5
-				if ( $this->dashboard_key == 'product' ) {
-					foreach ( $store_model_transient['columns'] as $key => $col ) {
-						if ( ! empty( $col['data'] ) && $col['data'] == 'custom_product_attributes' ) {
-							$store_model_transient['columns'][ $key ]['allow_showhide'] = true;
-							$store_model_transient['columns'][ $key ]['exportable']    = true;
-						}
-
-						if ( ! empty( $col['data'] ) && $col['data'] == 'postmeta_meta_key__product_attributes_meta_value__product_attributes' ) {
-							$store_model_transient['columns'][ $key ]['hidden']        = true;
-							$store_model_transient['columns'][ $key ]['allow_showhide'] = false;
-							$store_model_transient['columns'][ $key ]['exportable']    = false;
-						}
-					}
-					delete_transient( 'sa_sm_' . $this->dashboard_key );
-					update_option( '_sm_update_425', 1, 'no' );
-				}
-			}
-			if ( false === get_option( '_sm_update_426' ) ) { // Code for handling mapping changes in v4.2.6
-				if ( $this->dashboard_key == 'shop_subscription' ) {
-					delete_transient( 'sa_sm_' . $this->dashboard_key );
-					update_option( '_sm_update_426', 1, 'no' );
-				}
-			}
-			if ( false === get_option( '_sm_update_427' ) ) { // Code for handling mapping changes in v4.2.7
-				if ( $this->dashboard_key != 'user' ) {
-					foreach ( $store_model_transient['columns'] as $key => $col ) {
-						if ( ! empty( $col['col_name'] ) && $col['col_name'] == 'post_status' && empty( $col['colorCodes'] ) ) {
-							if ( $this->dashboard_key == 'shop_order' ) {
-								$color_codes = array(
-									'green'  => array( 'wc-completed', 'wc-processing' ),
-									'red'    => array( 'wc-cancelled', 'wc-failed', 'wc-refunded' ),
-									'orange' => array( 'wc-on-hold', 'wc-pending' ),
-								);
-							} elseif ( $this->dashboard_key == 'shop_subscription' ) {
-								$color_codes = array(
-									'green'  => array( 'wc-active' ),
-									'red'    => array( 'wc-expired', 'wc-cancelled' ),
-									'orange' => array( 'wc-on-hold', 'wc-pending' ),
-									'blue'   => array( 'wc-switched', 'wc-pending-cancel' ),
-								);
-							} else {
-								$color_codes = array();
-							}
-
-							$store_model_transient['columns'][ $key ]['colorCodes'] = $color_codes;
-
-							delete_transient( 'sa_sm_' . $this->dashboard_key );
-							update_option( '_sm_update_427', 1, 'no' );
-						}
-
-						if (
-							$this->dashboard_key == 'product' &&
-							! empty( $col['col_name'] ) &&
-							in_array( $col['col_name'], array( '_stock_status', '_backorders' ), true ) &&
-							empty( $col['colorCodes'] )
-						) {
-							if ( $col['col_name'] == '_stock_status' ) {
-								$color_codes = array(
-									'green' => array( 'instock' ),
-									'red'   => array( 'outofstock' ),
-									'blue'  => array( 'onbackorder' ),
-								);
-							} else {
-								$color_codes = array(
-									'green' => array( 'yes', 'notify' ),
-									'red'   => array( 'no' ),
-									'blue'  => array(),
-								);
-							}
-
-							$store_model_transient['columns'][ $key ]['colorCodes'] = $color_codes;
-
-							delete_transient( 'sa_sm_' . $this->dashboard_key );
-							update_option( '_sm_update_427', 1, 'no' );
-						}
-					}
-				}
 			}
 			if ( false === get_option( '_sm_update_4210' . '_' . $this->dashboard_key ) ) { // Code for handling mapping changes in v4.2.10
 				if ( $this->dashboard_key == 'shop_order' ) {
@@ -633,17 +578,6 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				$store_model_transient = false;
 				update_option( '_sm_update_880' . '_' . $this->dashboard_key, 1, 'no' );
 			}
-			if (
-				! empty( Smart_Manager::$sm_is_woo79 ) &&
-				! empty( Smart_Manager::$sm_is_wc_hpos_tables_exists ) &&
-				false === get_option( '_sm_update_813_hpos_migrate' ) &&
-				! empty( $GLOBALS['smart_manager_controller'] ) &&
-				$GLOBALS['smart_manager_controller'] instanceof Smart_Manager_Controller &&
-				is_callable( array( $GLOBALS['smart_manager_controller'], 'migrate_wc_orders_subscriptions_col_model' ) )
-			) {
-				$GLOBALS['smart_manager_controller']->migrate_wc_orders_subscriptions_col_model();
-				update_option( '_sm_update_813_hpos_migrate', 1, 'no' );
-			}
 			if ( false === get_option( '_sm_update_8150_user' ) ) {
 				delete_transient( 'sa_sm_user' );
 				$store_model_transient = false;
@@ -766,9 +700,36 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				$store_model_transient = false;
 				update_option( '_sm_update_920_' . $this->dashboard_key, 1, 'no' );
 			}
+			if ( is_callable( array( 'Smart_Manager_Install', 'mark_dashboard_migrated' ) ) ) {
+				Smart_Manager_Install::mark_dashboard_migrated( $this->dashboard_key );
+			}
 			$store_model_and_old_model_transient['store_model_transient'] = $store_model_transient;
 			$store_model_and_old_model_transient['old_col_model'] = $old_col_model;
 			return $store_model_and_old_model_transient;
+		}
+
+		/**
+		 * One-time HPOS column model migration (site level, tracked in the `sa_sm_migrations` option).
+		 *
+		 * @return void
+		 */
+		private function maybe_migrate_hpos_813() {
+			if ( empty( Smart_Manager::$sm_is_woo79 ) || empty( Smart_Manager::$sm_is_wc_hpos_tables_exists ) ) {
+				return;
+			}
+			if ( false === is_callable( array( 'Smart_Manager_Install', 'is_hpos_813_done' ) ) || true === Smart_Manager_Install::is_hpos_813_done() ) {
+				return;
+			}
+			if ( false !== get_option( '_sm_update_813_hpos_migrate' ) ) { // Already ran on an older version.
+				Smart_Manager_Install::mark_hpos_813_done();
+				return;
+			}
+			$controller = ( empty( $GLOBALS['smart_manager_controller'] ) ) ? null : $GLOBALS['smart_manager_controller'];
+			if ( false === ( $controller instanceof Smart_Manager_Controller ) || false === is_callable( array( $controller, 'migrate_wc_orders_subscriptions_col_model' ) ) ) {
+				return;
+			}
+			$controller->migrate_wc_orders_subscriptions_col_model();
+			Smart_Manager_Install::mark_hpos_813_done();
 		}
 
 		/**
@@ -1989,6 +1950,8 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 								$insert_post = 1; //Flag for determining whether post has been inserted
 								$edited_data[$id] =  $edited_row;
 							} else {
+								// Not saved, so don't count it in the 'records updated' message.
+								unset( $edited_data[ $temp_id ] );
 								continue;
 							}
 
@@ -2258,6 +2221,9 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				);
 				$resp['sm_inline_update_count'] = $sm_inline_update_count;
 				$resp['modal_message'] = $modal_message;
+				// For the Lite Save Success pop-up.
+				$resp['records_updated'] = sizeof( $edited_data );
+				$resp['time_saved']      = ( ! empty( $time_saved_details['time_saved'] ) ) ?$time_saved_details['time_saved'] : 0;
 			} else {
 				$resp['msg'] = sprintf(
 					/* translators: %1$d: number of updated record %2$s: record update message */
@@ -2282,26 +2248,15 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			if( ! empty( $default_process ) ){
 				$deleter = apply_filters( 'sm_deleter', null, array( 'source' => $this ) );
 
-				$is_callable = false;
-				if ( ! empty( $deleter ) ) {
-					if ( ! empty( $deleter['callable'] ) ) {
-						if ( is_array( $deleter['callable'] ) ) {
-							if ( is_callable( $deleter['callable'] ) ) {
-								$is_callable = true;
-							}
-						} elseif ( is_string( $deleter['callable'] ) ) {
-							if ( function_exists( $deleter['callable'] ) ) {
-								$is_callable = true;
-							}
-						}
-					}
-					if ( ! empty( $deleter['delete_ids'] ) ) {
-						$delete_ids = $deleter['delete_ids'];
-					}
+				$is_callable = ( ! empty( $deleter['callback'] ) && is_callable( $deleter['callback'] ) );
+
+				// Deleter can narrow down the IDs (even to none, e.g. when all of them are protected).
+				if ( isset( $deleter['delete_ids'] ) && is_array( $deleter['delete_ids'] ) ) {
+					$delete_ids = $deleter['delete_ids'];
 				}
 
-				foreach ( $delete_ids as $delete_id ) {
-					( $is_callable ) ? call_user_func_array( $deleter['callback'], array( intval( $delete_id ) ) ) : wp_trash_post( intval( $delete_id ) );
+				foreach ( (array) $delete_ids as $delete_id ) {
+					( $is_callable ) ? call_user_func( $deleter['callback'], intval( $delete_id ) ) : wp_trash_post( intval( $delete_id ) );
 				}
 			}
 

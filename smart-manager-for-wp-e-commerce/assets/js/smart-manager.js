@@ -1981,9 +1981,9 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 					}
 
 					window.smart_manager.addRecords_count++;
-					window.smart_manager.hot.setDataAtRowProp(row, idKey, 'sm_temp_' + window.smart_manager.addRecords_count);
-
-					let val = '',
+					// Set the temporary ID and the default values in one call, so every default value is saved under the new row's temporary ID (not under 'null').
+					let rowChanges = [[row, idKey, 'sm_temp_' + window.smart_manager.addRecords_count]],
+						val = '',
 						colObj = {};
 
 					for (let key in window.smart_manager.currentColModel) {
@@ -2003,10 +2003,11 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 									}
 								}
 
-								window.smart_manager.hot.setDataAtRowProp(row, colObj.data, val);
+								rowChanges.push([row, colObj.data, val]);
 							}
 						}
 					}
+					window.smart_manager.hot.setDataAtRowProp(rowChanges);
 					row++;
 					amount--;
 				}
@@ -2028,6 +2029,11 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 					if ((row < 0 && prop == 0) || (oldValue == newValue && String(oldValue).length == String(newValue).length)) {
 						return;
 					}
+					let id = window.smart_manager.hot.getDataAtRowProp(row, idKey);
+					// A row without an ID can't be saved, so don't track its change (it would be saved under 'null' and counted as an extra record).
+					if ((undefined === id) || (null === id) || ('' === id)) {
+						return;
+					}
 
 					if (window.smart_manager.modifiedRows.indexOf(row) == -1) {
 						// To prevent updating more than 3 records by dragging the columns.
@@ -2041,7 +2047,6 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 					if (typeof (colIndex) == 'number') {
 						col = window.smart_manager.hot.getCellMeta(row, colIndex);
 					}
-					let id = window.smart_manager.hot.getDataAtRowProp(row, idKey);
 
 					if ((oldValue != newValue || String(oldValue).length != String(newValue).length) && prop != idKey && colTypesDisabledHiglight.indexOf(col.type) == -1) { //for inline edit
 
@@ -2826,7 +2831,14 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 				if (window.smart_manager.sm_beta_pro == 0) {
 					if (typeof (window.smart_manager.modifiedRows) != 'undefined') {
 						if (window.smart_manager.modifiedRows.length >= window.smart_manager.sm_updated_successful) {
-							alert(_x('For editing more records upgrade to Pro', 'notification', 'smart-manager-for-wp-e-commerce'));
+							// Only for a locked row: read-only cells of the edited rows are dimmed too.
+							let coords = (window.smart_manager.hot) ? window.smart_manager.hot.getCoords(this) : null;
+							if ((coords) && (window.smart_manager.modifiedRows.indexOf(coords.row) !== -1)) {
+								return;
+							}
+							if (!(("function" === typeof (window.smart_manager.showInlineLimitUpsellModal)) && (window.smart_manager.showInlineLimitUpsellModal()))) {
+								alert(_x('For editing more records upgrade to Pro', 'notification', 'smart-manager-for-wp-e-commerce'));
+							}
 						}
 					}
 				}
@@ -3078,11 +3090,7 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 			.off('click', ".sm_scheduled_bulk_edits").on('click', ".sm_scheduled_bulk_edits", function (e) {
 				window.open(window.smart_manager.scheduledActionAdminUrl, '_blank');
 			})
-			.off('click', ".sm_man_hours_watch_video").on('click', ".sm_man_hours_watch_video", function (e) {
-				e.preventDefault();
-				window.smart_manager.showBulkEditUpsellModal();
-			})
-
+			
 			.off('mouseover', '.sm_gallery_image > img').on('mouseover', '.sm_gallery_image > img', function (e) {
 
 				let params = {
@@ -3610,7 +3618,9 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 				if (('undefined' !== typeof (window.smart_manager.sm_beta_pro) && 1 != window.smart_manager.sm_beta_pro) &&
 					(response.hasOwnProperty('modal_message') && response.modal_message.trim() !== '') &&
 					sm_beta_params.hasOwnProperty('manHoursData') && ('success' === title)) {
-					window.smart_manager.showManHoursSaved({ message: response.modal_message, title: msg });
+					if (!(("function" === typeof (window.smart_manager.showSaveSuccessUpsellModal)) && (window.smart_manager.showSaveSuccessUpsellModal(response)))) {
+						window.smart_manager.showManHoursSaved({ message: response.modal_message, title: msg });
+					}
 				} else {
 					window.smart_manager.notification = { message: msg }
 					if ('success' === title) {
@@ -5768,6 +5778,21 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 	// Function to show the Bulk Edit Pro upsell modal with video in lite version.
 	SmartManager.prototype.showBulkEditUpsellModal = function() {
 		try{
+			// Outside the StoreApps sitewide offer, show the Bulk Edit pop-up with the Lite offer (src/views/LiteUpsellModal.js).
+			if ((typeof sm_beta_params === 'undefined') || (!sm_beta_params.isSAOfferVisible)) {
+				// After the 2nd time in a browser session, leave out the video clip.
+				let views = (parseInt(sessionStorage.getItem('sm_bulk_edit_upsell_views'), 10) || 0) + 1;
+				sessionStorage.setItem('sm_bulk_edit_upsell_views', views);
+				// With Select all, count the saved records plus the new rows that are not saved yet (their ID starts with 'sm_temp_'), as all of them are ticked.
+				let unsavedNewRows = ((window.smart_manager.selectAll) && (window.smart_manager.hot)) ? (window.smart_manager.hot.getDataAtProp(window.smart_manager.getKeyID()) || []).filter((id) => String(id).startsWith('sm_temp_')).length : 0;
+				window.smart_manager.liteUpsell = {
+					type: 'bulk_edit',
+					rows: (window.smart_manager.selectAll) ? ((parseInt(window.smart_manager.totalRecords, 10) || 0) + unsavedNewRows) : window.smart_manager.selectedRows.length,
+					compact: (views > 2)
+				};
+				m.redraw();
+				return;
+			}
 			/* translators: %s is a link to documentation on how to use bulk edit */
 			let description = sprintf(_x('Bulk Edit lets you update multiple fields for selected items or for your entire store at once. See the %s doc for the steps or watch the video below.', 'modal description', 'smart-manager-for-wp-e-commerce'), '<a href="https://www.storeapps.org/docs/sm-how-to-use-batch-update/?utm_source=sm&utm_medium=in_app&utm_campaign=view_docs" target="_blank">' + _x('how to do bulk edit', 'modal description', 'smart-manager-for-wp-e-commerce') + '</a>');
 			let discount = ((typeof sm_beta_params !== 'undefined') && sm_beta_params.isSAOfferVisible) ? '35%' : '25%';
@@ -5784,6 +5809,46 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 		}
 		catch(e){
 			SaErrorHandler.log('Exception occurred in showBulkEditUpsellModal:: ', e)
+		}
+	}
+	// Function to show the Save Success pop-up with the Lite offer after an inline edit is saved (src/views/LiteUpsellModal.js).
+	// Returns false during the StoreApps sitewide offer, so the caller shows the man-hrs saved message instead.
+	SmartManager.prototype.showSaveSuccessUpsellModal = function(response = {}) {
+		try{
+			if (((typeof sm_beta_params !== 'undefined') && (sm_beta_params.isSAOfferVisible)) || (!response) || (!response.records_updated)) {
+				return false;
+			}
+			window.smart_manager.liteUpsell = {
+				type: 'save_success',
+				records: response.records_updated,
+				minsSaved: response.time_saved
+			};
+			m.redraw();
+			return true;
+		}
+		catch(e){
+			SaErrorHandler.log('Exception occurred in showSaveSuccessUpsellModal:: ', e)
+			return false;
+		}
+	}
+	// Function to show the Inline Edit Limit pop-up with the Lite offer when a locked row is clicked after the Lite row limit (src/views/LiteUpsellModal.js).
+	// Returns false during the StoreApps sitewide offer, so the caller shows the old alert instead.
+	SmartManager.prototype.showInlineLimitUpsellModal = function() {
+		try{
+			if ((typeof sm_beta_params !== 'undefined') && (sm_beta_params.isSAOfferVisible)) {
+				return false;
+			}
+			window.smart_manager.liteUpsell = {
+				type: 'inline_limit',
+				rows: window.smart_manager.modifiedRows.length,
+				limit: window.smart_manager.sm_updated_successful
+			};
+			m.redraw();
+			return true;
+		}
+		catch(e){
+			SaErrorHandler.log('Exception occurred in showInlineLimitUpsellModal:: ', e)
+			return false;
 		}
 	}
 	// Function to show man-hrs saved message, post inline-update in lite version

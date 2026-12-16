@@ -2,35 +2,40 @@
 # This file is distributed under the GNU General Public License v2.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Smart Manager – WooCommerce Bulk Edit: Products, Orders, Users & More (Spreadsheet) 9.3.0\n"
+"Project-Id-Version: Smart Manager - Advanced WooCommerce Bulk Edit & Inventory Management 9.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smart-manager-for-wp-e-commerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T06:06:41+00:00\n"
+"POT-Creation-Date: 2026-12-15T12:29:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.9.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smart-manager-for-wp-e-commerce\n"
 
 #. Plugin Name of the plugin
-msgid "Smart Manager – WooCommerce Bulk Edit: Products, Orders, Users & More (Spreadsheet)"
+#: smart-manager.php
+msgid "Smart Manager - Advanced WooCommerce Bulk Edit & Inventory Management"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: smart-manager.php
 msgid "https://www.storeapps.org/product/smart-manager/"
 msgstr ""
 
 #. Description of the plugin
+#: smart-manager.php
 msgid "<strong>Pro Version Installed</strong>. The #1 tool for WooCommerce inventory management, stock management, bulk edit, export, delete, duplicate...from one place using an Excel-like sheet editor."
 msgstr ""
 
 #. Author of the plugin
+#: smart-manager.php
 msgid "StoreApps"
 msgstr ""
 
 #. Author URI of the plugin
+#: smart-manager.php
 msgid "https://www.storeapps.org/"
 msgstr ""
 
@@ -47,499 +52,649 @@ msgstr ""
 msgid "LifterLMS Coupons"
 msgstr ""
 
-#: class-smart-manager.php:917
+#: class-smart-manager.php:932
+msgid "Dashboard"
+msgstr ""
+
+#: class-smart-manager.php:935
 msgid "<span class=\"sm_pricing_icon\"> 🔥 </span> Go Pro"
 msgstr ""
 
-#: class-smart-manager.php:920
+#: class-smart-manager.php:938
 msgid "Docs & Support"
 msgstr ""
 
-#: class-smart-manager.php:926
+#: class-smart-manager.php:944
 msgid "StoreApps Marketplace"
 msgstr ""
 
-#: class-smart-manager.php:1033
+#: class-smart-manager.php:1051
 msgid "You can continue working. Please wait before running bulk actions or export."
 msgstr ""
 
-#: class-smart-manager.php:1413
+#: class-smart-manager.php:1412
 msgid "This functionality has been disabled. Please contact store administrator for enabling the same."
 msgstr ""
 
-#: class-smart-manager.php:1417
+#: class-smart-manager.php:1416
 msgctxt "Column edit disable message"
 msgid "This column edit has been disabled. Please contact store administrator for enabling the same."
 msgstr ""
 
-#: class-smart-manager.php:1855
+#: class-smart-manager.php:1858
 msgid "An upgrade for Smart Manager Pro"
 msgstr ""
 
-#: class-smart-manager.php:1855
+#: class-smart-manager.php:1858
 msgid "is available."
 msgstr ""
 
-#: class-smart-manager.php:1855
+#: class-smart-manager.php:1858
 msgid "Click to upgrade."
 msgstr ""
 
-#: class-smart-manager.php:1975
+#: class-smart-manager.php:1972
 msgctxt "footer button"
 msgid "Visit StoreApps"
 msgstr ""
 
-#: class-smart-manager.php:1985
+#: class-smart-manager.php:1982
 msgctxt "footer button"
 msgid "Get Help & Feedback"
 msgstr ""
 
-#: class-smart-manager.php:1995
+#: class-smart-manager.php:1992
 msgctxt "footer button"
 msgid "Have Pro? Activate it"
 msgstr ""
 
-#: class-smart-manager.php:2005
+#: class-smart-manager.php:2002
 msgctxt "footer button"
 msgid "Book a Call"
 msgstr ""
 
-#: class-smart-manager.php:2014
+#: class-smart-manager.php:2011
 msgctxt "footer button"
 msgid "Rate Us"
 msgstr ""
 
-#: class-smart-manager.php:2030
+#: class-smart-manager.php:2027
 msgid "A required Smart Manager file is missing. Can't continue. "
 msgstr ""
 
-#: class-smart-manager.php:2045
+#: class-smart-manager.php:2042
 msgid "Error:"
 msgstr ""
 
-#: class-smart-manager.php:2106
+#: class-smart-manager.php:2103
 msgid "Auto-updates are not available for this plugin."
 msgstr ""
 
-#: class-smart-manager.php:2167
-#: class-smart-manager.php:2176
+#: class-smart-manager.php:2164
+#: class-smart-manager.php:2173
 msgctxt "WooCommerce post type label"
 msgid "WooCommerce - "
 msgstr ""
 
-#: class-smart-manager.php:2202
+#: class-smart-manager.php:2199
 msgctxt "go pro link title"
 msgid "Go Pro"
 msgstr ""
 
-#: class-smart-manager.php:2202
+#: class-smart-manager.php:2199
 msgctxt "go pro link"
 msgid "Go Pro"
 msgstr ""
 
-#: class-smart-manager.php:2203
+#: class-smart-manager.php:2200
 msgctxt "activate pro link"
 msgid "Activate it"
 msgstr ""
 
 #. translators: %1\$: 5-star link %2s: 5-star link
-#: class-smart-manager.php:2208
+#: class-smart-manager.php:2205
+#, php-format
 msgid "Boost us with %1$s&#11088;&#11088;&#11088;&#11088;&#11088; &#128640;%2$s"
 msgstr ""
 
-#: class-smart-manager.php:2209
+#: class-smart-manager.php:2206
 msgctxt "5-star link title"
 msgid "5-star review"
 msgstr ""
 
-#. translators: %s: link to watch the bulk edit video
-#: class-smart-manager.php:2420
-msgid "<span class=\"sm_hours_highlight\">100 minutes of work in 37 seconds.</span> %s"
-msgstr ""
-
-#: class-smart-manager.php:2421
-msgid "Watch video for proof."
-msgstr ""
-
-#: class-smart-manager.php:2423
-msgid "Save time & cost with advanced bulk editing and automation."
-msgstr ""
-
-#. translators: %s: discount percentage
-#: class-smart-manager.php:2428
-msgid "Upgrade to Pro at %s Off"
-msgstr ""
-
-#: class-smart-manager.php:2679
-msgid "Got ideas to improve Smart Manager?"
-msgstr ""
-
-#: class-smart-manager.php:2680
-msgid "We'd love to hear your feature requests and feedback. Schedule a quick 15-minute call with our team!"
-msgstr ""
-
-#: class-smart-manager.php:2683
-#: classes/class-smart-manager-admin-welcome.php:275
-msgid "Book a Call"
-msgstr ""
-
-#: class-smart-manager.php:2684
-#: class-smart-manager.php:2864
-msgid "Later"
-msgstr ""
-
-#: class-smart-manager.php:2685
-msgid "Remind me in 7 days"
-msgstr ""
-
-#: class-smart-manager.php:2686
-msgid "Don't show this again"
-msgstr ""
-
-#: class-smart-manager.php:2858
-msgid "Help us improve Smart Manager — 100% Anonymous: "
-msgstr ""
-
-#: class-smart-manager.php:2859
-msgid "Share anonymous usage patterns (like UI features clicked and usage stats) to help us optimize your experience."
-msgstr ""
-
-#: class-smart-manager.php:2860
-msgid "Sensitive data like store sales, customer details, and personal info is never shared."
-msgstr ""
-
-#: class-smart-manager.php:2862
-msgid "See what gets shared →"
-msgstr ""
-
-#: class-smart-manager.php:2863
-msgid "Yes, I'm In"
-msgstr ""
-
-#: class-smart-manager.php:2865
-msgid "Remind me later"
-msgstr ""
-
-#: class-smart-manager.php:2866
-msgid "Never ask again"
-msgstr ""
-
 #. translators: %s: clickable link text
-#: class-smart-manager.php:3025
+#: class-smart-manager.php:2604
+#, php-format
 msgid "Smart Manager has detected stock logs from an earlier installation of <a href=\"https://wordpress.org/plugins/woocommerce-stock-manager/\" target=\"_blank\">Stock Manager for WooCommerce</a> plugin. %s to sync and import them into Smart Manager."
 msgstr ""
 
-#: class-smart-manager.php:3026
+#: class-smart-manager.php:2605
 msgid "Click here"
 msgstr ""
 
-#: class-smart-manager.php:3063
-msgctxt "pricing banner text"
-msgid "🎉 [Freedom Sale] Get 25% Off on Smart Manager Pro. Auto-applied at checkout!"
+#: class-smart-manager.php:2693
+msgctxt "offer timer"
+msgid "HRS"
 msgstr ""
 
-#. translators: %s: Plugin version number
-#: classes/class-smart-manager-admin-welcome.php:245
-msgid "Thank you for installing Smart Manager %s!"
+#: class-smart-manager.php:2694
+msgctxt "offer timer"
+msgid "MIN"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:248
-msgid "Glad to have you onboard. We hope Smart Manager adds to your desired success 🏆"
+#: class-smart-manager.php:2695
+msgctxt "offer timer"
+msgid "SEC"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:252
-#: classes/class-smart-manager-admin-welcome.php:414
-msgid "Get started with Smart Manager"
+#: class-smart-manager.php:2697
+#: assets/js/admin.js:1
+#: src/views/LiteOffer.js:54
+msgctxt "offer timer"
+msgid "Time left in the offer"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:268
-msgid "Questions? Need Help?"
+#: class-smart-manager.php:2753
+msgctxt "video overlay"
+msgid "Video"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:270
-msgid "or"
+#: class-smart-manager.php:2754
+msgid "Close"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:279
-msgid "Settings"
+#: class-smart-manager.php:2756
+msgctxt "video overlay"
+msgid "Smart Manager video"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:281
-msgid "Docs"
+#: class-smart-manager.php:2812
+#: classes/class-smart-manager-admin-welcome.php:438
+msgctxt "offer banner"
+msgid "50% OFF"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:288
-msgid "Know Smart Manager"
+#: class-smart-manager.php:2813
+#: classes/class-smart-manager-admin-welcome.php:439
+msgctxt "offer banner"
+msgid "Offer ends in"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:291
-msgid "FAQ's"
+#: class-smart-manager.php:2818
+#: classes/class-smart-manager-admin-welcome.php:444
+msgctxt "offer banner"
+msgid "25% OFF"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:307
-msgid "Smart Manager is a unique, revolutionary tool that gives you the power to <b>boost your productivity by 10x</b> in managing your <b>WooCommerce</b> store by using a <b>familiar, single page, spreadsheet like interface</b>. "
+#: class-smart-manager.php:2821
+#: classes/class-smart-manager-admin-welcome.php:447
+msgctxt "offer banner"
+msgid "You missed the 50% OFF?"
 msgstr ""
 
-#. translators: %s: HTML of Smart Manager about screen
-#: classes/class-smart-manager-admin-welcome.php:310
-msgid "Apart from WooCommerce post types like Products, Orders, Coupons, now you can manage %s. Be it Posts, Pages, Media, WordPress Users, etc. you can now manage everything using Smart Manager."
+#: class-smart-manager.php:2823
+#: classes/class-smart-manager-admin-welcome.php:449
+msgctxt "offer banner"
+msgid "Don’t pay full price."
 msgstr ""
 
-#. translators: %s: HTML of Smart Manager about screen
-#: classes/class-smart-manager-admin-welcome.php:310
-msgid "any custom post type in WordPress"
+#: class-smart-manager.php:2828
+#: classes/class-smart-manager-admin-welcome.php:454
+msgctxt "offer banner"
+msgid "Bulk edit anything, in one go."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:316
-msgid "Manage your entire store from a single screen"
+#: class-smart-manager.php:2829
+msgctxt "offer banner"
+msgid "Products, orders, coupons, users, even custom fields. Lite saves 3 rows at once. Pro has no limit, plus undo."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:319
-msgid "Filter / Search Records"
+#: class-smart-manager.php:2830
+msgctxt "offer banner"
+msgid "Watch 100 minutes of work done in 37 seconds"
 msgstr ""
 
-#. translators: %1$s: Simple search doc link %2$s: Advanced search doc link
-#: classes/class-smart-manager-admin-welcome.php:326
-msgid "Simply enter the keyword you wish to filter records in the “Simple Search” field at the top of the grid (%1$s). If you need to have a more specific search result, then you can switch to “%2$s“ and then search."
+#. translators: %s: price
+#: class-smart-manager.php:2835
+#: class-smart-manager.php:2840
+#: classes/class-smart-manager-admin-welcome.php:466
+#: classes/class-smart-manager-admin-welcome.php:472
+#, php-format
+msgctxt "offer banner"
+msgid "Get Pro for %s/yr"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:327
-#: classes/class-smart-manager-admin-welcome.php:340
-msgid "see how"
+#. translators: %s: price after the offer
+#: class-smart-manager.php:2836
+#: classes/class-smart-manager-admin-welcome.php:467
+#, php-format
+msgctxt "offer banner"
+msgid "then %s/yr after the timer"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:328
-msgid "Advanced Search"
+#. translators: %s: price
+#: class-smart-manager.php:2841
+msgctxt "offer banner"
+msgid "30-day money-back"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:332
-msgid "Inline Editing"
+#: class-smart-manager.php:2844
+msgctxt "offer banner"
+msgid "Hide this for 7 days"
 msgstr ""
 
-#. translators: %s: Inline Editing doc link
-#: classes/class-smart-manager-admin-welcome.php:339
-msgid "You can quickly update your Products, Orders, Coupons and Posts from Smart Manager itself. This facilitates editing of multiple rows at a time instead of editing and saving each row separately, %s."
+#: classes/class-smart-manager-admin-welcome.php:152
+msgid "Find any record"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:344
-msgid "Show/Hide & Sort Data Columns"
+#: classes/class-smart-manager-admin-welcome.php:153
+msgid "Keyword search, or AND / OR filters."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:349
-msgid "Show/hide multiple data columns of your WooCommerce store data as per your requirements. Sort them in ascending or descending order. Smart Manager also gives you persistent state management."
+#: classes/class-smart-manager-admin-welcome.php:159
+#: classes/class-smart-manager-admin-welcome.php:382
+msgid "Edit in the grid"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:355
-msgid "Delete Records"
+#: classes/class-smart-manager-admin-welcome.php:160
+msgid "Prices, stock, status. No edit screens."
 msgstr ""
 
-#. translators: %s: Delete Records doc link
-#: classes/class-smart-manager-admin-welcome.php:362
-msgid "You can simply select records you want to delete (check the header box if you want to delete all records) and click on the “Delete” icon. All the selected records will be deleted. You can even delete records by applying search filters. %s."
+#: classes/class-smart-manager-admin-welcome.php:166
+msgid "Pick your columns"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:363
-#: classes/class-smart-manager-admin-welcome.php:387
-msgid "See how"
+#: classes/class-smart-manager-admin-welcome.php:167
+msgid "Hide, show, sort. Your layout is saved."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:370
-#: classes/class-smart-manager-task.php:408
-msgid "Bulk Edit"
+#: classes/class-smart-manager-admin-welcome.php:173
+msgid "Delete in one click"
 msgstr ""
 
-#. translators: %1$s: HTML for bulk edit %2$s: link to Smart Manager Pro product page
-#: classes/class-smart-manager-admin-welcome.php:374
-msgid "Bulk Edit - %1$s (only in %2$s)"
+#: classes/class-smart-manager-admin-welcome.php:174
+msgid "Select rows or results, delete at once."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:375
-msgid "Biggest Time Saver"
+#: classes/class-smart-manager-admin-welcome.php:180
+#: classes/class-smart-manager-admin-welcome.php:457
+msgid "Unlimited bulk edit"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:376
-#: classes/class-smart-manager-admin-welcome.php:398
-#: classes/class-smart-manager-base.php:2246
-msgid "Pro"
+#: classes/class-smart-manager-admin-welcome.php:181
+msgid "Change hundreds of records at once."
 msgstr ""
 
-#. translators: %s: Bulk Edit doc link
-#: classes/class-smart-manager-admin-welcome.php:386
-msgid "You can change / update multiple fields of the entire store OR for selected items by selecting multiple records and then click on Bulk Edit. %s."
+#: classes/class-smart-manager-admin-welcome.php:187
+#: classes/class-smart-manager-admin-welcome.php:459
+msgid "Export to CSV"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:393
-msgid "Export CSV"
+#: classes/class-smart-manager-admin-welcome.php:188
+msgid "Everything, or just your search results."
 msgstr ""
 
-#. translators: %s: Export CSV doc link
-#: classes/class-smart-manager-admin-welcome.php:397
-msgid "Export CSV (only in %s)"
+#: classes/class-smart-manager-admin-welcome.php:209
+msgid "What can I do in Lite?"
 msgstr ""
 
-#. translators: %s: HTML of Export CSV
-#: classes/class-smart-manager-admin-welcome.php:408
-msgid "You can export all the records OR filtered records (%s) by simply clicking on the Export CSV button at the bottom right of the grid."
+#: classes/class-smart-manager-admin-welcome.php:210
+msgid "Edit products, variations, orders, coupons, posts and custom fields in one grid. Lite also includes Advanced Search and filters, a stock log, and add, duplicate and delete. Inline editing saves 3 rows at once."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:409
-msgid "using Simple Search” or Advanced Search"
-msgstr ""
-
-#: classes/class-smart-manager-admin-welcome.php:417
-msgid "View our other WooCommerce plugins"
-msgstr ""
-
-#: classes/class-smart-manager-admin-welcome.php:432
-msgid "FAQ / Common Problems"
-msgstr ""
-
-#: classes/class-smart-manager-admin-welcome.php:437
+#: classes/class-smart-manager-admin-welcome.php:214
 msgid "Smart Manager is empty?"
 msgstr ""
 
-#. translators: %s: Changelog doc link
-#: classes/class-smart-manager-admin-welcome.php:440
-msgid "Make sure you are using %s of Smart Manager. If still the issue persist, temporarily de-activate all plugins except WooCommerce/WPeCommerce & Smart Manager. Re-check the issue, if the issue still persists, contact us. If the issue goes away, re-activate other plugins one-by-one & re-checking the fields, to find out which plugin is conflicting."
+#. translators: 1: link to the changelog, 2: link to contact us
+#: classes/class-smart-manager-admin-welcome.php:217
+#, php-format
+msgid "Make sure you are using the %1$s of Smart Manager. If the issue persists, temporarily deactivate all plugins except WooCommerce and Smart Manager and check again. If it goes away, reactivate the other plugins one by one to find the one that conflicts. Still stuck? %2$s."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:441
-#: classes/class-smart-manager-admin-welcome.php:483
+#: classes/class-smart-manager-admin-welcome.php:218
 msgid "latest version"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:444
-msgid "Smart Manager search functionality not working"
+#: classes/class-smart-manager-admin-welcome.php:219
+msgid "Contact us"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:445
-msgid "Request you to kindly de-activate and activate the Smart Manager plugin once and then have a recheck with the search functionality."
+#: classes/class-smart-manager-admin-welcome.php:224
+msgid "What does Pro add?"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:448
-msgid "Updating variation parent price/sales price not working?"
+#: classes/class-smart-manager-admin-welcome.php:225
+msgid "Unlimited bulk edit, edit history with undo, custom views, export to CSV and every post type, including subscriptions, bookings and memberships."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:449
-msgid "Smart Manager is based on WooCommerce and WPeCommerce and the same e-commerce plugins sets the price/sales price of the variation parents automatically based on the price/sales price of its variations."
+#: classes/class-smart-manager-admin-welcome.php:225
+msgid "See all Pro features →"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:452
-msgid "How to manage any custom field of any custom plugin using Smart Manager?"
+#: classes/class-smart-manager-admin-welcome.php:229
+msgid "Is it safe? Can I undo a mistake?"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:453
-msgid "Smart Manager will allow you to manage custom field of any other plugin."
+#. translators: %s: link to the Go Pro page
+#: classes/class-smart-manager-admin-welcome.php:232
+#, php-format
+msgid "Nothing changes until you click Save. Pro keeps an edit history, so you can undo a bulk edit in one click (%s). Before very large changes, we still recommend a backup."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:456
+#: classes/class-smart-manager-admin-welcome.php:233
+msgid "see Pro"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:234
+msgid "Nothing changes until you click Save. Smart Manager keeps an edit history, so you can undo a bulk edit in one click. Before very large changes, we still recommend a backup."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:237
 msgid "How to add columns to Smart Manager dashboard?"
 msgstr ""
 
-#. translators: %s: Show and Hide doc link
-#: classes/class-smart-manager-admin-welcome.php:459
-msgid "To show / hide columns in the Smart Manager, %s."
+#: classes/class-smart-manager-admin-welcome.php:238
+msgid "Use Manage Columns at the top of the grid to show, hide and sort columns."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:460
-msgid "click here"
+#: classes/class-smart-manager-admin-welcome.php:238
+msgid "See how"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:463
-msgid "Can I import using Smart Manager?"
+#: classes/class-smart-manager-admin-welcome.php:241
+msgid "How to manage any custom field of any custom plugin using Smart Manager?"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:464
-msgid "You cannot import using Smart Manager. Use import functionality of WooCommerce."
+#: classes/class-smart-manager-admin-welcome.php:242
+msgid "Smart Manager finds custom fields from other plugins automatically, including ACF, Pods and Meta Box, and adds them as columns you can edit."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:471
-msgid "I can't find a way to do X..."
+#: classes/class-smart-manager-admin-welcome.php:245
+msgid "Does it work with my other plugins?"
 msgstr ""
 
-#. translators: %s: contact us link
-#: classes/class-smart-manager-admin-welcome.php:474
-msgid "Smart Manager is actively developed. If you can't find your favorite feature (or have a suggestion) %s. We'd love to hear from you."
+#: classes/class-smart-manager-admin-welcome.php:246
+msgid "Yes, with WooCommerce and popular add-ons such as Subscriptions, Bookings, Memberships, Product Add-Ons, Cost of Goods, Smart Coupons, Affiliate for WooCommerce, WPML, Yoast SEO, Rank Math, LifterLMS, Tutor LMS, Germanized, GiveWP and more. Fields from other plugins show up as columns too."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:475
-msgid "Submit your query"
+#: classes/class-smart-manager-admin-welcome.php:249
+msgid "Will it slow down my site? Does it handle large stores?"
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:475
-msgid "contact us"
+#: classes/class-smart-manager-admin-welcome.php:250
+msgid "No. Smart Manager runs only in your admin area, and only when you open it. It never loads on your storefront, so your shoppers won’t notice a thing. Rows load a page at a time and search narrows things down first, so it stays fast even on stores with 10,000+ products."
 msgstr ""
 
-#: classes/class-smart-manager-admin-welcome.php:479
+#: classes/class-smart-manager-admin-welcome.php:256
+msgid "Is the renewal price the same? What if Pro isn’t right for me?"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:257
+msgid "Yes, you renew at the price you paid. And if Pro isn’t right for you, you get a full refund within 30 days."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:257
+msgid "Get Pro →"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:260
+msgid "What happens to my work when I upgrade?"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:261
+msgid "Nothing changes. Pro adds its features on top of Lite, and your settings, columns and data stay as they are."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:264
 msgid "How do I upgrade a Lite version to a Pro version?"
 msgstr ""
 
-#. translators: %s: Lite version to a Pro version doc link
-#: classes/class-smart-manager-admin-welcome.php:482
-msgid "Follow steps listed here: %s"
+#. translators: %s: link to the Go Pro page
+#: classes/class-smart-manager-admin-welcome.php:267
+#, php-format
+msgid "Pick a plan on the %s. Your discount is already applied there."
 msgstr ""
 
-#: classes/class-smart-manager-base.php:329
+#: classes/class-smart-manager-admin-welcome.php:268
+msgid "Go Pro page"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:273
+msgid "Smart Manager search functionality not working"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:274
+msgid "Deactivate and reactivate Smart Manager once, then try the search again."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:277
+msgid "Updating variation parent price/sales price not working?"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:278
+msgid "WooCommerce sets the price and sale price of a variation parent automatically, based on the prices of its variations. Edit the variations instead."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:281
+msgid "I can’t find a way to do X..."
+msgstr ""
+
+#. translators: %s: link to contact us
+#: classes/class-smart-manager-admin-welcome.php:284
+#, php-format
+msgid "Smart Manager is actively developed. If you can’t find a feature or have a suggestion, %s. We’d love to hear from you."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:285
+msgid "contact us"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:342
+#: pro/templates/emails/bulk-edit.php:92
+#: templates/emails/sync-wsm-stock-log-data.php:46
+msgid "Smart Manager"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:344
+msgctxt "plugin edition"
+msgid "LITE"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:346
+msgctxt "plugin edition"
+msgid "PRO"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:349
+msgid "Help"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:350
+msgid "Book a call"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:351
+msgid "Docs"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:353
+msgid "Support forum"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:355
+msgid "Contact support"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:361
+msgid "Thanks for installing Smart Manager!"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:363
+msgid "Your whole store in one spreadsheet."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:364
+msgid "Start editing your store →"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:366
+msgid "Make your first edit in under a minute."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:371
+msgid "Know Smart Manager"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:372
+msgid "FAQs"
+msgstr ""
+
+#. translators: %s: name of the first video to watch
+#: classes/class-smart-manager-admin-welcome.php:381
+#, php-format
+msgid "Short videos, a couple of minutes each. Start with %s."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:396
+msgctxt "feature badge"
+msgid "PRO"
+msgstr ""
+
+#. translators: %s: video title
+#: classes/class-smart-manager-admin-welcome.php:401
+#, php-format
+msgid "Play video: %s"
+msgstr ""
+
+#. translators: %d: number of questions
+#: classes/class-smart-manager-admin-welcome.php:418
+#, php-format
+msgid "More questions (%d) →"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:434
+msgid "Smart Manager Pro offer"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:455
+msgid "Products, orders, coupons, users, even custom fields."
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:458
+msgid "Edit history and undo"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:460
+msgid "Custom views"
+msgstr ""
+
+#. translators: %s: price after the offer
+#: classes/class-smart-manager-admin-welcome.php:468
+#: classes/class-smart-manager-admin-welcome.php:474
+msgid "Same price at renewal · 30-day refund"
+msgstr ""
+
+#. translators: %s: price
+#: classes/class-smart-manager-admin-welcome.php:473
+msgctxt "offer banner price"
+msgid "/yr"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:483
+msgid "Share anonymous usage data?"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:484
+msgid "Yes, I’m in"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:486
+msgid "No thanks"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:488
+msgid "What’s shared"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:492
+msgid "Enjoying Smart Manager?"
+msgstr ""
+
+#: classes/class-smart-manager-admin-welcome.php:494
+msgid "Rate us"
+msgstr ""
+
+#: classes/class-smart-manager-base.php:353
 #: pro/classes/class-smart-manager-pro-product-import-csv.php:42
 #: pro/classes/class-smart-manager-pro-wc-membership-plan.php:97
 #: pro/classes/class-smart-manager-pro-wc-membership-plan.php:98
 msgid "Slug"
 msgstr ""
 
-#: classes/class-smart-manager-base.php:856
-#: classes/class-smart-manager-base.php:857
-#: classes/class-smart-manager-base.php:858
+#: classes/class-smart-manager-base.php:817
+#: classes/class-smart-manager-base.php:818
+#: classes/class-smart-manager-base.php:819
 #: classes/class-smart-manager-shop-order.php:1786
 msgid "Trash"
 msgstr ""
 
 #. translators: %1$s: time saved in minutes/hours, %2$s: Pro upgrade link, %3$s: additional savings possible
-#: classes/class-smart-manager-base.php:2234
+#: classes/class-smart-manager-base.php:2197
+#, php-format
 msgid "You saved <strong>%1$s</strong>! Upgrade to %2$s to save more <strong>%3$s</strong> and unlock undo."
 msgstr ""
 
+#: classes/class-smart-manager-base.php:2209
+msgid "Pro"
+msgstr ""
+
 #. translators: %1$d: number of updated record %2$s: record update message
-#: classes/class-smart-manager-base.php:2257
+#: classes/class-smart-manager-base.php:2220
+#, php-format
 msgid "%1$d record%2$s updated successfully!"
 msgstr ""
 
 #. translators: %1$d: number of updated record %2$s: record update message
-#: classes/class-smart-manager-base.php:2264
+#: classes/class-smart-manager-base.php:2230
+#, php-format
 msgid "%1$d record%2$s updated successfully! %3$s"
 msgstr ""
 
 #. translators: %1$d: number of updated record %2$s: record update message
-#: classes/class-smart-manager-base.php:2311
+#: classes/class-smart-manager-base.php:2266
+#, php-format
 msgid "%1$d record%2$s deleted successfully!"
 msgstr ""
 
 #. translators: %1$s: exports schedule success message
-#: classes/class-smart-manager-base.php:3421
+#: classes/class-smart-manager-base.php:3376
+#, php-format
 msgctxt "success notification"
 msgid "Export scheduled successfully. Check all your scheduled export actions <a target='_blank' href='%s'>here</a>."
 msgstr ""
 
-#: classes/class-smart-manager-base.php:3491
+#: classes/class-smart-manager-base.php:3446
 msgctxt "export data model"
 msgid "Export CSV: no data found "
 msgstr ""
 
-#: classes/class-smart-manager-base.php:3512
+#: classes/class-smart-manager-base.php:3467
 msgctxt "export file data"
 msgid "Export CSV: no file data found"
 msgstr ""
 
-#: classes/class-smart-manager-base.php:3817
+#: classes/class-smart-manager-base.php:3772
 msgctxt "background update process name"
 msgid "Stock Log Synchronization"
 msgstr ""
 
-#: classes/class-smart-manager-controller.php:97
+#: classes/class-smart-manager-controller.php:98
 msgctxt "Security error message"
 msgid "Access denied. Your user role could not be determined."
 msgstr ""
 
-#: classes/class-smart-manager-controller.php:109
+#: classes/class-smart-manager-controller.php:110
 #: common-core/classes/class-sa-manager-controller.php:151
 msgctxt "Security error message"
 msgid "You do not have access to this dashboard."
@@ -619,12 +774,12 @@ msgctxt "WSM Stock Log data import error"
 msgid "Error in Importing WSM Stock Log:"
 msgstr ""
 
-#: classes/class-smart-manager-product.php:1625
-#: classes/class-smart-manager-product.php:1628
+#: classes/class-smart-manager-product.php:1656
+#: classes/class-smart-manager-product.php:1659
 msgid "Featured Image updated successfully"
 msgstr ""
 
-#: classes/class-smart-manager-product.php:1671
+#: classes/class-smart-manager-product.php:1702
 msgctxt "Title for task"
 msgid "Edited Stock"
 msgstr ""
@@ -684,11 +839,12 @@ msgstr ""
 
 #. translators: %1$s: order note %2$s: author name %2$s: order note added date
 #: classes/class-smart-manager-shop-order.php:526
+#, php-format
 msgctxt "order note"
 msgid "Note:  %1$s (Added by  %2$s on  %3$s)"
 msgstr ""
 
-#: classes/class-smart-manager-shop-order.php:2035
+#: classes/class-smart-manager-shop-order.php:2153
 msgid "Address Billing Email"
 msgstr ""
 
@@ -710,6 +866,10 @@ msgstr ""
 
 #: classes/class-smart-manager-task.php:407
 msgid "Inline"
+msgstr ""
+
+#: classes/class-smart-manager-task.php:408
+msgid "Bulk Edit"
 msgstr ""
 
 #: classes/deactivation-survey/class-sa-smart-manager-deactivation.php:65
@@ -815,12 +975,14 @@ msgstr ""
 
 #. translators: %d: number of records in the batch
 #: common-core/classes/class-sa-manager-background-updater.php:461
+#, php-format
 msgctxt "batch handler interrupted status"
 msgid "Batch of %d records did not finish and will be retried with a smaller size. The PHP error log may be empty if the web server ended the request."
 msgstr ""
 
 #. translators: %d: number of consecutive batches that did not finish
 #: common-core/classes/class-sa-manager-background-updater.php:467
+#, php-format
 msgctxt "batch handler interrupted status"
 msgid "Background process stopped: %d batches in a row did not finish. Check the PHP and web server error logs."
 msgstr ""
@@ -832,6 +994,7 @@ msgstr ""
 
 #. translators: 1: process key 2: number of records remaining
 #: common-core/classes/class-sa-manager-background-updater.php:542
+#, php-format
 msgctxt "batch handler status"
 msgid "Batch handler: %1$s, %2$d records remaining"
 msgstr ""
@@ -843,6 +1006,7 @@ msgstr ""
 
 #. translators: 1. Error title 2. The bulk process
 #: common-core/classes/class-sa-manager-background-updater.php:696
+#, php-format
 msgid "%1$s: The %2$s process has stopped. Please review the dashboard to check the status."
 msgstr ""
 
@@ -853,11 +1017,13 @@ msgstr ""
 
 #. translators: %s: process name
 #: common-core/classes/class-sa-manager-background-updater.php:706
+#, php-format
 msgid "%s"
 msgstr ""
 
 #. translators: %s: admin email
 #: common-core/classes/class-sa-manager-background-updater.php:708
+#, php-format
 msgid "running in the background. You'll be notified at %s when it's done."
 msgstr ""
 
@@ -883,6 +1049,7 @@ msgstr ""
 
 #. translators: %s: process name
 #: common-core/classes/class-sa-manager-background-updater.php:736
+#, php-format
 msgid "Are you sure you want to stop the %s process? Click OK to stop."
 msgstr ""
 
@@ -912,6 +1079,7 @@ msgstr ""
 #. translators: %s: process name
 #: common-core/classes/class-sa-manager-background-updater.php:1209
 #: pro/classes/class-smart-manager-pro-background-updater.php:143
+#, php-format
 msgctxt "batch handler time exceed status"
 msgid "Time is exceeded for %s"
 msgstr ""
@@ -919,6 +1087,7 @@ msgstr ""
 #. translators: %s: process name
 #: common-core/classes/class-sa-manager-background-updater.php:1213
 #: pro/classes/class-smart-manager-pro-background-updater.php:147
+#, php-format
 msgctxt "batch handler memory exceed status"
 msgid "Memory is exceeded for %s"
 msgstr ""
@@ -970,18 +1139,21 @@ msgstr ""
 
 #. translators: %1$1s: site title %2$2s: background process parameter name
 #: common-core/classes/class-sa-manager-base.php:910
+#, php-format
 msgctxt "background process title"
 msgid "[%1$1s] %2$2s process completed!"
 msgstr ""
 
 #. translators: 1: Method name, 2: Class name.
 #: common-core/classes/class-sa-manager-controller.php:241
+#, php-format
 msgctxt "Ajax request handler background progress"
 msgid "Method %1$s is not callable in class %2$s"
 msgstr ""
 
 #. Translators: %1$s is the method name, %2$s is the class name.
 #: common-core/classes/class-sa-manager-controller.php:266
+#, php-format
 msgctxt "Error message for non-callable method in Ajax request handler"
 msgid "Method %1$s is not callable in class %2$s."
 msgstr ""
@@ -1246,6 +1418,7 @@ msgstr ""
 
 #. translators: %s: URL to contact page
 #: pro/classes/class-smart-manager-pro-ai-connector.php:256
+#, php-format
 msgctxt "AI Connector Error"
 msgid "Authentication failed or something went wrong while processing the AI response. Please reconnect your StoreApps account and try again, or contact us from <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
@@ -1272,6 +1445,7 @@ msgstr ""
 
 #. translators: %s: URL to contact page
 #: pro/classes/class-smart-manager-pro-ai-connector.php:451
+#, php-format
 msgctxt "ai provider settings validation message"
 msgid "You need to connect StoreApps account to access AI feature, please contact us from <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
@@ -1362,6 +1536,7 @@ msgstr ""
 
 #. translators: %1$s: dashboard title
 #: pro/classes/class-smart-manager-pro-base.php:228
+#, php-format
 msgid "Allow search engines to show this %1$s in search results?"
 msgstr ""
 
@@ -1381,6 +1556,7 @@ msgstr ""
 
 #. translators: %1$s: dashboard title
 #: pro/classes/class-smart-manager-pro-base.php:239
+#, php-format
 msgid "Should search engines follow links on this %1$s?"
 msgstr ""
 
@@ -1439,12 +1615,14 @@ msgstr ""
 
 #. translators: %s: Directory path
 #: pro/classes/class-smart-manager-pro-base.php:1779
+#, php-format
 msgctxt "export file data"
 msgid "Export CSV: unable to create directory %s"
 msgstr ""
 
 #. translators: %s: File path
 #: pro/classes/class-smart-manager-pro-base.php:1788
+#, php-format
 msgctxt "process scheduled export file data"
 msgid "Export CSV: unable to write file to %s"
 msgstr ""
@@ -1456,6 +1634,7 @@ msgstr ""
 
 #. translators: %s: File path
 #: pro/classes/class-smart-manager-pro-base.php:1806
+#, php-format
 msgctxt "process scheduled export file data"
 msgid "Export CSV: failed to insert attachment for file %s"
 msgstr ""
@@ -1467,6 +1646,7 @@ msgstr ""
 
 #. translators: 1: Site title, 2: Date
 #: pro/classes/class-smart-manager-pro-base.php:1821
+#, php-format
 msgctxt "Email subject for scheduled export"
 msgid "Your Scheduled Orders Export from %1$s on %2$s Is Ready"
 msgstr ""
@@ -1500,6 +1680,7 @@ msgstr ""
 
 #. translators: %s: site name
 #: pro/classes/class-smart-manager-pro-batch-export.php:402
+#, php-format
 msgid "Your CSV Export from %s is Ready"
 msgstr ""
 
@@ -1660,60 +1841,70 @@ msgstr ""
 
 #. translators: %s: list of item names
 #: pro/classes/class-smart-manager-pro-shop-order.php:860
+#, php-format
 msgctxt "order note"
 msgid "Added line items: %s by Smart Manager"
 msgstr ""
 
 #. translators: 1: item name, 2: stock adjustment from -> to
 #: pro/classes/class-smart-manager-pro-shop-order.php:884
+#, php-format
 msgctxt "order note"
 msgid "Deleted \"%1$s\" and adjusted stock (%2$s) by Smart Manager"
 msgstr ""
 
 #. translators: %s: item name
 #: pro/classes/class-smart-manager-pro-shop-order.php:884
+#, php-format
 msgctxt "order note"
 msgid "Deleted \"%s\" by Smart Manager"
 msgstr ""
 
 #. translators: %s: Coupon name
 #: pro/classes/class-smart-manager-pro-shop-order.php:982
+#, php-format
 msgctxt "order note"
 msgid "Coupon applied: \"%s\", by Smart Manager"
 msgstr ""
 
 #. translators: %s: Coupon name
 #: pro/classes/class-smart-manager-pro-shop-order.php:982
+#, php-format
 msgctxt "order note"
 msgid "Coupon removed: \"%s\", by Smart Manager"
 msgstr ""
 
 #. translators: %s: shipping method
 #: pro/classes/class-smart-manager-pro-shop-order.php:1067
+#, php-format
 msgctxt "order note"
 msgid "Shipping method: %s"
 msgstr ""
 
 #. translators: %s: fee name
 #: pro/classes/class-smart-manager-pro-shop-order.php:1085
+#, php-format
 msgctxt "order note"
 msgid "Fee: %s"
 msgstr ""
 
 #. translators: %1$s: list of item names %2$d: from order id
 #: pro/classes/class-smart-manager-pro-shop-order.php:1110
+#, php-format
 msgctxt "order note"
 msgid "Copied items: %1$s from order #%2$d, by Smart Manager"
 msgstr ""
 
 #. translators: 1: product name, 2: quantity
 #: pro/classes/class-smart-manager-pro-shop-order.php:1142
+#, php-format
 msgctxt "order note"
 msgid "%1$s (×%2$d)"
 msgstr ""
 
 #. translators: %s: list of updated line item names
 #: pro/classes/class-smart-manager-pro-shop-subscription.php:480
+#, php-format
 msgctxt "order note"
 msgid "Updated line items price: %s by Smart Manager."
 msgstr ""
@@ -1815,86 +2006,86 @@ msgstr ""
 msgid "Email already exists. Please enter another email."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:1731
+#: pro/classes/class-smart-manager-pro-user.php:1732
 msgctxt "delete user process"
 msgid "Delete user failed: insufficient permissions"
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:1969
+#: pro/classes/class-smart-manager-pro-user.php:1970
 msgctxt "Security error message"
 msgid "You do not have permission to edit users."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:1986
+#: pro/classes/class-smart-manager-pro-user.php:1987
 msgctxt "Security error message"
 msgid "You do not have permission to edit this user."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2004
+#: pro/classes/class-smart-manager-pro-user.php:2005
 msgctxt "Security error message"
 msgid "You cannot modify an administrator account."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2025
+#: pro/classes/class-smart-manager-pro-user.php:2026
 msgctxt "Security error message"
 msgid "You do not have permission to change user roles."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2032
+#: pro/classes/class-smart-manager-pro-user.php:2033
 msgctxt "Security error message"
 msgid "Invalid role specified."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2039
+#: pro/classes/class-smart-manager-pro-user.php:2040
 msgctxt "Security error message"
 msgid "You cannot assign the administrator role."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2052
+#: pro/classes/class-smart-manager-pro-user.php:2053
 msgctxt "Security error message"
 msgid "You cannot promote yourself to a higher role."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2072
+#: pro/classes/class-smart-manager-pro-user.php:2073
 msgctxt "Security error message"
 msgid "Modifying this field is not allowed."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-user.php:2099
+#: pro/classes/class-smart-manager-pro-user.php:2100
 msgctxt "batch update process"
 msgid "User batch update validation failed: "
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:126
+#: pro/classes/class-smart-manager-pro-views.php:127
 msgctxt "create view response message"
 msgid "Required params missing."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:133
+#: pro/classes/class-smart-manager-pro-views.php:134
 msgctxt "create view response message"
 msgid "Saved action with this name already exists"
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:141
+#: pro/classes/class-smart-manager-pro-views.php:142
 msgctxt "create view response message"
 msgid "View already exists. Please try another name"
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:280
+#: pro/classes/class-smart-manager-pro-views.php:281
 msgid "another user"
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:387
+#: pro/classes/class-smart-manager-pro-views.php:388
 msgctxt "update view response message"
 msgid "Required params missing."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:465
+#: pro/classes/class-smart-manager-pro-views.php:466
 msgctxt "delete view response message"
 msgid "Required params missing."
 msgstr ""
 
-#: pro/classes/class-smart-manager-pro-views.php:527
+#: pro/classes/class-smart-manager-pro-views.php:528
 msgctxt "get saved bulk edit response message"
 msgid "Required params missing."
 msgstr ""
@@ -1929,12 +2120,14 @@ msgid "Batch update permission denied: "
 msgstr ""
 
 #: pro/common-pro/classes/class-sa-manager-pro-base.php:352
+#: assets/js/admin.js:1
 msgctxt "process name"
 msgid "Bulk Edit"
 msgstr ""
 
 #. translators: %s process name
 #: pro/common-pro/classes/class-sa-manager-pro-base.php:839
+#, php-format
 msgctxt "update status"
 msgid "%s failed"
 msgstr ""
@@ -2264,12 +2457,14 @@ msgstr ""
 
 #. translators: %s: user display name
 #: pro/templates/emails/batch-export.php:79
+#, php-format
 msgctxt "batch export email content"
 msgid "Hi %s,"
 msgstr ""
 
 #. translators: 1: record count, 2: dashboard name, 3: site name
 #: pro/templates/emails/batch-export.php:84
+#, php-format
 msgctxt "batch export email message"
 msgid "Your CSV export of <strong>%1$s %2$s</strong> from <strong>%3$s</strong> has been completed and is ready for download."
 msgstr ""
@@ -2296,6 +2491,7 @@ msgstr ""
 
 #. translators: %s: contact us link
 #: pro/templates/emails/batch-export.php:99
+#, php-format
 msgctxt "batch export email content"
 msgid "If you have any questions or need help, feel free to reach out to our <a href=\"%s\">support team</a>."
 msgstr ""
@@ -2332,6 +2528,7 @@ msgstr ""
 
 #. translators: %d: records count
 #: pro/templates/emails/bulk-edit.php:8
+#, php-format
 msgctxt "user name in bulk edit email content"
 msgid "Prices Updated for Existing %d Subscriptions"
 msgstr ""
@@ -2354,6 +2551,7 @@ msgstr ""
 
 #. translators: %s: user display name
 #: pro/templates/emails/bulk-edit.php:40
+#, php-format
 msgctxt "user name in bulk edit email content"
 msgid "Hi %s,"
 msgstr ""
@@ -2365,6 +2563,7 @@ msgstr ""
 
 #. translators: %d: number of existing subscriptions updated
 #: pro/templates/emails/bulk-edit.php:45
+#, php-format
 msgctxt "subscription update notice"
 msgid "Smart Manager has successfully updated prices for <strong>%d existing subscriptions</strong> based on your recent bulk edit action."
 msgstr ""
@@ -2411,11 +2610,6 @@ msgstr ""
 
 #: pro/templates/emails/bulk-edit.php:92
 #: templates/emails/sync-wsm-stock-log-data.php:46
-msgid "Smart Manager"
-msgstr ""
-
-#: pro/templates/emails/bulk-edit.php:92
-#: templates/emails/sync-wsm-stock-log-data.php:46
 msgid ", please leave us a"
 msgstr ""
 
@@ -2426,18 +2620,21 @@ msgstr ""
 
 #. translators: %s: date
 #: pro/templates/emails/scheduled-export.php:13
+#, php-format
 msgctxt "Email heading for scheduled export"
 msgid "Orders Export for %s"
 msgstr ""
 
 #. translators: %s: user display name
 #: pro/templates/emails/scheduled-export.php:62
+#, php-format
 msgctxt "scheduled export email content"
 msgid "Hi %s,"
 msgstr ""
 
 #. translators: 1: Site title, 2: Date
 #: pro/templates/emails/scheduled-export.php:64
+#, php-format
 msgctxt "scheduled export email message"
 msgid "Smart Manager has successfully completed your scheduled orders export for <strong>%1$s</strong>  on <strong>%2$s</strong>."
 msgstr ""
@@ -2454,6 +2651,7 @@ msgstr ""
 
 #. translators: %s: contact us link
 #: pro/templates/emails/scheduled-export.php:72
+#, php-format
 msgctxt "scheduled export email content"
 msgid "If you have any questions or need help, feel free to reach out to our <a href=\"%s\">support team</a>."
 msgstr ""
@@ -2534,6 +2732,7 @@ msgstr ""
 
 #. translators: %d: records count
 #: templates/emails/sync-wsm-stock-log-data.php:8
+#, php-format
 msgctxt "email heading"
 msgid "Stock Log Synchronization Completed for %d Records"
 msgstr ""
@@ -2545,8 +2744,184 @@ msgstr ""
 
 #. translators: %s: user display name
 #: templates/emails/sync-wsm-stock-log-data.php:40
+#, php-format
 msgctxt "user name in email content"
 msgid "Hi %s,"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - date duration"
+msgid "days"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - date duration"
+msgid "weeks"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - date duration"
+msgid "months"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - date duration"
+msgid "years"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - time duration"
+msgid "hours"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit action - time duration"
+msgid "minutes"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Value"
+msgstr ""
+
+#. translators: %s: dashboard display name
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:953
+#, js-format
+msgctxt "placeholder"
+msgid "Select %s"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select Product"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select Coupon"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select Notes"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select Plan"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Search user roles"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Search user"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select Dashboards"
+msgstr ""
+
+#. translators: %s: pricing page link
+#: assets/js/admin.js:1
+#: assets/js/smart-manager.js:2808
+#: assets/js/smart-manager.js:3081
+#: assets/js/smart-manager.js:3140
+#: assets/js/smart-manager.js:3152
+#: assets/js/smart-manager.js:3161
+#: assets/js/smart-manager.js:3183
+#: assets/js/smart-manager.js:3650
+#: src/views/SettingsDialog.js:80
+#, js-format
+msgctxt "modal content"
+msgid "This feature is available only in the %s version"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: assets/js/smart-manager.js:310
+#: assets/js/smart-manager.js:2510
+#: assets/js/smart-manager.js:2808
+#: assets/js/smart-manager.js:3140
+#: assets/js/smart-manager.js:3152
+#: assets/js/smart-manager.js:3161
+#: assets/js/smart-manager.js:3183
+#: assets/js/smart-manager.js:3650
+#: src/views/SettingsDialog.js:81
+msgctxt "modal content"
+msgid "Pro"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Enter \"|\" separated values"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:989
+msgctxt "placeholder"
+msgid "Search for..."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Enter attribute name..."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:990
+msgctxt "placeholder"
+msgid "Replace with..."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager-product.js:97
+msgctxt "placeholder"
+msgid "Enter values..."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "group title"
+msgid "Restrict by users"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "group title"
+msgid "Restrict by user roles"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "rule content"
+msgid "This group is a \"pass\" when"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "rule option"
+msgid "all"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "group content"
+msgid "of the following conditions is true."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "button"
+msgid "Add a condition"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "button"
+msgid "Add group"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "button"
+msgid "Remove group"
 msgstr ""
 
 #: assets/js/admin.js:1
@@ -2559,15 +2934,16 @@ msgstr ""
 #: assets/js/admin.js:1
 #: src/views/AdvancedSearchDialog.js:145
 #: src/views/AdvancedSearchDialog.js:503
+#, js-format
 msgctxt "notification"
 msgid "Saved Searches available (Only in %s)"
 msgstr ""
 
 #: assets/js/admin.js:1
-#: assets/js/smart-manager.js:2911
-#: assets/js/smart-manager.js:2938
-#: assets/js/smart-manager.js:3012
-#: assets/js/smart-manager.js:5585
+#: assets/js/smart-manager.js:2923
+#: assets/js/smart-manager.js:2950
+#: assets/js/smart-manager.js:3024
+#: assets/js/smart-manager.js:5595
 #: src/views/AdvancedSearchDialog.js:145
 #: src/views/AdvancedSearchDialog.js:504
 msgctxt "notification"
@@ -2577,11 +2953,11 @@ msgstr ""
 #: assets/js/admin.js:1
 #: assets/js/smart-manager-product.js:278
 #: assets/js/smart-manager.js:1236
-#: assets/js/smart-manager.js:2923
-#: assets/js/smart-manager.js:3021
-#: assets/js/smart-manager.js:3036
-#: assets/js/smart-manager.js:5732
-#: pro/assets/js/smart-manager.js:1246
+#: assets/js/smart-manager.js:2935
+#: assets/js/smart-manager.js:3033
+#: assets/js/smart-manager.js:3048
+#: assets/js/smart-manager.js:5742
+#: pro/assets/js/smart-manager.js:1247
 #: src/views/AdvancedSearchDialog.js:270
 msgctxt "modal title"
 msgid "Attention!"
@@ -2594,8 +2970,8 @@ msgid "Do you really want to"
 msgstr ""
 
 #: assets/js/admin.js:1
-#: assets/js/smart-manager.js:2924
-#: pro/assets/js/smart-manager.js:1259
+#: assets/js/smart-manager.js:2936
+#: pro/assets/js/smart-manager.js:1260
 #: src/views/AdvancedSearchDialog.js:271
 msgctxt "modal content"
 msgid "delete"
@@ -2704,9 +3080,188 @@ msgid "Search"
 msgstr ""
 
 #: assets/js/admin.js:1
+msgctxt "modal title"
+msgid "Save as Preset"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "form label"
+msgid "Preset Name"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Enter preset name..."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: assets/js/smart-manager-product.js:524
+#: assets/js/smart-manager-product.js:1200
+#: assets/js/smart-manager.js:5089
+msgctxt "button"
+msgid "Save"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "validation"
+msgid "Please enter a preset name"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: assets/js/smart-manager-product.js:520
+#: assets/js/smart-manager-product.js:1153
+#: assets/js/smart-manager.js:2900
+#: assets/js/smart-manager.js:5166
+#: common-core/assets/js/core-base.js:653
+#: pro/assets/js/smart-manager.js:2478
+#: pro/common-pro/assets/js/base.js:82
+msgctxt "button"
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "notification"
+msgid "Bulk Edit actions saved successfully!"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "notification"
+msgid "Bulk Edit saved action deleted successfully!"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "modal title"
+msgid "Update Prices for Existing Subscriptions?"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "subscription update conditions heading"
+msgid "Apply the new product prices to existing subscriptions that meet all of the following:"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "auto-renewal condition"
+msgid "Have <strong class=\"text-sm-base-foreground\">auto-renewal enabled</strong>"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "stripe payment condition"
+msgid "Use <strong class=\"text-sm-base-foreground\">Stripe</strong> as the payment method"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "subscription status condition"
+msgid "Are in <strong class=\"text-sm-base-foreground\">Active</strong>, <strong class=\"text-sm-base-foreground\">On hold</strong>, <strong class=\"text-sm-base-foreground\">Pending</strong> or <strong class=\"text-sm-base-foreground\">Pending Cancellation</strong> status"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:696
+msgctxt "bulk edit option"
+msgid "All Items In Search Results"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:696
+msgctxt "bulk edit option"
+msgid "All Items In Store"
+msgstr ""
+
+#: assets/js/admin.js:1
+#, js-format
+msgctxt "bulk edit option"
+msgid "Selected %d items"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:699
+msgctxt "bulk edit option"
+msgid "Selected Items"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "side pannel - modal title"
+msgid "Bulk Edit"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit close button title"
+msgid "Close [ESC]"
+msgstr ""
+
+#: assets/js/admin.js:1
 #: src/common/views/BulkEditDialog.js:650
 msgctxt "link text"
 msgid "Enable in WooCommerce Settings ↗"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit actions"
+msgid "Apply changes on:"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit actions"
+msgid "Actions"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit actions description"
+msgid "You may update multiple fields in one go"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit tab"
+msgid "New Action"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit tab"
+msgid "Select from Presets"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "button"
+msgid "Add action"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit presets"
+msgid "Select"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "placeholder"
+msgid "Select preset..."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit"
+msgid "Loading..."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit"
+msgid "No presets found"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit button"
+msgid "Clear all"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit save button"
+msgid "Save as Preset"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit button title"
+msgid "Apply Changes"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "bulk edit button"
+msgid "Apply Changes"
 msgstr ""
 
 #: assets/js/admin.js:1
@@ -2823,32 +3378,59 @@ msgctxt "column manager button"
 msgid "Update"
 msgstr ""
 
-#. translators: %s: pricing page link
 #: assets/js/admin.js:1
-#: assets/js/smart-manager.js:2803
-#: assets/js/smart-manager.js:3069
-#: assets/js/smart-manager.js:3132
-#: assets/js/smart-manager.js:3144
-#: assets/js/smart-manager.js:3153
-#: assets/js/smart-manager.js:3175
-#: assets/js/smart-manager.js:3640
-#: src/views/SettingsDialog.js:80
-msgctxt "modal content"
-msgid "This feature is available only in the %s version"
+msgctxt "Question asking user opinion about plugin"
+msgid "Happy with the Smart Manager plugin?"
 msgstr ""
 
 #: assets/js/admin.js:1
-#: assets/js/smart-manager.js:310
-#: assets/js/smart-manager.js:2505
-#: assets/js/smart-manager.js:2803
-#: assets/js/smart-manager.js:3132
-#: assets/js/smart-manager.js:3144
-#: assets/js/smart-manager.js:3153
-#: assets/js/smart-manager.js:3175
-#: assets/js/smart-manager.js:3640
-#: src/views/SettingsDialog.js:81
-msgctxt "modal content"
-msgid "Pro"
+msgctxt "Asking how plugin is doing"
+msgid "Is our plugin doing what it promised - helping you manage your store effortlessly?"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Positive response button"
+msgid "Yes, all good"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Negative response button"
+msgid "Could be better"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Thank you message for positive feedback"
+msgid "Thanks for the love!"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Request the user to leave a review"
+msgid "Awesome! Mind leaving us a 5-star review? It really motivates us to keep improving and reach more store owners like you."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Review response button"
+msgid "Yes, I'll rate now!"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Apology message for negative feedback"
+msgid "We hear you - let's make it better!"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Support offer message"
+msgid "Thanks for your honesty. Let our support team assist you so you can get back to managing your store effortlessly."
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Support contact button"
+msgid "Contact support"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "Book a call button"
+msgid "Book a Call"
 msgstr ""
 
 #: assets/js/admin.js:1
@@ -3122,678 +3704,924 @@ msgid "Save"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "top banner"
-msgid "🎉 [Freedom Sale] Get 25% Off on Smart Manager Pro. Auto-applied at checkout!"
+#: src/views/PricingPage.js:84
+#, js-format
+msgctxt "pricing card note"
+msgid "Renews at the same %s/yr."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "top banner"
-msgid "🎉 25% Off on Smart Manager Pro (Auto-applied at checkout)!"
+#: src/views/PricingPage.js:84
+msgctxt "pricing card note"
+msgid "Pay once, use forever. Costs less than 3 years of Annual."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "hero heading"
-msgid "Cut store management work from hours to minutes"
+#: src/views/PricingPage.js:85
+#: src/views/PricingPage.js:286
+#, js-format
+msgctxt "pricing cta"
+msgid "Get Pro for %s/yr"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "hero subheading"
-msgid "Save hours on store management with bulk editing, advanced search, automation, and powerful WooCommerce productivity tools."
+#: src/views/PricingPage.js:85
+#: src/views/PricingPage.js:286
+#, js-format
+msgctxt "pricing cta"
+msgid "Get Pro for %s once"
+msgstr ""
+
+#. translators: 1: price per site, 2: price for 5 sites
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:88
+#, js-format
+msgctxt "pricing card note"
+msgid "%1$s a site. Renews at the same %2$s/yr."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "david testimonial"
-msgid "\"With Smart Manager's Bulk Edit, Export, and Custom Views, we"
+#: src/views/PricingPage.js:88
+#, js-format
+msgctxt "pricing card note"
+msgid "Pay once for 5 sites. About %s a site."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "david testimonial"
-msgid "save more than 10 hours every month"
+#: src/views/PricingPage.js:89
+#, js-format
+msgctxt "pricing cta"
+msgid "Get 5 sites for %s/yr"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "david testimonial"
-msgid "on stock and price updates alone. The time saved helps us focus on driving marketing campaigns throughout the golf season.\""
+#: src/views/PricingPage.js:89
+#, js-format
+msgctxt "pricing cta"
+msgid "Get 5 sites for %s once"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:93
+msgctxt "pricing badge"
+msgid "Most popular"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:94
+msgctxt "pricing card"
+msgid "1 site"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:94
+msgctxt "pricing card"
+msgid "5 sites"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:98
+msgctxt "pricing card"
+msgid "/year"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:98
+msgctxt "pricing card"
+msgid "once"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:11
+msgctxt "pricing hero"
+msgid "Hit the 3-row limit? Pro removes it."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:11
+msgctxt "pricing hero"
+msgid "Bulk edit hundreds of products, orders, coupons or users in one go, with undo if you change your mind."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:13
+msgctxt "pricing hero"
+msgid "Bulk edit all your selected rows in one go."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:13
+msgctxt "pricing hero"
+msgid "Change prices, stock, status and more for every selected row at once, with undo."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:15
+#: src/views/PricingPage.js:276
+msgctxt "pricing hero"
+msgid "Bulk edit anything, in one go."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:15
+msgctxt "pricing hero"
+msgid "Products, orders, coupons, users, even custom fields. Lite saves 3 rows at once. Pro has no limit, plus undo."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:127
+msgctxt "pricing banner"
+msgid "50% OFF"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:128
+msgctxt "pricing banner"
+msgid "Limited-period offer ends in"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:130
+msgctxt "pricing banner"
+msgid "· Prices go up once the timer ends."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:133
+msgctxt "pricing banner"
+msgid "25% off applied. The prices below already include it."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:139
+msgctxt "pricing hero"
+msgid "Smart Manager Pro"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:146
+msgctxt "pricing tab"
+msgid "Billing"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:148
 msgctxt "pricing tab"
 msgid "Annual"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:151
 msgctxt "pricing tab"
-msgid "Lifetime"
+msgid "Lifetime · pay once"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing tab badge"
-msgid "One-time"
+#: src/views/PricingPage.js:161
+msgctxt "pricing assurance"
+msgid "30-day refund"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing card"
-msgid "1 Site"
+#: src/views/PricingPage.js:162
+msgctxt "pricing assurance"
+msgid "Same price at renewal"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$199"
+#: src/views/PricingPage.js:163
+msgctxt "pricing assurance"
+msgid "Secure checkout · Cards · PayPal"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$129"
+#: src/views/PricingPage.js:166
+msgctxt "pricing note"
+msgid "Prices go up once the timer ends."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$149"
+#: src/views/PricingPage.js:172
+msgctxt "testimonial"
+msgid "“Smart Manager does the work of 10 plugins in just 1. It’s sleek, light and fast. I can manage coupons, users, products, orders… everything I need, all in one plugin.”"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "Billed annually"
+#: src/views/PricingPage.js:173
+msgctxt "testimonial"
+msgid "Nuno Palha, Nuno Palha Academy"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "pricing cta"
-msgid "Buy Now →"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing badge"
-msgid "Best Seller"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing card"
-msgid "5 Sites"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$249"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$162"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$187"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$549"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$357"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$412"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "Pay once, use forever"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$599"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$389"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "pricing"
-msgid "$449"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "15,000+"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "Active Stores"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "4.4"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "280+ Reviews"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "15 Years"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "credibility booster"
-msgid "In Business"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "features heading"
-msgid "Unlock powerful time-saving features with Pro"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "features subheading"
-msgid "Upgrade now to enjoy advanced capabilities, enhanced features, improved performance, and premium support on demand."
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:180
 msgctxt "comparison table"
-msgid "FEATURES"
+msgid "What changes when you go Pro"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:181
 msgctxt "comparison table"
-msgid "LITE (FREE)"
+msgid "Only the differences. Everything in Lite stays."
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:184
 msgctxt "comparison table"
-msgid "PRO"
+msgid "Feature"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:184
 msgctxt "comparison table"
-msgid "Supported Post Types"
+msgid "Lite"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:184
 msgctxt "comparison table"
-msgid "WordPress Posts, WooCommerce Products, Product Variations, Orders, Coupons"
+msgid "Pro"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:186
 msgctxt "comparison table"
-msgid "Everything in Lite + WordPress Pages, Media, Users, SEO plugins, WooCommerce Subscriptions, Bookings, Memberships, Product Add-ons, Brands..."
+msgid "Inline editing"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:186
 msgctxt "comparison table"
-msgid "all custom post types and their custom fields"
+msgid "3 rows at once"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "10+ Supported Languages"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Chinese, Dutch, French, German, Italian, Japanese, Russian, Spanish…"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Inline (Direct) editing"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Upto three records without saving"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:186
 msgctxt "comparison table"
 msgid "Unlimited"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:187
 msgctxt "comparison table"
-msgid "Add or Delete Records"
+msgid "Bulk edit"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:187
 msgctxt "comparison table"
-msgid "Import products CSV"
+msgid "Prices, stock, status and any field, for every selected record at once"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:188
 msgctxt "comparison table"
-msgid "Columns (Show / Hide / Sort)"
+msgid "Undo a bulk edit"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:188
 msgctxt "comparison table"
-msgid "WooCommerce Product Stock Log (Product History)"
+msgid "Included"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:189
 msgctxt "comparison table"
-msgid "Simple Search"
+msgid "Post types"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:189
 msgctxt "comparison table"
-msgid "Advanced Search Using \"AND\" Filter"
+msgid "Products, variations, orders, coupons, posts"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:189
 msgctxt "comparison table"
-msgid "Advanced Search Using \"OR\" Filter"
+msgid "Everything in Lite + pages, media, users, subscriptions, bookings, memberships, any custom post type and its custom fields"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:190
 msgctxt "comparison table"
-msgid "Saved Searches"
+msgid "Schedule and save bulk edits"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:190
 msgctxt "comparison table"
-msgid "AI-Powered Advanced Search for Products"
+msgid "Run later, or reuse with one click"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:191
 msgctxt "comparison table"
-msgid "Bulk Edit / Batch Update"
+msgid "Export to CSV"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:191
 msgctxt "comparison table"
-msgid "Set to, Append, Prepend, Increase / Decrease by %, Increase / Decrease by number, Set datetime to, Set date to, Set time to, Upload images and many more..."
+msgid "Included. Large exports run in the background."
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:192
 msgctxt "comparison table"
-msgid "Undo Inline & Bulk Edits"
+msgid "Custom views"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:192
 msgctxt "comparison table"
-msgid "Schedule Bulk Edits"
+msgid "Save the columns and filters you use most"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Saved Bulk Edits"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Export All / Selected / Filtered Records As CSV"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Only WooCommerce Products Stock Columns"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "All Columns"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Scheduled CSV Exports for WooCommerce Orders"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Duplicate Single / Multiple Records"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Duplicate All Records In A Single Click"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Create Column Sets / Custom Views"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Print PDF Invoices"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Print Packing Slips For WooCommerce Orders In Bulk"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Manage WordPress User Roles"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "User-role / user based dashboard restrictions"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "View Customer Lifetime Value (LTV)"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Manage Custom Taxonomies"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Rename Column Headers"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Auto-generate product SKUs"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Manage Unattached Media"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "WPML compatibility"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:193
 msgctxt "comparison table"
 msgid "Support"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:193
 msgctxt "comparison table"
-msgid "WordPress Forum"
+msgid "WordPress.org forum"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:193
 msgctxt "comparison table"
-msgid "Email, Phone, Video Calls"
+msgid "Email, phone and video calls with the developers"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:198
 msgctxt "comparison table"
-msgid "Pricing"
+msgid "See the full Lite vs Pro comparison →"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "comparison table"
-msgid "Free"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "comparison table cta"
-msgid "Buy Smart Manager Pro →"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "\"Smart Manager is a life-saver!\""
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "The plugin has saved me HOURS (maybe even days) of work! It"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "makes tedious tasks really simple and quick"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "The support team is fantastic too. Totally worth purchasing the premium version."
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "The BBCream Girl"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "\"Scaled 500+ products with bulk editing\""
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "Smart Manager plugin lets me add and update entire product lines in minutes. Managing such a rapidly expanding catalog would be impossible with the traditional WooCommerce product editor."
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "Nicolai Grut"
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "\"20 or 30 times quicker store management\""
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "I've got over 200 products and dreaded managing them one by one. Smart Manager Pro plugin lets me do this so much quicker, probably 20 or 30 times quicker. It is an absolutely invaluable tool."
-msgstr ""
-
-#: assets/js/admin.js:1
-msgctxt "testimonial"
-msgid "Brian Batcher"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:204
 msgctxt "cost savings section"
 msgid "One plugin, every data type"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:205
 msgctxt "cost savings section"
-msgid "Replace $364 of plugins with one plugin"
+msgid "Replaces $364 of single-purpose plugins"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cost savings section"
-msgid "Bulk edit products, orders, coupons, users, subscriptions, and 100+ other post types from one place with Smart Manager Pro."
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:208
 msgctxt "cost savings table"
-msgid "Manage and bulk edit"
+msgid "Bulk edit"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:208
 msgctxt "cost savings table"
-msgid "Typical separate plugin (avg. price)"
+msgid "Typical separate plugin"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:208
 msgctxt "cost savings table"
-msgid "Using Smart Manager Pro"
+msgid "Smart Manager Pro"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:210
 msgctxt "cost savings table"
 msgid "Products"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cost savings table"
-msgid "$79"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:210
+#: src/views/PricingPage.js:211
+#: src/views/PricingPage.js:212
+#: src/views/PricingPage.js:213
+#: src/views/PricingPage.js:214
+#: src/views/PricingPage.js:215
+#: src/views/PricingPage.js:216
 msgctxt "cost savings table"
 msgid "Included"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:211
 msgctxt "cost savings table"
 msgid "Attributes, tags, taxonomies"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cost savings table"
-msgid "$49"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:212
 msgctxt "cost savings table"
 msgid "Orders"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cost savings table"
-msgid "$69"
-msgstr ""
-
-#: assets/js/admin.js:1
+#: src/views/PricingPage.js:213
 msgctxt "cost savings table"
 msgid "Coupons"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:214
 msgctxt "cost savings table"
-msgid "Users (Customers)"
+msgid "Users (customers)"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:215
 msgctxt "cost savings table"
-msgid "Posts and Pages"
+msgid "Posts and pages"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:216
 msgctxt "cost savings table"
-msgid "Subscriptions, bookings, memberships, courses, other post types"
+msgid "Subscriptions, bookings, memberships, courses"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:216
 msgctxt "cost savings table"
-msgid "Few or no bulk edit plugins exist; support is limited to a handful of post types"
+msgid "Few or none exist"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:218
 msgctxt "cost savings table"
-msgid "Total cost"
+msgid "Total"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:219
 msgctxt "cost savings table"
-msgid "$364 (6 separate plugins)"
+msgid "$364 for 6 plugins"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:220
+#, js-format
 msgctxt "cost savings table"
-msgid "$129 (1 plugin)"
+msgid "%s/yr for 1 plugin"
 msgstr ""
 
 #: assets/js/admin.js:1
+#: src/views/PricingPage.js:220
+#, js-format
 msgctxt "cost savings table"
-msgid "$149 (1 plugin)"
+msgid "%s once, for 1 plugin"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cost savings section"
-msgid "Bulk editing 1,000 products takes about 2 minutes with Smart Manager Pro, compared with 3 to 30 hours one-by-one. Upgrade to Pro and replace the plugin stack with one license."
+#: src/views/PricingPage.js:229
+msgctxt "testimonial"
+msgid "Store owners who made the switch"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "cta button"
-msgid "Upgrade to Smart Manager Pro →"
+#: src/views/PricingPage.js:232
+msgctxt "testimonial"
+msgid "“10+ hours saved every month”"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust heading"
-msgid "Buy with confidence – you're in good hands"
+#: src/views/PricingPage.js:233
+msgctxt "testimonial"
+msgid "With Smart Manager’s Bulk Edit, Export, and Custom Views, we save more than 10 hours every month on stock and price updates alone."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "You're buying from the best!"
+#: src/views/PricingPage.js:234
+msgctxt "testimonial"
+msgid "David Hunter, CEO, Shot Scope"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Rest assured that you will be well taken care of when you buy from StoreApps."
+#: src/views/PricingPage.js:237
+msgctxt "testimonial"
+msgid "“Scaled 500+ products with bulk editing”"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Top selling plugins for marketing and store management"
+#: src/views/PricingPage.js:238
+msgctxt "testimonial"
+msgid "Smart Manager lets me add and update entire product lines in minutes. Managing such a rapidly expanding catalog would be impossible with the traditional WooCommerce editor."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Official WooCommerce"
+#: src/views/PricingPage.js:239
+msgctxt "testimonial"
+msgid "Nicolai Grut, Grut Brushes"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "and GoDaddy partner"
+#: src/views/PricingPage.js:246
+msgctxt "pricing faq"
+msgid "Before you buy"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Founded in 2011, one of the early Woo third party developers"
+#: src/views/PricingPage.js:249
+msgctxt "pricing faq"
+msgid "What happens after the first year?"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "45k+ paid stores,"
+#: src/views/PricingPage.js:251
+#, js-format
+msgctxt "pricing faq"
+msgid "It renews at the same price you pay today: %1$s/year for 1 site, %2$s/year for 5 sites. No price jump in year two."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "300k+ users, millions of downloads"
+#: src/views/PricingPage.js:254
+msgctxt "pricing faq"
+msgid "Can I get a refund?"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Consistent 5 star review ratings"
+#: src/views/PricingPage.js:255
+msgctxt "pricing faq"
+msgid "Yes, within 30 days of purchase. If something’s broken or Pro doesn’t work for your store, our developers will help you fix it first. If it still doesn’t work, you get a full refund."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "WordPress"
+#: src/views/PricingPage.js:258
+msgctxt "pricing faq"
+msgid "What happens to my Lite settings?"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "community contributor"
+#: src/views/PricingPage.js:259
+msgctxt "pricing faq"
+msgid "Nothing changes. Pro adds its features on top of Lite, and your settings, columns and data stay as they are."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid ", sponsor, speaker."
+#: src/views/PricingPage.js:262
+msgctxt "pricing faq"
+msgid "Is it safe to edit hundreds of rows?"
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Friendly support from top quality developers"
+#: src/views/PricingPage.js:263
+msgctxt "pricing faq"
+msgid "Nothing changes until you click Save, and Pro keeps an edit history so you can undo a bulk edit in one click."
 msgstr ""
 
 #: assets/js/admin.js:1
-msgctxt "trust section"
-msgid "Our plugins are easy to use. We also have ample documentation. But whenever you need further assistance, you will get support from the same people who develop these plugins! We make sure you succeed!"
+#: src/views/PricingPage.js:266
+msgctxt "pricing faq"
+msgid "What do I get with the Lifetime plan?"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:267
+msgctxt "pricing faq"
+msgid "Pay once and get all updates, fixes and new features for life."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:278
+msgctxt "pricing bottom"
+msgid "50% off"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:278
+msgctxt "pricing bottom"
+msgid "ends in"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:281
+msgctxt "pricing bottom"
+msgid "25% off"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:281
+msgctxt "pricing bottom"
+msgid "applied."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/PricingPage.js:288
+msgctxt "pricing bottom"
+msgid "· 30-day refund · Same price at renewal"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: assets/js/smart-manager-product.js:1000
+#: assets/js/smart-manager.js:2263
+#: assets/js/smart-manager.js:2311
+#: assets/js/smart-manager.js:2374
+#: common-core/assets/js/core-base.js:620
+#: pro/common-pro/assets/js/base.js:61
+msgctxt "button"
+msgid "Ok"
+msgstr ""
+
+#: assets/js/admin.js:1
+msgctxt "modal close button title"
+msgid "Close [ESC]"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:14
+msgctxt "pro offer pop-up"
+msgid "Update prices, stock, categories, custom fields. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:15
+msgctxt "pro offer pop-up"
+msgid "Change status, add notes or update shipping for every selected order. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:16
+msgctxt "pro offer pop-up"
+msgid "Change amounts, expiry dates and usage limits in one go. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:17
+msgctxt "pro offer pop-up"
+msgid "Update roles, billing and shipping details in one go. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:18
+#: src/views/LiteUpsellModal.js:19
+msgctxt "pro offer pop-up"
+msgid "Change status, author, categories or dates in one go. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:25
+msgctxt "pro offer pop-up"
+msgid "Update any field across any dashboard in one go. Undo anytime."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:26
+msgctxt "pro offer pop-up"
+msgid "rows"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:27
+msgctxt "pro offer pop-up"
+msgid "row"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:87
+msgctxt "bulk edit pop-up"
+msgid "Bulk edit is a Pro feature"
+msgstr ""
+
+#. translators: 1: number of selected records, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:89
+#, js-format
+msgctxt "bulk edit pop-up"
+msgid "1 %s selected"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:89
+#, js-format
+msgctxt "bulk edit pop-up"
+msgid "%1$d %2$s selected"
+msgstr ""
+
+#. translators: 1: number of selected records, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:95
+#, js-format
+msgctxt "bulk edit pop-up"
+msgid "Bulk edit all %1$d %2$s in one go."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:95
+#, js-format
+msgctxt "bulk edit pop-up"
+msgid "Bulk edit 1 %s in one go."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:95
+msgctxt "bulk edit pop-up"
+msgid "Bulk edit anything, in one go."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:99
+msgctxt "bulk edit pop-up"
+msgid "Bulk edit in Smart Manager Pro"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:100
+msgctxt "bulk edit pop-up"
+msgid "Watch the full video: 100 minutes of work done in 37 seconds"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:103
+msgctxt "bulk edit pop-up"
+msgid "100 minutes of work, done in 37 seconds"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:107
+msgctxt "bulk edit pop-up"
+msgid "Not now"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:108
+msgctxt "bulk edit pop-up"
+msgid "Same price at renewal · 30-day refund"
+msgstr ""
+
+#. translators: 1: number of saved records, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:120
+#, js-format
+msgctxt "save success pop-up"
+msgid "1 %s updated"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:120
+#, js-format
+msgctxt "save success pop-up"
+msgid "%1$d %2$s updated"
+msgstr ""
+
+#. translators: %d: minutes saved
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:122
+msgctxt "save success pop-up"
+msgid "1 min saved"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:122
+#, js-format
+msgctxt "save success pop-up"
+msgid "%d mins saved"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:129
+#, js-format
+msgctxt "save success pop-up"
+msgid "That was %1$d %2$s."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:129
+#, js-format
+msgctxt "save success pop-up"
+msgid "That was one %s."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:130
+msgctxt "save success pop-up"
+msgid "Pro updates hundreds in one click."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:134
+msgctxt "save success pop-up"
+msgid "Keep editing"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:135
+msgctxt "save success pop-up"
+msgid "Same price at renewal · 30-day money-back guarantee"
+msgstr ""
+
+#. translators: 1: number of records Lite saves at once, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:148
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "Lite saves %1$d %2$s at once"
+msgstr ""
+
+#. translators: 1: number of edited records, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:151
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "1 %s edited, waiting to be saved"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:151
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "%1$d %2$s edited, waiting to be saved"
+msgstr ""
+
+#. translators: 1: number of records Lite saves at once, 2: dashboard name, e.g. orders
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:153
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "Lite only allows you to save %1$d %2$s at once."
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:154
+msgctxt "inline edit limit pop-up"
+msgid "To remove this limit, upgrade to Pro."
+msgstr ""
+
+#. translators: %s: dashboard name in the singular (e.g. order), %d: number of edited records
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:157
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "Save this %s now"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:157
+#, js-format
+msgctxt "inline edit limit pop-up"
+msgid "Save these %d now"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:160
+msgctxt "inline edit limit pop-up"
+msgid "Same price at renewal · 30-day refund"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: pro/assets/js/smart-manager.js:2074
+#: src/views/LiteUpsellModal.js:186
+msgctxt "button"
+msgid "Close"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:193
+msgctxt "pro offer pop-up"
+msgid "50% off"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:193
+msgctxt "pro offer pop-up"
+msgid "ends in"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:196
+#, js-format
+msgctxt "pro offer pop-up"
+msgid "· then %s/yr"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:200
+msgctxt "pro offer pop-up"
+msgid "Missed the 50%?"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:201
+msgctxt "pro offer pop-up"
+msgid "Get 25% off:"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:201
+msgctxt "pro offer pop-up"
+msgid "/yr"
+msgstr ""
+
+#: assets/js/admin.js:1
+#: src/views/LiteUpsellModal.js:207
+#, js-format
+msgctxt "pro offer pop-up"
+msgid "Get Pro for %s/yr"
 msgstr ""
 
 #: assets/js/smart-manager-product.js:83
@@ -3899,24 +4727,6 @@ msgctxt "button"
 msgid "Remove all"
 msgstr ""
 
-#: assets/js/smart-manager-product.js:520
-#: assets/js/smart-manager-product.js:1153
-#: assets/js/smart-manager.js:2888
-#: assets/js/smart-manager.js:5156
-#: common-core/assets/js/core-base.js:653
-#: pro/assets/js/smart-manager.js:2477
-#: pro/common-pro/assets/js/base.js:82
-msgctxt "button"
-msgid "Cancel"
-msgstr ""
-
-#: assets/js/smart-manager-product.js:524
-#: assets/js/smart-manager-product.js:1200
-#: assets/js/smart-manager.js:5079
-msgctxt "button"
-msgid "Save"
-msgstr ""
-
 #: assets/js/smart-manager-product.js:558
 #: assets/js/smart-manager-product.js:559
 msgctxt "button"
@@ -3934,8 +4744,8 @@ msgid "Add to gallery"
 msgstr ""
 
 #: assets/js/smart-manager-product.js:693
-#: assets/js/smart-manager.js:2212
-#: assets/js/smart-manager.js:2732
+#: assets/js/smart-manager.js:2217
+#: assets/js/smart-manager.js:2737
 msgctxt "process name"
 msgid "Inline Edit"
 msgstr ""
@@ -3955,16 +4765,6 @@ msgctxt "modal title"
 msgid "Attribute"
 msgstr ""
 
-#: assets/js/smart-manager-product.js:1000
-#: assets/js/smart-manager.js:2258
-#: assets/js/smart-manager.js:2306
-#: assets/js/smart-manager.js:2369
-#: common-core/assets/js/core-base.js:620
-#: pro/common-pro/assets/js/base.js:61
-msgctxt "button"
-msgid "Ok"
-msgstr ""
-
 #: assets/js/smart-manager-product.js:1070
 msgctxt "stock notice"
 msgid "product"
@@ -3981,6 +4781,7 @@ msgid "Stock management will be enabled"
 msgstr ""
 
 #: assets/js/smart-manager-product.js:1074
+#, js-format
 msgctxt "stock notice"
 msgid "WooCommerce requires <span class='font-semibold'>'Manage Stock'</span> to be enabled to track stock quantity. Smart Manager will set <span class='font-semibold'>'Manage Stock'</span> to <span class='font-semibold'>'Yes'</span> for %d <span class='font-semibold'>edited</span> %s."
 msgstr ""
@@ -4013,7 +4814,7 @@ msgstr ""
 
 #: assets/js/smart-manager-product.js:1152
 #: assets/js/smart-manager-product.js:1200
-#: assets/js/smart-manager.js:5371
+#: assets/js/smart-manager.js:5381
 msgctxt "button"
 msgid "Save Changes"
 msgstr ""
@@ -4050,7 +4851,8 @@ msgstr ""
 
 #. translators: %1$s: dashboard display name %2$s: success message %3$s: pricing page link
 #: assets/js/smart-manager.js:310
-#: assets/js/smart-manager.js:2505
+#: assets/js/smart-manager.js:2510
+#, js-format
 msgctxt "modal content"
 msgid "For managing %1$s, %2$s %3$s version"
 msgstr ""
@@ -4182,12 +4984,14 @@ msgstr ""
 
 #. translators: %s is the search type (Simple or Advanced)
 #: assets/js/smart-manager.js:1072
+#, js-format
 msgctxt "tooltip"
 msgid "Switch to %s"
 msgstr ""
 
 #. translators: %s is the search type (Simple or Advanced)
 #: assets/js/smart-manager.js:1074
+#, js-format
 msgctxt "search type"
 msgid "%s Search"
 msgstr ""
@@ -4219,6 +5023,7 @@ msgstr ""
 
 #. translators: 1: number of filters, 2: pluralized 's' for filters
 #: assets/js/smart-manager.js:1201
+#, js-format
 msgctxt "tooltip"
 msgid "%1$d filter%2$s applied - Click to edit"
 msgstr ""
@@ -4229,7 +5034,7 @@ msgid "Advanced Search"
 msgstr ""
 
 #: assets/js/smart-manager.js:1231
-#: assets/js/smart-manager.js:2776
+#: assets/js/smart-manager.js:2781
 msgctxt "modal content"
 msgid "the selected record"
 msgstr ""
@@ -4258,6 +5063,7 @@ msgstr ""
 
 #. translators: %s: dashboard display name
 #: assets/js/smart-manager.js:1517
+#, js-format
 msgctxt "bottom bar status"
 msgid "No %s Found"
 msgstr ""
@@ -4272,659 +5078,672 @@ msgctxt "action column header title"
 msgid "Column Manager"
 msgstr ""
 
-#: assets/js/smart-manager.js:2621
+#: assets/js/smart-manager.js:2626
 msgctxt "search switch notice for custom views"
 msgid "Cannot switch search when using Custom Views"
 msgstr ""
 
-#: assets/js/smart-manager.js:2663
-#: assets/js/smart-manager.js:3052
-#: assets/js/smart-manager.js:3056
-#: pro/assets/js/smart-manager.js:1797
-#: pro/assets/js/smart-manager.js:1820
-#: pro/assets/js/smart-manager.js:2344
-#: pro/assets/js/smart-manager.js:2508
+#: assets/js/smart-manager.js:2668
+#: assets/js/smart-manager.js:3064
+#: assets/js/smart-manager.js:3068
+#: pro/assets/js/smart-manager.js:1798
+#: pro/assets/js/smart-manager.js:1821
+#: pro/assets/js/smart-manager.js:2345
+#: pro/assets/js/smart-manager.js:2509
 msgctxt "modal title"
 msgid "Note:"
 msgstr ""
 
-#: assets/js/smart-manager.js:2664
+#: assets/js/smart-manager.js:2669
 msgctxt "modal content"
 msgid "Currently simple search cannot be applied when advanced search is active. If you want the ability to apply simple search on top of advanced search results, please consider submitting a"
 msgstr ""
 
-#: assets/js/smart-manager.js:2664
-#: assets/js/smart-manager.js:3053
-#: assets/js/smart-manager.js:3056
-#: pro/assets/js/smart-manager.js:2510
+#: assets/js/smart-manager.js:2669
+#: assets/js/smart-manager.js:3065
+#: assets/js/smart-manager.js:3068
+#: pro/assets/js/smart-manager.js:2511
 msgctxt "modal content"
 msgid "feature request"
 msgstr ""
 
-#: assets/js/smart-manager.js:2664
-#: assets/js/smart-manager.js:3053
+#: assets/js/smart-manager.js:2669
+#: assets/js/smart-manager.js:3065
 msgctxt "modal content"
 msgid "to help us prioritize this enhancement."
 msgstr ""
 
-#: assets/js/smart-manager.js:2673
+#: assets/js/smart-manager.js:2678
 msgctxt "simple search notice for custom views"
 msgid "Search string cannot be edited when using Custom Views"
 msgstr ""
 
-#: assets/js/smart-manager.js:2695
+#: assets/js/smart-manager.js:2700
 msgctxt "notification"
 msgid "Please edit a record"
 msgstr ""
 
-#: assets/js/smart-manager.js:2703
+#: assets/js/smart-manager.js:2708
 msgctxt "notification"
 msgid "Please enter user email"
 msgstr ""
 
-#: assets/js/smart-manager.js:2703
+#: assets/js/smart-manager.js:2708
 msgctxt "notification"
 msgid "Enable"
 msgstr ""
 
-#: assets/js/smart-manager.js:2703
+#: assets/js/smart-manager.js:2708
 msgctxt "notification"
 msgid "User Email"
 msgstr ""
 
-#: assets/js/smart-manager.js:2703
+#: assets/js/smart-manager.js:2708
 msgctxt "notification"
 msgid "column if not enabled using"
 msgstr ""
 
-#: assets/js/smart-manager.js:2703
+#: assets/js/smart-manager.js:2708
 msgctxt "notification"
 msgid "column show/hide functionality"
 msgstr ""
 
-#: assets/js/smart-manager.js:2764
-#: assets/js/smart-manager.js:2987
+#: assets/js/smart-manager.js:2769
+#: assets/js/smart-manager.js:2999
 msgctxt "notification"
 msgid "Please select a record"
 msgstr ""
 
-#: assets/js/smart-manager.js:2770
+#: assets/js/smart-manager.js:2775
 msgctxt "notification"
 msgid "To delete more than"
 msgstr ""
 
-#: assets/js/smart-manager.js:2770
+#: assets/js/smart-manager.js:2775
 msgctxt "notification"
 msgid "records at a time"
 msgstr ""
 
-#: assets/js/smart-manager.js:2770
+#: assets/js/smart-manager.js:2775
 msgctxt "notification"
 msgid "upgrade to Pro"
 msgstr ""
 
-#: assets/js/smart-manager.js:2775
+#: assets/js/smart-manager.js:2780
 msgctxt "modal content"
 msgid "all items in search results"
 msgstr ""
 
-#: assets/js/smart-manager.js:2775
+#: assets/js/smart-manager.js:2780
 msgctxt "modal content"
 msgid "all"
 msgstr ""
 
-#: assets/js/smart-manager.js:2776
+#: assets/js/smart-manager.js:2781
 msgctxt "modal content"
 msgid "the selected records"
 msgstr ""
 
-#: assets/js/smart-manager.js:2829
+#: assets/js/smart-manager.js:2840
 msgctxt "notification"
 msgid "For editing more records upgrade to Pro"
 msgstr ""
 
 #. translators: %s: dashboard display name
-#: assets/js/smart-manager.js:2855
+#: assets/js/smart-manager.js:2867
+#, js-format
 msgctxt "modal title"
 msgid "New %s"
 msgstr ""
 
 #. translators: %s: dashboard display name
-#: assets/js/smart-manager.js:2861
+#: assets/js/smart-manager.js:2873
+#, js-format
 msgctxt "modal content"
 msgid "Choose how many %s you want to add to the table"
 msgstr ""
 
-#: assets/js/smart-manager.js:2868
+#: assets/js/smart-manager.js:2880
 msgctxt "modal note"
 msgid "These rows will be added to your table and marked as drafts until you save"
 msgstr ""
 
-#: assets/js/smart-manager.js:2874
-#: pro/assets/js/smart-manager.js:2450
+#: assets/js/smart-manager.js:2886
+#: pro/assets/js/smart-manager.js:2451
 msgctxt "button"
 msgid "Create"
 msgstr ""
 
 #. translators: %s: pricing page link
-#: assets/js/smart-manager.js:2911
-#: assets/js/smart-manager.js:2938
+#: assets/js/smart-manager.js:2923
+#: assets/js/smart-manager.js:2950
+#, js-format
 msgctxt "notification"
 msgid "Custom Views available (Only in %s)"
 msgstr ""
 
-#: assets/js/smart-manager.js:2924
+#: assets/js/smart-manager.js:2936
 msgctxt "modal content"
 msgid "This will"
 msgstr ""
 
-#: assets/js/smart-manager.js:2924
+#: assets/js/smart-manager.js:2936
 msgctxt "modal content"
 msgid "the current view. Are you sure you want to continue?"
 msgstr ""
 
-#: assets/js/smart-manager.js:2929
+#: assets/js/smart-manager.js:2941
 msgctxt "notification"
 msgid "View deleted successfully!"
 msgstr ""
 
-#: assets/js/smart-manager.js:3021
+#: assets/js/smart-manager.js:3033
 msgctxt "modal title"
 msgid "Selected Records - Visible Columns"
 msgstr ""
 
-#: assets/js/smart-manager.js:3031
+#: assets/js/smart-manager.js:3043
 msgctxt "notification"
 msgid "Comming soon"
 msgstr ""
 
-#: assets/js/smart-manager.js:3037
+#: assets/js/smart-manager.js:3049
 msgctxt "button"
 msgid "selected records"
 msgstr ""
 
-#: assets/js/smart-manager.js:3038
+#: assets/js/smart-manager.js:3050
 msgctxt "modal content"
 msgid "This will duplicate only the records in posts, postmeta and related taxonomies."
 msgstr ""
 
-#: assets/js/smart-manager.js:3039
+#: assets/js/smart-manager.js:3051
 msgctxt "modal content"
 msgid "Are you sure you want to duplicate the "
 msgstr ""
 
-#: assets/js/smart-manager.js:3053
+#: assets/js/smart-manager.js:3065
 msgctxt "modal content"
 msgid "Individual variation duplication is not currently supported. Please consider submitting a"
 msgstr ""
 
-#: assets/js/smart-manager.js:3056
+#: assets/js/smart-manager.js:3068
 msgctxt "modal content"
 msgid "Product duplication applies to the parent product and all its variations collectively. Individual variations cannot be duplicated separately at this time. If this feature is important to you, please consider submitting a"
 msgstr ""
 
 #. translators: %s is the Pro version name
-#: assets/js/smart-manager.js:3074
+#: assets/js/smart-manager.js:3086
+#, js-format
 msgctxt "notification"
 msgid "Duplicate Records (Only in %s)"
 msgstr ""
 
-#: assets/js/smart-manager.js:3558
+#: assets/js/smart-manager.js:3566
 msgctxt "notification"
 msgid "An error occurred while saving data."
 msgstr ""
 
-#: assets/js/smart-manager.js:3624
+#: assets/js/smart-manager.js:3634
 msgctxt "notification"
 msgid "You have entered incorrect data in the highlighted cells."
 msgstr ""
 
-#: assets/js/smart-manager.js:3637
+#: assets/js/smart-manager.js:3647
 msgctxt "modal title"
 msgid "Note"
 msgstr ""
 
-#: assets/js/smart-manager.js:3650
+#: assets/js/smart-manager.js:3660
 #: common-core/assets/js/core-base.js:373
 msgctxt "modal title"
 msgid "Warning"
 msgstr ""
 
-#: assets/js/smart-manager.js:3651
+#: assets/js/smart-manager.js:3661
 #: common-core/assets/js/core-base.js:374
 msgctxt "modal content"
 msgid "Are you sure?"
 msgstr ""
 
-#: assets/js/smart-manager.js:3657
-#: assets/js/smart-manager.js:5737
+#: assets/js/smart-manager.js:3667
+#: assets/js/smart-manager.js:5747
 #: common-core/assets/js/core-base.js:378
 msgctxt "button"
 msgid "Yes"
 msgstr ""
 
-#: assets/js/smart-manager.js:3673
-#: assets/js/smart-manager.js:5109
-#: assets/js/smart-manager.js:5754
+#: assets/js/smart-manager.js:3683
+#: assets/js/smart-manager.js:5119
+#: assets/js/smart-manager.js:5764
 #: common-core/assets/js/core-base.js:391
 msgctxt "button"
 msgid "No"
 msgstr ""
 
-#: assets/js/smart-manager.js:3885
+#: assets/js/smart-manager.js:3895
 msgctxt "notification"
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: assets/js/smart-manager.js:3903
+#: assets/js/smart-manager.js:3913
 msgctxt "export button"
 msgid "Entire Store"
 msgstr ""
 
-#: assets/js/smart-manager.js:3905
+#: assets/js/smart-manager.js:3915
 msgctxt "schedule export button"
 msgid "Schedule Export"
 msgstr ""
 
-#: assets/js/smart-manager.js:3906
+#: assets/js/smart-manager.js:3916
 msgctxt "manage scheduled exports button"
 msgid "Manage Scheduled Exports"
 msgstr ""
 
-#: assets/js/smart-manager.js:4570
+#: assets/js/smart-manager.js:4580
 msgctxt "bottom bar display name for tasks"
 msgid "Tasks"
 msgstr ""
 
-#: assets/js/smart-manager.js:4670
+#: assets/js/smart-manager.js:4680
 msgctxt "button"
 msgid "Undo Selected"
 msgstr ""
 
-#: assets/js/smart-manager.js:4681
+#: assets/js/smart-manager.js:4691
 msgctxt "button"
 msgid "Delete Selected"
 msgstr ""
 
-#: assets/js/smart-manager.js:4708
+#: assets/js/smart-manager.js:4718
 msgctxt "tooltip"
 msgid "Back to Dashboard"
 msgstr ""
 
-#: assets/js/smart-manager.js:4712
+#: assets/js/smart-manager.js:4722
 msgctxt "button"
 msgid "Back to Dashboard"
 msgstr ""
 
-#: assets/js/smart-manager.js:4718
+#: assets/js/smart-manager.js:4728
 msgctxt "dashboard title"
 msgid "History"
 msgstr ""
 
-#: assets/js/smart-manager.js:4725
+#: assets/js/smart-manager.js:4735
 msgctxt "button"
 msgid "Clear History"
 msgstr ""
 
-#: assets/js/smart-manager.js:4729
+#: assets/js/smart-manager.js:4739
 msgctxt "button"
 msgid "Undo all"
 msgstr ""
 
-#: assets/js/smart-manager.js:4750
+#: assets/js/smart-manager.js:4760
 msgctxt "delete all history"
 msgid "All History"
 msgstr ""
 
-#: assets/js/smart-manager.js:4758
+#: assets/js/smart-manager.js:4768
 msgctxt "undo all tasks"
 msgid "All Tasks"
 msgstr ""
 
-#: assets/js/smart-manager.js:4788
+#: assets/js/smart-manager.js:4798
 msgctxt "tooltip"
 msgid "(Click to sort)"
 msgstr ""
 
-#: assets/js/smart-manager.js:4946
-#: assets/js/smart-manager.js:4948
+#: assets/js/smart-manager.js:4956
+#: assets/js/smart-manager.js:4958
 msgctxt "custom view"
 msgid "None"
 msgstr ""
 
 #. translators: %s is the parent dashboard name (e.g., Products, Orders, etc.)
-#: assets/js/smart-manager.js:4959
+#: assets/js/smart-manager.js:4969
+#, js-format
 msgctxt "tooltip"
 msgid "Clear this custom view and return to the main %s list"
 msgstr ""
 
-#: assets/js/smart-manager.js:4966
+#: assets/js/smart-manager.js:4976
 msgctxt "custom views"
 msgid "No custom views"
 msgstr ""
 
-#: assets/js/smart-manager.js:4977
+#: assets/js/smart-manager.js:4987
 msgctxt "dashboard name"
 msgid "Products"
 msgstr ""
 
 #. translators: %s is the dashboard name (e.g., Product, Order, etc.)
-#: assets/js/smart-manager.js:4979
-#: assets/js/smart-manager.js:5231
+#: assets/js/smart-manager.js:4989
+#: assets/js/smart-manager.js:5241
+#, js-format
 msgctxt "button"
 msgid "New %s"
 msgstr ""
 
-#: assets/js/smart-manager.js:4993
 #: assets/js/smart-manager.js:5003
+#: assets/js/smart-manager.js:5013
 msgctxt "label"
 msgid "Custom view:"
 msgstr ""
 
-#: assets/js/smart-manager.js:5024
+#: assets/js/smart-manager.js:5034
 msgctxt "label"
 msgid "Manage Columns"
 msgstr ""
 
-#: assets/js/smart-manager.js:5036
+#: assets/js/smart-manager.js:5046
 msgctxt "label"
 msgid "Custom view"
 msgstr ""
 
-#: assets/js/smart-manager.js:5037
+#: assets/js/smart-manager.js:5047
 #: pro/assets/js/smart-manager.js:796
 msgctxt "button"
 msgid "Reset"
 msgstr ""
 
-#: assets/js/smart-manager.js:5054
+#: assets/js/smart-manager.js:5064
 msgctxt "button"
 msgid "Create Custom View"
 msgstr ""
 
-#: assets/js/smart-manager.js:5071
-#: assets/js/smart-manager.js:5376
+#: assets/js/smart-manager.js:5081
+#: assets/js/smart-manager.js:5386
 msgctxt "button"
 msgid "Discard Changes"
 msgstr ""
 
-#: assets/js/smart-manager.js:5097
+#: assets/js/smart-manager.js:5107
 msgctxt "modal title"
 msgid "Discard Changes?"
 msgstr ""
 
-#: assets/js/smart-manager.js:5098
+#: assets/js/smart-manager.js:5108
 msgctxt "modal content"
 msgid "The changes you've made cannot be reverted. Do you want to discard all changes?"
 msgstr ""
 
-#: assets/js/smart-manager.js:5102
+#: assets/js/smart-manager.js:5112
 msgctxt "button"
 msgid "Yes, Discard"
 msgstr ""
 
-#: assets/js/smart-manager.js:5130
+#: assets/js/smart-manager.js:5140
+#, js-format
 msgctxt "modal content"
 msgid "Are you sure you want to delete the custom view \"%s\"? This action cannot be undone."
 msgstr ""
 
-#: assets/js/smart-manager.js:5136
+#: assets/js/smart-manager.js:5146
+#, js-format
 msgctxt "modal content"
 msgid "<strong>Note:</strong> This is a public view, created by another user (%s), deleting it will remove it for everyone who uses it."
 msgstr ""
 
-#: assets/js/smart-manager.js:5142
+#: assets/js/smart-manager.js:5152
 msgctxt "modal title"
 msgid "Attention"
 msgstr ""
 
-#: assets/js/smart-manager.js:5145
-#: assets/js/smart-manager.js:5364
+#: assets/js/smart-manager.js:5155
+#: assets/js/smart-manager.js:5374
 msgctxt "button"
 msgid "Delete"
 msgstr ""
 
 #. translators: %s is the custom view name
-#: assets/js/smart-manager.js:5151
+#: assets/js/smart-manager.js:5161
+#, js-format
 msgctxt "notification"
 msgid "Custom view \"%s\" deleted successfully!"
 msgstr ""
 
-#: assets/js/smart-manager.js:5302
+#: assets/js/smart-manager.js:5312
 msgctxt "pagination button"
 msgid "Previous"
 msgstr ""
 
-#: assets/js/smart-manager.js:5309
+#: assets/js/smart-manager.js:5319
 msgctxt "pagination button"
 msgid "Next"
 msgstr ""
 
-#: assets/js/smart-manager.js:5324
-#: assets/js/smart-manager.js:5419
+#: assets/js/smart-manager.js:5334
+#: assets/js/smart-manager.js:5429
 msgctxt "tooltip"
 msgid "Clear selection"
 msgstr ""
 
-#: assets/js/smart-manager.js:5331
-#: assets/js/smart-manager.js:5418
+#: assets/js/smart-manager.js:5341
+#: assets/js/smart-manager.js:5428
 msgctxt "selection status"
 msgid "selected"
 msgstr ""
 
-#: assets/js/smart-manager.js:5340
+#: assets/js/smart-manager.js:5350
 msgctxt "button"
 msgid "Bulk edit"
 msgstr ""
 
-#: assets/js/smart-manager.js:5347
+#: assets/js/smart-manager.js:5357
 msgctxt "button"
 msgid "Duplicate"
 msgstr ""
 
-#: assets/js/smart-manager.js:5351
+#: assets/js/smart-manager.js:5361
 msgctxt "button"
 msgid "Export selected"
 msgstr ""
 
-#: assets/js/smart-manager.js:5358
+#: assets/js/smart-manager.js:5368
 msgctxt "button"
 msgid "Print Invoice"
 msgstr ""
 
-#: assets/js/smart-manager.js:5401
+#: assets/js/smart-manager.js:5411
 msgctxt "inline edit status"
 msgid "unsaved changes"
 msgstr ""
 
-#: assets/js/smart-manager.js:5402
+#: assets/js/smart-manager.js:5412
 msgctxt "tooltip"
 msgid "Discard changes"
 msgstr ""
 
-#: assets/js/smart-manager.js:5410
+#: assets/js/smart-manager.js:5420
 msgctxt "dashboard name"
 msgid "products"
 msgstr ""
 
-#: assets/js/smart-manager.js:5439
+#: assets/js/smart-manager.js:5449
 msgctxt "floating prompt"
 msgid "Missing column?"
 msgstr ""
 
-#: assets/js/smart-manager.js:5440
+#: assets/js/smart-manager.js:5450
 msgctxt "floating prompt button"
 msgid "Open Column Manager"
 msgstr ""
 
-#: assets/js/smart-manager.js:5538
+#: assets/js/smart-manager.js:5548
 msgctxt "option"
 msgid "All (Search Results)"
 msgstr ""
 
-#: assets/js/smart-manager.js:5538
+#: assets/js/smart-manager.js:5548
 msgctxt "option"
 msgid "All (Entire Store)"
 msgstr ""
 
-#: assets/js/smart-manager.js:5546
+#: assets/js/smart-manager.js:5556
 msgctxt "option"
 msgid "Selected"
 msgstr ""
 
-#: assets/js/smart-manager.js:5555
-#: assets/js/smart-manager.js:5558
+#: assets/js/smart-manager.js:5565
+#: assets/js/smart-manager.js:5568
 msgctxt "option"
 msgid "Visible"
 msgstr ""
 
-#: assets/js/smart-manager.js:5556
+#: assets/js/smart-manager.js:5566
 msgctxt "option"
 msgid "Stock"
 msgstr ""
 
-#: assets/js/smart-manager.js:5564
+#: assets/js/smart-manager.js:5574
 msgctxt "modal content"
 msgid "Do you want to export"
 msgstr ""
 
-#: assets/js/smart-manager.js:5566
+#: assets/js/smart-manager.js:5576
 msgctxt "modal content"
 msgid " records "
 msgstr ""
 
-#: assets/js/smart-manager.js:5567
+#: assets/js/smart-manager.js:5577
 msgctxt "modal content"
 msgid "with "
 msgstr ""
 
-#: assets/js/smart-manager.js:5569
+#: assets/js/smart-manager.js:5579
 msgctxt "modal content"
 msgid "columns?"
 msgstr ""
 
 #. translators: %s is a link to the Pro version
-#: assets/js/smart-manager.js:5584
+#: assets/js/smart-manager.js:5594
+#, js-format
 msgctxt "notification"
 msgid "Please upgrade to %s to use this feature."
 msgstr ""
 
-#: assets/js/smart-manager.js:5683
+#: assets/js/smart-manager.js:5693
 msgctxt "progressbar modal title"
 msgid "Export CSV"
 msgstr ""
 
-#: assets/js/smart-manager.js:5690
+#: assets/js/smart-manager.js:5700
 msgctxt "notification"
 msgid "CSV Exported Successfully!"
 msgstr ""
 
-#: assets/js/smart-manager.js:5734
+#: assets/js/smart-manager.js:5744
 msgctxt "modal content"
 msgid "You have unsaved changes. Are you sure you want to continue?"
 msgstr ""
 
 #. translators: %s is a link to documentation on how to use bulk edit
-#: assets/js/smart-manager.js:5772
+#: assets/js/smart-manager.js:5797
+#, js-format
 msgctxt "modal description"
 msgid "Bulk Edit lets you update multiple fields for selected items or for your entire store at once. See the %s doc for the steps or watch the video below."
 msgstr ""
 
-#: assets/js/smart-manager.js:5772
+#: assets/js/smart-manager.js:5797
 msgctxt "modal description"
 msgid "how to do bulk edit"
 msgstr ""
 
-#: assets/js/smart-manager.js:5775
+#: assets/js/smart-manager.js:5800
 #: common-core/assets/js/core-base.js:545
 #: pro/assets/js/smart-manager.js:801
 msgctxt "modal title"
 msgid "Bulk Edit"
 msgstr ""
 
-#: assets/js/smart-manager.js:5775
+#: assets/js/smart-manager.js:5800
 msgctxt "modal title"
 msgid "Biggest Time Saver"
 msgstr ""
 
 #. translators: %s is a link to the Pro version
-#: assets/js/smart-manager.js:5776
+#: assets/js/smart-manager.js:5801
+#, js-format
 msgctxt "modal title"
 msgid "(Only in %s)"
 msgstr ""
 
-#: assets/js/smart-manager.js:5776
+#: assets/js/smart-manager.js:5801
 msgctxt "modal title"
 msgid "Pro"
 msgstr ""
 
 #. translators: %s is the discount percentage
-#: assets/js/smart-manager.js:5781
+#: assets/js/smart-manager.js:5806
+#, js-format
 msgctxt "button"
 msgid "Upgrade to Pro at %s off"
 msgstr ""
 
-#: assets/js/smart-manager.js:5857
+#: assets/js/smart-manager.js:5922
 msgctxt "modal title"
 msgid "Sync Stock Log Data"
 msgstr ""
 
-#: assets/js/smart-manager.js:5865
+#: assets/js/smart-manager.js:5930
 msgctxt "modal content"
 msgid "Are you sure you want to sync stock log data from"
 msgstr ""
 
-#: assets/js/smart-manager.js:5867
+#: assets/js/smart-manager.js:5932
 msgctxt "modal content"
 msgid "into Smart Manager?"
 msgstr ""
 
-#: assets/js/smart-manager.js:5872
+#: assets/js/smart-manager.js:5937
 msgctxt "section heading"
 msgid "Please Note:"
 msgstr ""
 
-#: assets/js/smart-manager.js:5875
+#: assets/js/smart-manager.js:5940
 msgctxt "modal content"
 msgid "Synced records will <strong class=\"text-sm-base-foreground\">not support the Undo feature</strong>."
 msgstr ""
 
-#: assets/js/smart-manager.js:5878
+#: assets/js/smart-manager.js:5943
 msgctxt "modal content"
 msgid "Some field data (such as author and previous values) may be missing because this information was not captured by the Stock Manager for WooCommerce plugin."
 msgstr ""
 
-#: assets/js/smart-manager.js:5887
+#: assets/js/smart-manager.js:5952
 msgctxt "button text"
 msgid "Sync Now"
 msgstr ""
 
-#: assets/js/smart-manager.js:5888
+#: assets/js/smart-manager.js:5953
 msgctxt "button text"
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/smart-manager.js:5898
+#: assets/js/smart-manager.js:5963
 msgctxt "progressbar modal title"
 msgid "Stock Log Synchronization"
 msgstr ""
 
-#: assets/js/smart-manager.js:5956
+#: assets/js/smart-manager.js:6021
 msgctxt "modal content"
 msgid "this record"
 msgstr ""
 
-#: assets/js/smart-manager.js:6047
+#: assets/js/smart-manager.js:6112
 msgctxt "quick column manager title"
 msgid "Manage columns"
 msgstr ""
 
-#: assets/js/smart-manager.js:6054
+#: assets/js/smart-manager.js:6119
 msgctxt "button"
 msgid "Open Column Manager"
 msgstr ""
 
-#: assets/js/smart-manager.js:6108
+#: assets/js/smart-manager.js:6173
 msgctxt "tooltip"
 msgid "Edit column name"
 msgstr ""
@@ -5055,99 +5874,99 @@ msgid "not contains"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:68
-#: pro/assets/js/smart-manager.js:2181
+#: pro/assets/js/smart-manager.js:2182
 #: pro/common-pro/assets/js/base.js:5
 msgctxt "bulk edit action - 'date' fields"
 msgid "increase by"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:68
-#: pro/assets/js/smart-manager.js:2181
+#: pro/assets/js/smart-manager.js:2182
 #: pro/common-pro/assets/js/base.js:5
 msgctxt "bulk edit action - 'date' fields"
 msgid "decrease by"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:70
-#: pro/assets/js/smart-manager.js:2184
+#: pro/assets/js/smart-manager.js:2185
 msgctxt "bulk edit action - 'number' fields"
 msgid "increase by %"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:70
-#: pro/assets/js/smart-manager.js:2184
+#: pro/assets/js/smart-manager.js:2185
 msgctxt "bulk edit action - 'number' fields"
 msgid "decrease by %"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:70
-#: pro/assets/js/smart-manager.js:2184
+#: pro/assets/js/smart-manager.js:2185
 msgctxt "bulk edit action - 'number' fields"
 msgid "increase by number"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:70
-#: pro/assets/js/smart-manager.js:2184
+#: pro/assets/js/smart-manager.js:2185
 msgctxt "bulk edit action - 'number' fields"
 msgid "decrease by number"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:73
-#: pro/assets/js/smart-manager.js:2187
+#: pro/assets/js/smart-manager.js:2188
 msgctxt "bulk edit action - 'datetime' fields"
 msgid "set datetime to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:73
-#: pro/assets/js/smart-manager.js:2187
+#: pro/assets/js/smart-manager.js:2188
 msgctxt "bulk edit action - 'datetime' fields"
 msgid "set date to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:73
-#: pro/assets/js/smart-manager.js:2187
+#: pro/assets/js/smart-manager.js:2188
 msgctxt "bulk edit action - 'datetime' fields"
 msgid "set time to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:74
-#: pro/assets/js/smart-manager.js:2188
+#: pro/assets/js/smart-manager.js:2189
 msgctxt "bulk edit action - 'date' fields"
 msgid "set date to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:75
-#: pro/assets/js/smart-manager.js:2189
+#: pro/assets/js/smart-manager.js:2190
 msgctxt "bulk edit action - 'time' fields"
 msgid "set time to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:77
-#: pro/assets/js/smart-manager.js:2191
+#: pro/assets/js/smart-manager.js:2192
 msgctxt "bulk edit action - 'multiselect list' fields"
 msgid "add to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:77
-#: pro/assets/js/smart-manager.js:2191
+#: pro/assets/js/smart-manager.js:2192
 msgctxt "bulk edit action - 'multiselect list' fields"
 msgid "remove from"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:79
-#: pro/assets/js/smart-manager.js:2193
+#: pro/assets/js/smart-manager.js:2194
 msgctxt "bulk edit action - 'text' fields"
 msgid "prepend"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:79
-#: pro/assets/js/smart-manager.js:2193
+#: pro/assets/js/smart-manager.js:2194
 msgctxt "bulk edit action - 'text' fields"
 msgid "append"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:79
-#: pro/assets/js/smart-manager.js:2193
+#: pro/assets/js/smart-manager.js:2194
 msgctxt "bulk edit action - 'text' fields"
 msgid "search & replace"
 msgstr ""
@@ -5155,19 +5974,19 @@ msgstr ""
 #: common-core/assets/js/core-base.js:83
 #: pro/assets/js/smart-manager.js:719
 #: pro/assets/js/smart-manager.js:855
-#: pro/assets/js/smart-manager.js:2199
+#: pro/assets/js/smart-manager.js:2200
 msgctxt "bulk edit action"
 msgid "set to"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:84
-#: pro/assets/js/smart-manager.js:2200
+#: pro/assets/js/smart-manager.js:2201
 msgctxt "bulk edit action"
 msgid "copy from"
 msgstr ""
 
 #: common-core/assets/js/core-base.js:84
-#: pro/assets/js/smart-manager.js:2200
+#: pro/assets/js/smart-manager.js:2201
 msgctxt "bulk edit action"
 msgid "copy from field"
 msgstr ""
@@ -5189,6 +6008,7 @@ msgstr ""
 
 #. translators: %s: Task process content
 #: common-core/assets/js/core-base.js:540
+#, js-format
 msgctxt "process title"
 msgid "Edited %s"
 msgstr ""
@@ -5205,6 +6025,7 @@ msgstr ""
 
 #. translators: %s: Undo modal description
 #: common-core/assets/js/core-base.js:554
+#, js-format
 msgctxt "modal description"
 msgid "Name the task for easier reference and future actions, especially for %s option. A pre-filled title has been suggested based on your changes."
 msgstr ""
@@ -5237,7 +6058,7 @@ msgid "Note: "
 msgstr ""
 
 #: common-core/assets/js/core-base.js:582
-#: pro/assets/js/smart-manager.js:1515
+#: pro/assets/js/smart-manager.js:1516
 #: pro/common-pro/assets/js/base.js:53
 msgctxt "modal description"
 msgid "Scheduled actions follow timezone of your site. Avoid overlaps to prevent delays."
@@ -5332,11 +6153,6 @@ msgstr ""
 #: pro/assets/js/smart-manager-product.js:96
 msgctxt "placeholder"
 msgid "Enter Attribute name..."
-msgstr ""
-
-#: pro/assets/js/smart-manager-product.js:97
-msgctxt "placeholder"
-msgid "Enter values..."
 msgstr ""
 
 #: pro/assets/js/smart-manager-product.js:97
@@ -5454,21 +6270,6 @@ msgctxt "placeholder"
 msgid "Enter a value..."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:696
-msgctxt "bulk edit option"
-msgid "All Items In Search Results"
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:696
-msgctxt "bulk edit option"
-msgid "All Items In Store"
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:699
-msgctxt "bulk edit option"
-msgid "Selected Items"
-msgstr ""
-
 #: pro/assets/js/smart-manager.js:702
 msgctxt "bulk edit field"
 msgid "Select Field"
@@ -5484,287 +6285,268 @@ msgctxt "button"
 msgid "Update"
 msgstr ""
 
-#. translators: %s: dashboard display name
-#: pro/assets/js/smart-manager.js:953
-msgctxt "placeholder"
-msgid "Select %s"
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:989
-msgctxt "placeholder"
-msgid "Search for..."
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:990
-msgctxt "placeholder"
-msgid "Replace with..."
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:1168
+#: pro/assets/js/smart-manager.js:1169
 msgctxt "progressbar modal title"
 msgid "Delete Records"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1188
+#: pro/assets/js/smart-manager.js:1189
 msgctxt "progressbar modal title"
 msgid "Undo Tasks"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1197
+#: pro/assets/js/smart-manager.js:1198
 msgctxt "progressbar modal title"
 msgid "Delete Tasks"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1235
+#: pro/assets/js/smart-manager.js:1236
 msgctxt "notification"
 msgid "Please select a task"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1341
+#: pro/assets/js/smart-manager.js:1342
 msgctxt "access privilege settings notification"
 msgid "Privilege settings saved successfully!"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1410
+#: pro/assets/js/smart-manager.js:1411
 msgctxt "saved search dashboards list modal title"
 msgid "Select Dashboard"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1432
+#: pro/assets/js/smart-manager.js:1433
 msgctxt "dashboard display test"
 msgid "Choose a dashboard where you want to apply this saved search."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1480
+#: pro/assets/js/smart-manager.js:1481
 msgctxt "label"
 msgid "Start Time"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1481
+#: pro/assets/js/smart-manager.js:1482
 msgctxt "placeholder"
 msgid "Select future date"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1485
+#: pro/assets/js/smart-manager.js:1486
 msgctxt "label"
 msgid "Export Interval"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1487
+#: pro/assets/js/smart-manager.js:1488
 msgctxt "placeholder"
 msgid "Interval"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1489
+#: pro/assets/js/smart-manager.js:1490
 msgctxt "interval unit"
 msgid "Days"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1495
+#: pro/assets/js/smart-manager.js:1496
 msgctxt "label"
 msgid "Email"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1496
+#: pro/assets/js/smart-manager.js:1497
 msgctxt "placeholder"
 msgid "Enter email for CSV link"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1501
+#: pro/assets/js/smart-manager.js:1502
 msgctxt "label"
 msgid "Order Statuses"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1512
+#: pro/assets/js/smart-manager.js:1513
 msgctxt "modal description"
 msgid "Notes:"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1518
+#: pro/assets/js/smart-manager.js:1519
 msgctxt "modal description"
 msgid "If the CSV export link is unavailable, the file can be accessed directly from the"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1539
+#: pro/assets/js/smart-manager.js:1540
 msgctxt "placeholder"
 msgid "Leave blank to include all order statuses."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1564
+#: pro/assets/js/smart-manager.js:1565
 msgctxt "validation message"
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1571
+#: pro/assets/js/smart-manager.js:1572
 msgctxt "validation message"
 msgid "Please select a start time."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1574
+#: pro/assets/js/smart-manager.js:1575
 msgctxt "validation message"
 msgid "Start time must be at least 2 hours from now."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1581
+#: pro/assets/js/smart-manager.js:1582
 msgctxt "validation message"
 msgid "Please select an export interval."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1627
+#: pro/assets/js/smart-manager.js:1628
 msgctxt "error message"
 msgid "Error in scheduling export, please try again later"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1797
-#: pro/assets/js/smart-manager.js:1820
+#: pro/assets/js/smart-manager.js:1798
+#: pro/assets/js/smart-manager.js:1821
 msgctxt "modal content"
 msgid "Records of type \"Imported\" do not support the Undo action"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1802
+#: pro/assets/js/smart-manager.js:1803
 msgctxt "notification"
 msgid "Records of type \"Imported\" do not support the Undo action."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1807
-#: pro/assets/js/smart-manager.js:1811
+#: pro/assets/js/smart-manager.js:1808
+#: pro/assets/js/smart-manager.js:1812
 msgctxt "undo button"
 msgid "Selected Tasks"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1821
+#: pro/assets/js/smart-manager.js:1822
 msgctxt "undo button"
 msgid "All Tasks"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1829
+#: pro/assets/js/smart-manager.js:1830
 msgctxt "delete tasks button"
 msgid "Selected Tasks"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1837
+#: pro/assets/js/smart-manager.js:1838
 msgctxt "delete tasks button"
 msgid "All Tasks"
 msgstr ""
 
 #. translators: %s is the task ID number
-#: pro/assets/js/smart-manager.js:1851
+#: pro/assets/js/smart-manager.js:1852
+#, js-format
 msgctxt "undo single task"
 msgid "Task #%s"
 msgstr ""
 
 #. translators: %s is the task ID number
-#: pro/assets/js/smart-manager.js:1863
+#: pro/assets/js/smart-manager.js:1864
+#, js-format
 msgctxt "delete single task"
 msgid "Task #%s"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1890
+#: pro/assets/js/smart-manager.js:1891
 msgctxt "dropdown header"
 msgid "Recent searches"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:1891
+#: pro/assets/js/smart-manager.js:1892
 msgctxt "button"
 msgid "Clear all"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2045
+#: pro/assets/js/smart-manager.js:2046
 msgctxt "changes modal"
 msgid "No changes recorded"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2055
+#: pro/assets/js/smart-manager.js:2056
 msgctxt "changes modal header"
 msgid "Field"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2056
+#: pro/assets/js/smart-manager.js:2057
 msgctxt "changes modal header"
 msgid "Action"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2057
+#: pro/assets/js/smart-manager.js:2058
 msgctxt "changes modal header"
 msgid "Value"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2069
+#: pro/assets/js/smart-manager.js:2070
 msgctxt "modal title"
 msgid "Changes Made"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2073
-msgctxt "button"
-msgid "Close"
-msgstr ""
-
-#: pro/assets/js/smart-manager.js:2164
+#: pro/assets/js/smart-manager.js:2165
 msgctxt "empty state title"
 msgid "Your task list is empty"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2167
+#: pro/assets/js/smart-manager.js:2168
 msgctxt "empty state description"
 msgid "Any inline edits or bulk updates you perform will be tracked here in real time."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2344
+#: pro/assets/js/smart-manager.js:2345
 msgctxt "modal content"
 msgid "Records of type “Imported” do not support the Undo action"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2349
+#: pro/assets/js/smart-manager.js:2350
 msgctxt "notification"
 msgid "Records of type “Imported” do not support the Undo action."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2420
+#: pro/assets/js/smart-manager.js:2421
 msgctxt "saved bulk edit error msg"
 msgid "Name cannot be empty."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2510
+#: pro/assets/js/smart-manager.js:2511
 msgctxt "feature request modal content"
 msgid "to help us prioritize this enhancement."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2517
+#: pro/assets/js/smart-manager.js:2518
 msgctxt "notification"
 msgid "Please configure AI Integration settings under Settings > General Settings to use this feature."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2524
+#: pro/assets/js/smart-manager.js:2525
 msgctxt "notification"
 msgid "Cannot switch search when using Custom Views."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2531
+#: pro/assets/js/smart-manager.js:2532
 msgctxt "ai assistant modal title"
 msgid "Your Smart AI Assistant is here!"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2536
+#: pro/assets/js/smart-manager.js:2537
 msgctxt "ai assistant modal content"
 msgid "Tell me what you need, and I’ll find it for you."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2543
+#: pro/assets/js/smart-manager.js:2544
 msgctxt "ai assistant modal content"
 msgid "e.g. Show products with sale price greater than 100"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2554
+#: pro/assets/js/smart-manager.js:2555
 msgctxt "ai assistant modal privacy note"
 msgid "We securely log your AI interactions to improve our service. Your data is handled with strict privacy. See our <a href=\"https://www.storeapps.org/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a> for details."
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2561
+#: pro/assets/js/smart-manager.js:2562
 msgctxt "button"
 msgid "GO"
 msgstr ""
 
-#: pro/assets/js/smart-manager.js:2569
+#: pro/assets/js/smart-manager.js:2570
 msgctxt "ai assistant modal content"
 msgid "Please enter a prompt to continue."
 msgstr ""

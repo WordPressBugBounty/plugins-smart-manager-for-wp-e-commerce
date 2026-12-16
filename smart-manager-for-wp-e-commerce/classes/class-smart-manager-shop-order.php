@@ -1895,72 +1895,17 @@ if ( ! class_exists( 'Smart_Manager_Shop_Order' ) ) {
 		 */
 		public static function migrate_col_model( $col_model = array() ) {
 
-			if( empty( $col_model ) || empty( $col_model['columns'] ) ) {
+			if( empty( $col_model ) || ! is_array( $col_model ) || empty( $col_model['columns'] ) || ! is_array( $col_model['columns'] ) ) {
 				return array();
 			}
 
-			$tables = array(
-				'wc_orders' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderTableMigrator',
-				'wc_order_addresses/billing' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderAddressTableMigrator',
-				'wc_order_addresses/shipping' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderAddressTableMigrator',
-				'wc_order_operational_data' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderOpTableMigrator'
-			);
-
-			$col_mapping = array(
-				'posts_id' 					=> 'wc_orders_id',
-				'posts_post_status' 		=> 'wc_orders_status',
-				'posts_post_date_gmt'		=> 'wc_orders_date_created_gmt',
-				'posts_post_modified_gmt'	=> 'wc_orders_date_updated_gmt',
-				'posts_post_parent'			=> 'wc_orders_parent_order_id',
-				'posts_post_type'			=> 'wc_orders_type',
-				'posts_post_excerpt'		=> 'wc_orders_customer_note'
-			);
-
-			foreach( $tables as $table => $class ){
-				if( ! class_exists( $class ) ){
-					continue;
-				}
-				$key = '';
-				$table = explode( "/", $table );
-				if( is_array( $table ) && ! empty( $table ) && ! empty( trim( $table[0] ) ) ) {
-					$key = ( ! empty( $table[1] ) ) ? trim( $table[1] ) : '';
-					$table = trim( $table[0] );
-				}
-
-				$obj = new $class($key);
-
-				if( empty( $obj ) ){
-					continue;
-				}
-
-				if( is_callable( array( $obj, 'get_meta_column_config' ) ) ){
-					$cols = $obj->get_meta_column_config();
-					if( empty( $cols ) ) {
-						continue;
-					}
-
-					foreach( $cols as $col => $meta ){
-						if( ! is_array( $meta ) || ( is_array( $meta ) && empty( $meta['destination'] ) ) ) {
-							continue;
-						}
-						$old_key = "postmeta_meta_key_{$col}_meta_value_{$col}";
-						$new_key = $table .'_'. ( ( ! empty( $key ) ) ? $key . '_' : '' ) . $meta['destination'];
-						if( ! empty( $col_mapping[$old_key] ) || in_array( $new_key, $col_mapping ) ) {
-							continue;
-						}
-
-						$col_mapping[$old_key] = $new_key;
-					}
-				}
-			}
+			$col_mapping = self::get_hpos_col_mapping();
 
 			// Code to update the column model
-			$wc_class = 'Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController';
-			if( ! class_exists( $wc_class ) || ( class_exists( $wc_class ) && empty( $wc_class::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION ) ) ){
+			$is_hpos_enabled = self::is_hpos_enabled();
+			if( null === $is_hpos_enabled ){
 				return $col_model;
 			}
-
-			$is_hpos_enabled = ( 'yes' === get_option( $wc_class::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'no' ) ) ? true : false;
 
 			$updated_cols = array();
 			foreach( $col_model['columns'] as $col => $meta ){
@@ -1994,8 +1939,8 @@ if ( ! class_exists( 'Smart_Manager_Shop_Order' ) ) {
 
 			$col_model['columns'] = ( ! empty( $updated_cols ) ) ? $updated_cols : $col_model['columns'];
 
-			$col = ( ! empty( $col_model['sort_params'] ) && ! empty( $col_model['sort_params']['column'] ) ) ? $col_model['sort_params']['column'] : '';
-			if( empty( $col ) ) {
+			$col = ( ! empty( $col_model['sort_params'] ) && is_array( $col_model['sort_params'] ) && ! empty( $col_model['sort_params']['column'] ) ) ? $col_model['sort_params']['column'] : '';
+			if( empty( $col ) || ! is_string( $col ) ) {
 				return $col_model;
 			}
 
@@ -2009,6 +1954,179 @@ if ( ! class_exists( 'Smart_Manager_Shop_Order' ) ) {
 
 			$col_model['sort_params']['column'] = ( ! empty( $key ) ) ? $key : $col_model['sort_params']['column'];
 			return $col_model;
+		}
+
+		/**
+		 * Get the mapping of non-HPOS column keys to HPOS column keys.
+		 *
+		 * @return array Map of non-HPOS key => HPOS key (e.g. 'posts_post_status' => 'wc_orders_status').
+		 */
+		private static function get_hpos_col_mapping() {
+			$tables = array(
+				'wc_orders' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderTableMigrator',
+				'wc_order_addresses/billing' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderAddressTableMigrator',
+				'wc_order_addresses/shipping' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderAddressTableMigrator',
+				'wc_order_operational_data' => 'Automattic\WooCommerce\Database\Migrations\CustomOrderTable\PostToOrderOpTableMigrator'
+			);
+
+			$col_mapping = array(
+				'posts_id' 					=> 'wc_orders_id',
+				'posts_post_status' 		=> 'wc_orders_status',
+				'posts_post_date_gmt'		=> 'wc_orders_date_created_gmt',
+				'posts_post_modified_gmt'	=> 'wc_orders_date_updated_gmt',
+				'posts_post_parent'			=> 'wc_orders_parent_order_id',
+				'posts_post_type'			=> 'wc_orders_type',
+				'posts_post_excerpt'		=> 'wc_orders_customer_note'
+			);
+
+			foreach( $tables as $table => $class ){
+				if( ! class_exists( $class ) ){
+					continue;
+				}
+				$key = '';
+				$table = explode( "/", $table );
+				if( is_array( $table ) && ! empty( $table ) && ! empty( trim( $table[0] ) ) ) {
+					$key = ( ! empty( $table[1] ) ) ? trim( $table[1] ) : '';
+					$table = trim( $table[0] );
+				}
+
+				// These are WC internal classes, so a constructor/method change in a WC version must not break the dashboard.
+				try {
+					$obj  = new $class( $key );
+					$cols = ( is_callable( array( $obj, 'get_meta_column_config' ) ) ) ? $obj->get_meta_column_config() : array();
+				} catch ( \Throwable $e ) {
+					continue;
+				}
+
+				if( ! empty( $cols ) && is_array( $cols ) ){
+					foreach( $cols as $col => $meta ){
+						if( ! is_array( $meta ) || ( is_array( $meta ) && empty( $meta['destination'] ) ) ) {
+							continue;
+						}
+						$old_key = "postmeta_meta_key_{$col}_meta_value_{$col}";
+						$new_key = $table .'_'. ( ( ! empty( $key ) ) ? $key . '_' : '' ) . $meta['destination'];
+						if( ! empty( $col_mapping[$old_key] ) || in_array( $new_key, $col_mapping ) ) {
+							continue;
+						}
+
+						$col_mapping[$old_key] = $new_key;
+					}
+				}
+			}
+
+			return $col_mapping;
+		}
+
+		/**
+		 * Whether WC is using HPOS for orders.
+		 *
+		 * @return boolean|null Null if it can't be determined.
+		 */
+		private static function is_hpos_enabled() {
+			$wc_class = 'Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController';
+			if( ! class_exists( $wc_class ) || empty( $wc_class::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION ) ){
+				return null;
+			}
+			return ( 'yes' === get_option( $wc_class::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'no' ) );
+		}
+
+		/**
+		 * Convert the advanced search rules of a saved view/search to the active order storage (HPOS <-> non-HPOS).
+		 * Rules already in the active storage, or not related to order storage, are left untouched.
+		 *
+		 * @param array $search_params Saved 'search_params' (with 'params' holding the rule groups).
+		 * @return array Updated search params.
+		 */
+		public static function migrate_search_params( $search_params = array() ) {
+			if( empty( $search_params ) || ! is_array( $search_params ) || empty( $search_params['params'] ) || ! is_array( $search_params['params'] ) ){
+				return $search_params;
+			}
+			$is_hpos_enabled = self::is_hpos_enabled();
+			if( null === $is_hpos_enabled ){
+				return $search_params;
+			}
+			$col_mapping = self::get_hpos_col_mapping();
+			$search_params['params'] = self::migrate_search_rules( $search_params['params'], $col_mapping, $is_hpos_enabled );
+			return $search_params;
+		}
+
+		/**
+		 * Recursively walk the rule groups and convert each rule.
+		 *
+		 * @param array   $nodes           Rule groups/rules.
+		 * @param array   $col_mapping     Non-HPOS key => HPOS key map.
+		 * @param boolean $is_hpos_enabled Whether HPOS is active.
+		 * @return array Updated nodes.
+		 */
+		private static function migrate_search_rules( $nodes = array(), $col_mapping = array(), $is_hpos_enabled = false ) {
+			if( ! is_array( $nodes ) ){
+				return $nodes;
+			}
+			foreach( $nodes as $index => $node ){
+				if( ! is_array( $node ) ){
+					continue;
+				}
+				// Rule: new structure has 'type' => 'table.col', old structure has 'table_name' and 'col_name'.
+				$has_type = ( ! empty( $node['type'] ) && is_string( $node['type'] ) && false !== strpos( $node['type'], '.' ) );
+				if( $has_type || ( ! empty( $node['table_name'] ) && ! empty( $node['col_name'] ) && is_string( $node['table_name'] ) && is_string( $node['col_name'] ) ) ){
+					list( $table, $col ) = ( $has_type ) ? explode( '.', $node['type'], 2 ) : array( $node['table_name'], $node['col_name'] );
+					$new = self::get_converted_search_field( $table, $col, $col_mapping, $is_hpos_enabled );
+					if( ! empty( $new ) ){
+						if( $has_type ){
+							$nodes[ $index ]['type'] = $new[0] . '.' . $new[1];
+						}
+						if( ! empty( $node['table_name'] ) ){
+							$nodes[ $index ]['table_name'] = $new[0];
+							$nodes[ $index ]['col_name'] = $new[1];
+						}
+					}
+					continue;
+				}
+				$nodes[ $index ] = self::migrate_search_rules( $node, $col_mapping, $is_hpos_enabled );
+			}
+			return $nodes;
+		}
+
+		/**
+		 * Get the table and column of a search field in the active order storage.
+		 *
+		 * @param string  $table           Table name (with prefix) of the saved rule.
+		 * @param string  $col             Column name of the saved rule.
+		 * @param array   $col_mapping     Non-HPOS key => HPOS key map.
+		 * @param boolean $is_hpos_enabled Whether HPOS is active.
+		 * @return array Array( table, col ) or empty array if the rule needs no change.
+		 */
+		private static function get_converted_search_field( $table = '', $col = '', $col_mapping = array(), $is_hpos_enabled = false ) {
+			global $wpdb;
+			$prefix = ( ! empty( $wpdb->prefix ) ) ? $wpdb->prefix : '';
+			if( empty( $prefix ) || empty( $table ) || empty( $col ) || ! is_string( $table ) || ! is_string( $col ) || ! is_array( $col_mapping ) || 0 !== strpos( $table, $prefix ) ){
+				return array();
+			}
+			$table = substr( $table, strlen( $prefix ) );
+			$hpos_tables = array( 'wc_order_operational_data', 'wc_order_addresses', 'wc_orders' );
+			// Same key format as the col model: '<table>_<col>', and for post meta 'postmeta_meta_key_<col>_meta_value_<col>'.
+			$key = ( 'postmeta' === $table ) ? "postmeta_meta_key_{$col}_meta_value_{$col}" : $table . '_' . $col;
+
+			if( $is_hpos_enabled ){
+				if( ! empty( $col_mapping[ $key ] ) ){
+					foreach( $hpos_tables as $hpos_table ){
+						$hpos_col = ( is_string( $col_mapping[ $key ] ) && 0 === strpos( $col_mapping[ $key ], $hpos_table . '_' ) ) ? substr( $col_mapping[ $key ], strlen( $hpos_table ) + 1 ) : '';
+						if( ! empty( $hpos_col ) ){
+							return array( $prefix . $hpos_table, $hpos_col );
+						}
+					}
+					return array();
+				}
+				return ( 'postmeta' === $table ) ? array( $prefix . 'wc_orders_meta', $col ) : array();
+			}
+			$old_key = array_search( $key, $col_mapping, true );
+			if( ! empty( $old_key ) ){
+				if( 0 === strpos( $old_key, 'postmeta_meta_key_' ) && 1 === preg_match( '/^postmeta_meta_key_(.+)_meta_value_\1$/', $old_key, $matches ) ){
+					return array( $prefix . 'postmeta', $matches[1] );
+				}
+				return ( 0 === strpos( $old_key, 'posts_' ) ) ? array( $prefix . 'posts', substr( $old_key, 6 ) ) : array();
+			}
+			return ( 'wc_orders_meta' === $table ) ? array( $prefix . 'postmeta', $col ) : array();
 		}
 
 		/**

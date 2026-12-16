@@ -5,6 +5,26 @@ defined( 'ABSPATH' ) || exit;
 class Smart_Manager_Install {
 
 	/**
+	 * Option holding the migration state (one row instead of ~65 `_sm_update_*` flags).
+	 * Structure: array( 'site' => version|null, 'dashboards' => array( key => version ), 'hpos_813' => bool ).
+	 * Stored with autoload false: it is only read on Smart Manager dashboard loads, and cached per request.
+	 */
+	const MIGRATION_OPTION = 'sa_sm_migrations';
+
+	/**
+	 * Latest version of the legacy `_sm_update_*` migrations. Bump this when adding a new migration to
+	 * Smart_Manager_Base::port_store_model_old_structure(), so every dashboard runs it once.
+	 */
+	const MIGRATION_VERSION = '9.3.0';
+
+	/**
+	 * Per-request cache of the migration state.
+	 *
+	 * @var array|null
+	 */
+	private static $migration_state = null;
+
+	/**
 	 * Per-request cache of tables already confirmed to exist (avoids repeated SHOW TABLES queries).
 	 *
 	 * @var array
@@ -168,6 +188,246 @@ class Smart_Manager_Install {
 	}
 
 	/**
+	 * Legacy site-wide migration flags (exact option names). Never use a LIKE wildcard to delete these:
+	 * `_sm_update_416_date`, `_sm_update_417_date`, `_sm_update_418_date` (read by the deactivation survey)
+	 * and `_sm_update_42191` (pro background updater) share the prefix but are NOT migration flags.
+	 *
+	 * @var array
+	 */
+	private static $legacy_global_flags = array(
+		'_sm_update_411', '_sm_update_414', '_sm_update_415', '_sm_update_425', '_sm_update_426', '_sm_update_427',
+		'_sm_update_442_users', '_sm_update_443_product', '_sm_update_530_shop_order', '_sm_update_5110_users',
+		'_sm_update_5120_users', '_sm_update_5120_product', '_sm_update_5250_product', '_sm_update_5260_product',
+		'_sm_update_600_user', '_sm_update_670_shop_order', '_sm_update_740_user', '_sm_update_813_hpos_migrate',
+		'_sm_update_8150_user', '_sm_update_8190_product_stock_log', '_sm_update_8240_shop_coupon',
+		'_sm_update_8250_product', '_sm_update_8260_product', '_sm_update_8340_product', '_sm_update_8360_product',
+		'_sm_update_8390_product_stock_log', '_sm_update_8590_user',
+	);
+
+	/**
+	 * Legacy per-dashboard migration flags: `_sm_update_{id}_{dashboard}`.
+	 *
+	 * @var array
+	 */
+	private static $legacy_dashboard_flag_ids = array(
+		'419', '4210', '4211', '44', '461', '520', '5140', '5160', '5180', '5190', '5191', '620', '630', '700', '701',
+		'820', '870', '880', '920', '8160', '8400', '8410', '8430', '8640', '8660', '8680', '8730', '8780', '8840', '8860',
+	);
+
+	/**
+	 * Options that were saved with autoload on in older versions, but are only needed on Smart Manager pages.
+	 *
+	 * @return array
+	 */
+	private static function get_autoload_fix_options() {
+		return array( 'sa_sm_attachment_columns', 'sm_lite_activation_date', '_sm_update_418_date' );
+	}
+
+	/**
+	 * Get the names of the saved scheduled bulk edit selected ids options: `{identifier}_ids_scheduled_{timestamp}`.
+	 *
+	 * @return array
+	 */
+	private static function get_scheduled_ids_option_names() {
+		if ( false === is_callable( array( 'SA_Manager_Pro_Background_Updater', 'get_identifier' ) ) ) {
+			return array();
+		}
+		$identifier = SA_Manager_Pro_Background_Updater::get_identifier();
+		if ( empty( $identifier ) ) {
+			return array();
+		}
+		global $wpdb;
+		$like  = $wpdb->esc_like( sanitize_key( $identifier . '_ids_scheduled_' ) ) . '%';
+		$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return ( is_array( $names ) ) ? $names : array();
+	}
+
+	/**
+	 * Get the migration state.
+	 *
+	 * @return array
+	 */
+	public static function get_migration_state() {
+		if ( null === self::$migration_state ) {
+			$state = get_option( self::MIGRATION_OPTION, array() );
+			self::$migration_state = ( is_array( $state ) ) ? $state : array();
+		}
+		return self::$migration_state;
+	}
+
+	/**
+	 * Save the migration state.
+	 *
+	 * @param array $state State to save.
+	 * @return void
+	 */
+	private static function save_migration_state( $state = array() ) {
+		self::$migration_state = $state;
+		update_option( self::MIGRATION_OPTION, $state, false );
+	}
+
+	/**
+	 * Is the dashboard already migrated to the current migration version?
+	 *
+	 * @param string $dashboard_key Dashboard key.
+	 * @return boolean
+	 */
+	public static function is_dashboard_migrated( $dashboard_key = '' ) {
+		$state = self::get_migration_state();
+		if ( true === self::is_current_version( ( empty( $state['site'] ) ) ? '' : $state['site'] ) ) {
+			return true;
+		}
+		if ( empty( $dashboard_key ) || empty( $state['dashboards'][ $dashboard_key ] ) ) {
+			return false;
+		}
+		return self::is_current_version( $state['dashboards'][ $dashboard_key ] );
+	}
+
+	/**
+	 * Is the given version at least the current migration version?
+	 *
+	 * @param string $version Saved version.
+	 * @return boolean
+	 */
+	private static function is_current_version( $version = '' ) {
+		if ( empty( $version ) ) {
+			return false;
+		}
+		return version_compare( $version, self::MIGRATION_VERSION, '>=' );
+	}
+
+	/**
+	 * Record that a dashboard is migrated to the current migration version.
+	 *
+	 * @param string $dashboard_key Dashboard key.
+	 * @return void
+	 */
+	public static function mark_dashboard_migrated( $dashboard_key = '' ) {
+		if ( empty( $dashboard_key ) ) {
+			return;
+		}
+		$state = self::get_migration_state();
+		if ( empty( $state['dashboards'] ) || false === is_array( $state['dashboards'] ) ) {
+			$state['dashboards'] = array();
+		}
+		$state['dashboards'][ $dashboard_key ] = self::MIGRATION_VERSION;
+		self::save_migration_state( $state );
+		// Saved first, so the legacy flags are only removed once the new state is stored.
+		self::delete_dashboard_flags( $dashboard_key );
+	}
+
+	/**
+	 * Has the one-time HPOS (813) column model migration run?
+	 *
+	 * @return boolean
+	 */
+	public static function is_hpos_813_done() {
+		$state = self::get_migration_state();
+		return ( isset( $state['hpos_813'] ) && true === $state['hpos_813'] );
+	}
+
+	/**
+	 * Record that the HPOS (813) migration is done.
+	 *
+	 * @return void
+	 */
+	public static function mark_hpos_813_done() {
+		$state = self::get_migration_state();
+		$state['hpos_813'] = true;
+		self::save_migration_state( $state );
+	}
+
+	/**
+	 * Have the legacy site-wide migrations (up to 8.59) been confirmed as done?
+	 *
+	 * @return boolean
+	 */
+	public static function is_globals_done() {
+		$state = self::get_migration_state();
+		return ( isset( $state['globals_done'] ) && true === $state['globals_done'] );
+	}
+
+	/**
+	 * Record that the legacy site-wide migrations are done, then remove their (now unused) flags.
+	 *
+	 * @return void
+	 */
+	public static function mark_globals_done() {
+		if ( true === self::is_globals_done() ) {
+			return;
+		}
+		$state = self::get_migration_state();
+		// The 813 flag is the only one still needed: copy it before it is deleted, so the migration never runs twice.
+		if ( empty( $state['hpos_813'] ) && false !== get_option( '_sm_update_813_hpos_migrate' ) ) {
+			$state['hpos_813'] = true;
+		}
+		$state['globals_done'] = true;
+		self::save_migration_state( $state );
+		foreach ( self::$legacy_global_flags as $option_name ) {
+			delete_option( $option_name );
+		}
+	}
+
+	/**
+	 * Delete the legacy flags of one dashboard. Exact option names only; call only for a dashboard already recorded as migrated.
+	 *
+	 * @param string $dashboard_key Dashboard key.
+	 * @return void
+	 */
+	private static function delete_dashboard_flags( $dashboard_key = '' ) {
+		if ( empty( $dashboard_key ) || false === is_string( $dashboard_key ) ) {
+			return;
+		}
+		foreach ( self::$legacy_dashboard_flag_ids as $id ) {
+			delete_option( '_sm_update_' . $id . '_' . $dashboard_key );
+		}
+		delete_option( '_sm_update_8860_' . $dashboard_key . '_tasks' );
+	}
+
+	/**
+	 * One-time: set autoload to 'no' for existing Smart Manager options that only Smart Manager pages need.
+	 *
+	 * @return void
+	 */
+	public static function maybe_fix_autoload() {
+		$state = self::get_migration_state();
+		if ( isset( $state['autoload_fixed'] ) && true === $state['autoload_fixed'] ) {
+			return;
+		}
+		global $wpdb;
+		$names = array_merge( self::get_autoload_fix_options(), self::get_scheduled_ids_option_names() );
+		foreach ( $names as $option_name ) {
+			// Exact option name, autoload only (value untouched).
+			if ( function_exists( 'wp_set_option_autoload' ) ) { // WP 6.4+.
+				wp_set_option_autoload( $option_name, false );
+			} else {
+				$wpdb->update( $wpdb->options, array( 'autoload' => 'no' ), array( 'option_name' => $option_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+		}
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+		$state['autoload_fixed'] = true;
+		self::save_migration_state( $state );
+	}
+
+	/**
+	 * Fresh install: nothing to migrate, so save the latest version directly.
+	 *
+	 * @return void
+	 */
+	private static function mark_fresh_install() {
+		self::save_migration_state(
+			array(
+				'site'           => self::MIGRATION_VERSION,
+				'dashboards'     => array(),
+				'hpos_813'       => true,
+				'globals_done'   => true,
+				'autoload_fixed' => true,
+			)
+		);
+	}
+
+	/**
 	 * Process all DB updates.
 	 */
 	private static function update() {
@@ -179,6 +439,11 @@ class Smart_Manager_Install {
 		
 		// If we made it till here nothing is running yet, lets set the transient now.
         set_transient( 'sa_sm_updating', 'yes', MINUTE_IN_SECONDS * 10 );
+
+		// Fresh site (no DB version and no legacy flag ever set): nothing to migrate.
+		if ( null === get_option( 'sa_sm_db_version', null ) && false === get_option( '_sm_update_414' ) && false === get_option( self::MIGRATION_OPTION ) ) {
+			self::mark_fresh_install();
+		}
 
 		$current_db_version = get_option( 'sa_sm_db_version' );
 		
@@ -643,7 +908,7 @@ class Smart_Manager_Install {
 			return;
 		}
 		$columns[ 'postmeta_meta_key__wp_attached_file_meta_value__wp_attached_file' ] = 'File';
-		update_option( 'sa_sm_attachment_columns', $columns );
+		update_option( 'sa_sm_attachment_columns', $columns, false );
 	}
 
 	/**

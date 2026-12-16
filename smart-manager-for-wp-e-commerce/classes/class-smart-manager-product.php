@@ -40,6 +40,8 @@ if ( ! class_exists( 'Smart_Manager_Product' ) ) {
 			add_filter( 'split_the_query', function() { return false; } ); //Filter to restrict splitting on WP_Query specially for `parent_sort_id` needed for proper display of variations
 			add_filter( 'sm_posts_fields', array( &$this,'sm_product_query_post_fields' ), 100, 2 );
 			add_filter( 'sm_posts_where', array( &$this,'sm_product_query_post_where_cond' ), 100, 1 );
+			// Priority 20 to run after the Pro subscription price filter, which replaces the whole WHERE clause.
+			add_filter( 'sm_beta_background_entire_store_ids_where', array( &$this, 'entire_store_ids_wpml_where' ), 20, 2 );
 			add_filter( 'sm_posts_orderby', array( &$this,'sm_product_query_order_by' ), 100, 2 );
 
 			add_filter( 'sm_terms_sort_join_condition' ,array( &$this, 'sm_product_terms_sort_join_condition' ), 100, 2 );
@@ -621,6 +623,45 @@ if ( ! class_exists( 'Smart_Manager_Product' ) ) {
 		}
 
 		/**
+		 * Get the WPML condition that limits products and variations to the current admin language.
+		 *
+		 * @return string SQL condition, or empty string when WPML is not active.
+		 */
+		public function get_wpml_lang_where() {
+			if ( ( ! class_exists( 'SitePress' ) ) || ( ! defined( 'ICL_SITEPRESS_VERSION' ) ) ) {
+				return '';
+			}
+			$lang = apply_filters( 'wpml_current_language', null );
+			if ( empty( $lang ) ) {
+				return '';
+			}
+			global $wpdb;
+			return $wpdb->prepare(
+				" AND {$wpdb->posts}.ID IN (
+					SELECT element_id
+					FROM {$wpdb->prefix}icl_translations
+					WHERE language_code = %s
+					AND element_type LIKE 'post_product%%'
+				) ",
+				$lang
+			);
+		}
+
+		/**
+		 * Limit the 'entire store' product IDs to the current WPML admin language, same as the grid.
+		 *
+		 * @param string $where WHERE clause of the entire store IDs query.
+		 * @param array  $args  Request params.
+		 * @return string Updated WHERE clause.
+		 */
+		public function entire_store_ids_wpml_where( $where = '', $args = array() ) {
+			if ( ( empty( $where ) ) || ( empty( $args ) ) || ( ! is_array( $args ) ) || ( empty( $args['post_type'] ) ) || ( ! is_array( $args['post_type'] ) ) || ( ! in_array( 'product', $args['post_type'], true ) ) ) {
+				return $where;
+			}
+			return $where . $this->get_wpml_lang_where();
+		}
+
+		/**
 		 * Adds custom conditions to the WHERE clause of the product query.
 		 *
 		 * @param string $where The existing WHERE clause of the product query.
@@ -636,18 +677,8 @@ if ( ! class_exists( 'Smart_Manager_Product' ) ) {
 				)
 			);
 			$where = ( ! empty( $where_params['where'] ) ) ? $where_params['where'] : $where;
-			$lang = apply_filters( 'wpml_current_language', NULL );
 			// WPML Workaround to show current active lang products.
-			if ( ( ! empty( $lang ) ) && ( class_exists( 'SitePress' ) ) && ( defined( 'ICL_SITEPRESS_VERSION' ) ) ) {//add class exist check
-				$where.=$wpdb->prepare( "
-					AND {$wpdb->posts}.ID IN (
-						SELECT element_id
-						FROM {$wpdb->prefix}icl_translations
-						WHERE language_code = %s
-						AND element_type LIKE 'post_product%%'
-					)
-				", $lang );
-			}
+			$where .= $this->get_wpml_lang_where();
 			//Code to get the ids of all the products whose post_status is thrash
 	        $query_trash = "SELECT ID FROM {$wpdb->prefix}posts 
 	                        WHERE post_status = 'trash'

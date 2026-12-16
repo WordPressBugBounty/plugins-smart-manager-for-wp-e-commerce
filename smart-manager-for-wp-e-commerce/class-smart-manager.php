@@ -548,8 +548,8 @@ class Smart_Manager {
 			}
 		});
 		add_action( 'wp_ajax_dismiss_admin_notice', array( $this, 'dismiss_admin_notice' ) );
-		add_action( 'wp_ajax_sm_book_call_remind_later', array( $this, 'handle_book_call_remind_later' ) );
 		add_action( 'wp_ajax_sa_sm_analytics_optin_action', array( $this, 'handle_analytics_optin_action' ) );
+		add_action( 'wp_ajax_sm_hide_lite_offer_banner', array( $this, 'hide_lite_offer_banner' ) );
 		add_filter( 'sa_sm_manager_request_handler_allowed_dir_path', array( $this, 'request_handler_allowed_dir_path' ), 10 );
 		// The 'track_external_product_changes' setting is checked lazily inside the tracker's callbacks (not on every request).
 		if ( ( defined('SMPRO') ) && ( SMPRO === true ) && ! class_exists( 'Smart_Manager_Pro_Product_Changes_Tracker' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/classes/class-smart-manager-pro-product-changes-tracker.php' ) ) {
@@ -626,8 +626,8 @@ class Smart_Manager {
 	public function on_plugins_loaded() {
 		global $current_user;
 
-		if ( ( defined('SMPRO') && SMPRO === true ) && ! class_exists( 'StoreApps_Upgrade_4_3' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/sa-includes/class-storeapps-upgrade-4-3.php' ) ) {
-			require_once 'pro/sa-includes/class-storeapps-upgrade-4-3.php';
+		if ( ( defined('SMPRO') && SMPRO === true ) && ! class_exists( 'StoreApps_Upgrade_4_4' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/sa-includes/class-storeapps-upgrade-4-4.php' ) ) {
+			require_once 'pro/sa-includes/class-storeapps-upgrade-4-4.php';
 		}
 
 		$this->show_pricing_page = apply_filters( 'sm_show_pricing_page', false );
@@ -900,10 +900,12 @@ class Smart_Manager {
 		} else if( !empty( $_GET['page'] ) && 'smart-manager' === $_GET['page'] ) {
 			$this->show_console_beta();
 		} else if( ( !empty( $_GET['page'] ) && 'smart-manager-pricing' === $_GET['page'] ) ) {
+			// Keep 'from' (where the visitor came from), the pricing page picks its headline with it.
+			$pricing_url = add_query_arg( ( ! empty( $_GET['from'] ) ) ? array( 'from' => sanitize_key( wp_unslash( $_GET['from'] ) ) ) : array(), 'admin.php?page=smart-manager&tab=upgrade' ) . '#!/pricing';
 			if ( headers_sent() ) {
-				echo "<meta http-equiv='refresh' content='" . esc_attr( "0;url=admin.php?page=smart-manager&tab=upgrade#!/pricing" ) . "' />";
+				echo "<meta http-equiv='refresh' content='" . esc_attr( "0;url=" . $pricing_url ) . "' />";
 			} else {
-				wp_redirect( admin_url( 'admin.php?page=smart-manager&tab=upgrade#!/pricing' ) );
+				wp_redirect( admin_url( $pricing_url ) );
 			}
 			exit;
 		} else if( ( !empty( $_GET['page'] ) && 'sm-storeapps-plugins' === $_GET['page'] ) && ( class_exists( 'StoreApps_Marketplace' ) && is_callable( array('StoreApps_Marketplace', 'init') ) ) ) {
@@ -926,6 +928,8 @@ class Smart_Manager {
 
 		if( ( defined( 'SMPRO' ) && true === SMPRO  ) || ( ( ! empty( $current_user_role ) && 'administrator' === $current_user_role ) ) ) {
 			$page = add_menu_page( 'Smart Manager', 'Smart Manager','read', 'smart-manager', array( $this, 'add_admin_page' ), 'dashicons-performance', $position );
+			// Show the first sub-menu item as 'Dashboard' instead of repeating 'Smart Manager'. Same slug as the main menu, so it opens the same page.
+			add_submenu_page( 'smart-manager', 'Smart Manager', __( 'Dashboard', 'smart-manager-for-wp-e-commerce' ), 'read', 'smart-manager', '' );
 
 			if( defined( 'SMPRO' ) && true !== SMPRO || ! empty( $this->show_pricing_page ) ) {
 				add_submenu_page( 'smart-manager', __( '<span class="sm_pricing_icon"> 🔥 </span> Go Pro', 'smart-manager-for-wp-e-commerce' ), __( '<span class="sm_pricing_icon"> 🔥 </span> Go Pro', 'smart-manager-for-wp-e-commerce' ), 'manage_options', 'smart-manager-pricing', array( $this, 'add_admin_page' ) );
@@ -1054,26 +1058,7 @@ class Smart_Manager {
 			if( is_callable( array( $this, 'display_wsm_stock_log_import_notice' ) ) ) {
 				self::display_wsm_stock_log_import_notice();
 			}
-			if( is_callable( array( $this, 'display_book_call_notice' ) ) ) {
-				self::display_book_call_notice();
-			}
-			if ( is_callable( array( $this, 'display_analytics_optin_notice' ) ) ) {
-				self::display_analytics_optin_notice();
-			}
-			// Display Lite upgrade banner below the page heading.
-			if ( is_callable( array( __CLASS__, 'sm_get_man_hours_html' ) ) ) {
-				$banner_html = self::sm_get_man_hours_html();
-				if ( ! empty( $banner_html ) ) {
-					echo $banner_html . '<script type="text/javascript">
-						jQuery(function($){
-							var $heading = $(".wrap h1, .about-wrap h1, .sm-welcome h1, h1").first();
-							if ($heading.length) {
-								$("#sm_man_hours_banner").insertAfter($heading);
-							}
-						});
-					</script>';
-				}
-			}
+			// The About page shows its own book-a-call link, analytics opt-in and Pro offer.
 		}
 		if( !( !empty( $_GET['page'] ) && ( 'smart-manager' === $_GET['page'] ) ) ) {
 			return;
@@ -1095,10 +1080,10 @@ class Smart_Manager {
 		}
 		$current_wp_date = date_i18n( _x( 'Y-m-d H:i:s', 'timezone date format' ) );
 		if ( false === get_option( 'sm_lite_activation_date', false ) ) {
-			add_option( 'sm_lite_activation_date', $current_wp_date );
+			add_option( 'sm_lite_activation_date', $current_wp_date, '', false );
 		}
 		if ( false === get_option( '_sm_update_418_date', false ) ) {
-			add_option( '_sm_update_418_date', $current_wp_date );
+			add_option( '_sm_update_418_date', $current_wp_date, '', false );
 		}
 	}
 
@@ -1492,7 +1477,7 @@ class Smart_Manager {
 							'support_link' => SM_CONTACT_SUPPORT_URL,
 							'calendly_link' => defined( 'SM_CALENDLY_URL' ) ? SM_CALENDLY_URL : '#',
 							'batchExportThreshold' => apply_filters( 'sa_sm_batch_export_threshold', intval( get_option( 'sa_sm_batch_export_threshold', 50 ) ) ),
-							'freedomSale' => ( is_callable( array( 'Smart_Manager', 'get_freedom_sale_params' ) ) ) ? self::get_freedom_sale_params() : false,
+							'pricingSale' => ( is_callable( array( 'Smart_Manager', 'get_lite_offer_params' ) ) ) ? self::get_lite_offer_params() : false,
 							'isWCStockManagementEnabled' => get_option( 'woocommerce_manage_stock', 'yes' ),
 							'WCInventorySettingsURL' => admin_url( 'admin.php?page=wc-settings&tab=products&section=inventory' ),
 						);
@@ -1534,6 +1519,10 @@ class Smart_Manager {
 
 	function enqueue_admin_styles() {
 		$this->enqueue_admin_footer_style();
+		// The About page is built with Tailwind classes, so it needs only the Tailwind styles.
+		if ( ( ! empty( $_GET['landing-page'] ) ) && ( ! empty( $_GET['page'] ) ) && ( 'smart-manager' === $_GET['page'] ) ) {
+			wp_enqueue_style( 'sm_search', plugins_url( '/common-core/assets/css/styles.css', SM_PLUGIN_FILE ), array(), $this->version );
+		}
 		if( !empty( $_GET['landing-page'] ) || !( !empty( $_GET['page'] ) && 'smart-manager' === $_GET['page'] ) ) {
 			return;
 		}
@@ -1877,18 +1866,12 @@ class Smart_Manager {
 			if( is_callable( array( $this, 'display_wsm_stock_log_import_notice' ) ) ) {
 				self::display_wsm_stock_log_import_notice();
 			}
-			if( is_callable( array( $this, 'display_book_call_notice' ) ) ) {
-				self::display_book_call_notice();
-			}
-			if( is_callable( array( $this, 'display_analytics_optin_notice' ) ) ) {
-				self::display_analytics_optin_notice();
-			}
 			if ( ( ! empty( self::$sa_offer_instance ) ) && ( is_callable( array( self::$sa_offer_instance, 'is_show' ) ) ) && ( ! empty( self::$sa_offer_instance->is_show() ) ) && ( is_callable( array( self::$sa_offer_instance, 'show_offer_content' ) ) ) && ( ! $is_pricing_page ) ) {
 				?> <div class="sa_offer_container"><?php self::$sa_offer_instance->show_offer_content(); ?></div> <?php
 			}
 			if( ! $is_pricing_page ) {
-				if ( is_callable( array( __CLASS__, 'sm_get_man_hours_html' ) ) ) {
-					echo self::sm_get_man_hours_html();
+				if ( ( is_callable( array( __CLASS__, 'get_lite_offer_banner_html' ) ) ) && ( is_callable( array( __CLASS__, 'get_video_overlay_html' ) ) ) && ( ( ! defined( 'SMPRO' ) ) || ( true !== SMPRO ) ) ) {
+					echo self::get_lite_offer_banner_html() . self::get_video_overlay_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the methods.
 				}
 		?>
 				<div id="sm-loading-messages-root"></div>
@@ -2339,114 +2322,6 @@ class Smart_Manager {
 	}
 
 	/**
-	 * Get the Lite upgrade banner HTML ("100 minutes of work in 37 seconds").
-	 *
-	 * @return string Banner HTML for Lite, empty string for Pro.
-	*/
-	public static function sm_get_man_hours_html() {
-		if ( ( defined( 'SMPRO' ) ) && ( true === SMPRO ) ) {
-			return '';
-		}
-		if ( defined( 'SA_OFFER_VISIBLE' ) && true === SA_OFFER_VISIBLE ) {
-			return '';
-		}
-		$discount = ( ( defined( 'SA_OFFER_VISIBLE' ) ) && ( true === SA_OFFER_VISIBLE ) ) ? '60%' : '25%';
-		return '<style>
-			#sm_man_hours_banner {
-				box-sizing: border-box;
-				display: flex;
-				align-items: center;
-				gap: 1.5rem;
-				background-color: #e0e7ff;
-				border: 1px solid #c7d2fe;
-				border-radius: 0.75rem;
-				padding: 2rem 1.5rem;
-				margin: 1rem auto;
-				max-width: 62rem;
-			}
-			#sm_man_hours_banner .sm_trophy_icon {
-				flex-shrink: 0;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				width: 4rem;
-				height: 4rem;
-				margin: 0;
-			}
-			#sm_man_hours_banner .sm_trophy_icon img {
-				display: block;
-				width: 4rem;
-				height: 4rem;
-				object-fit: contain;
-			}
-			#sm_man_hours_banner .sm_content {
-				flex: 1;
-				min-width: 0;
-			}
-			#sm_man_hours_banner .sm_headline,
-			#sm_man_hours_banner .sm_subtext {
-				line-height: 1.5;
-			}
-			#sm_man_hours_banner .sm_headline {
-				font-size: 1.25rem;
-				color: #1f2937;
-				margin: 0 0 0.25rem 0;
-			}
-			#sm_man_hours_banner .sm_headline .sm_hours_highlight {
-				color: #4f46e5;
-				font-weight: 600;
-			}
-			#sm_man_hours_banner .sm_headline .sm_man_hours_watch_video {
-				color: #3858e9 !important;
-			}
-			#sm_man_hours_banner .sm_subtext {
-				font-size: 1rem;
-				color: #6b7280;
-				margin: 0;
-			}
-			#sm_man_hours_banner .sm_cta_container {
-				flex-shrink: 0;
-				margin: 0;
-			}
-			#sm_man_hours_banner .sm_cta_btn {
-				display: inline-block;
-				background-color: #4f46e5;
-				color: #ffffff !important;
-				padding: 0.5rem 1rem;
-				border-radius: 0.5rem;
-				font-size: 0.875rem;
-				font-weight: 500;
-				text-decoration: none;
-				white-space: nowrap;
-			}
-			#sm_man_hours_banner .sm_cta_btn:hover {
-				background-color: #4338ca;
-				text-decoration: none;
-			}
-		</style>
-		<div class="sm_man_hours_banner" id="sm_man_hours_banner">
-			<div class="sm_trophy_icon">
-				<img src="https://www.storeapps.org/wp-content/uploads/2026/05/trophy-for-sm-inapp-banner.png" alt="trophy" />
-			</div>
-			<div class="sm_content">
-				<p class="sm_headline">' . sprintf(
-					/* translators: %s: link to watch the bulk edit video */
-					__( '<span class="sm_hours_highlight">100 minutes of work in 37 seconds.</span> %s', 'smart-manager-for-wp-e-commerce' ),
-					'<a href="https://youtu.be/UnOG4sTvjCI" target="_blank" class="sm_man_hours_watch_video">' . esc_html__( 'Watch video for proof.', 'smart-manager-for-wp-e-commerce' ) . '</a>'
-				) . '</p>
-				<p class="sm_subtext">' . esc_html__( 'Save time & cost with advanced bulk editing and automation.', 'smart-manager-for-wp-e-commerce' ) . '</p>
-			</div>
-			<div class="sm_cta_container">
-				<a class="sm_cta_btn" href="' . esc_url( admin_url( 'admin.php?page=smart-manager-pricing' ) ) . '">' . esc_html( sprintf(
-					/* translators: %s: discount percentage */
-					__( 'Upgrade to Pro at %s Off', 'smart-manager-for-wp-e-commerce' ),
-					$discount
-				) ) . '</a>
-			</div>
-		</div>';
-	}
-
-	/**
 	 * Get the display name of the current user or a fallback value.
 	 *
 	 * @param string $fallback The fallback value to use if the user's display name is not set. Default is 'there'.
@@ -2554,334 +2429,24 @@ class Smart_Manager {
 	}
 
 	/**
-	 * Display book a call notice on Smart Manager pages.
+	 * Check if the anonymous analytics opt-in should be asked: not yet answered, not snoozed and not already enabled.
 	 *
-	 * Shows a dismissible notice prompting users to book a call for feature suggestions.
-	 * Uses add_admin_notice with styled action buttons.
-	 *
-	 * @return void
+	 * @return bool True if the opt-in should be shown.
 	 */
-	public static function display_book_call_notice() {
-		// Check if dismissed permanently
-		if ( get_option( 'sa_sm_book_call_dismissed', false ) ) {
-			return;
-		}
-
-		// Check if snoozed (remind later)
-		$remind_later_date = get_option( 'sa_sm_book_call_remind_later', false );
-		if ( $remind_later_date ) {
-			$current_time = current_time( 'timestamp' );
-			if ( $current_time < $remind_later_date ) {
-				return; // Still in snooze period
-			}
-			// Snooze period expired, delete the option
-			delete_option( 'sa_sm_book_call_remind_later' );
-		}
-
-		$book_call_url = defined( 'SM_CALENDLY_URL' ) ? SM_CALENDLY_URL : '#';
-		$nonce = wp_create_nonce( 'sm_book_call_remind_later_nonce' );
-
-		// SVG phone icon
-		$phone_svg = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;"><path d="M13.3317 9.88001V11.6867C13.3324 11.8556 13.298 12.023 13.2306 12.178C13.1633 12.333 13.0646 12.4722 12.9409 12.5867C12.8173 12.7012 12.6713 12.7887 12.5121 12.8437C12.3529 12.8987 12.1839 12.9201 12.0157 12.9067C10.1575 12.7043 8.37302 12.0711 6.80566 11.0567C5.34829 10.1306 4.10578 8.88813 3.17967 7.43075C2.16202 5.85686 1.52875 4.06463 1.33041 2.19949C1.31707 2.03188 1.33823 1.86337 1.39277 1.70457C1.44731 1.54577 1.53406 1.40011 1.64758 1.27651C1.76111 1.15291 1.89917 1.05403 2.05306 0.986175C2.20695 0.918323 2.37321 0.882962 2.54167 0.882353H4.34834C4.64278 0.879565 4.92818 0.984338 5.1505 1.17718C5.37282 1.37002 5.51691 1.63762 5.55567 1.92949C5.62799 2.51306 5.76649 3.08668 5.96834 3.63949C6.05242 3.86807 6.0696 4.11588 6.01786 4.3541C5.96611 4.59231 5.84752 4.81072 5.67567 4.98416L4.91434 5.74549C5.77333 7.2559 7.05894 8.54151 8.56934 9.40049L9.33067 8.63916C9.5041 8.46731 9.72252 8.34872 9.96073 8.29697C10.1989 8.24523 10.4468 8.2624 10.6753 8.34649C11.2281 8.54834 11.8018 8.68684 12.3853 8.75916C12.6805 8.79827 12.9506 8.94505 13.1437 9.17115C13.3369 9.39724 13.4397 9.68697 13.4337 9.98401L13.3317 9.88001Z" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-
-		$notice_content = sprintf(
-			'<style>
-				.sm-book-call-notice-wrap, .sm-book-call-notice-actions, .sm-book-call-btn, .sm-remind-option, .sm-book-call-notice-actions a, .sm-remind-dropdown-wrap button {
-					display: flex !important;
-					align-items: center !important;
-				}
-				.sm-book-call-notice-wrap {
-					flex-wrap: wrap;
-					gap: 0.75rem;
-				}
-				.sm-book-call-notice-text {
-					flex: 1;
-				}
-				.sm-book-call-notice-actions {
-					gap: 0.625rem;
-				}
-				.sm-book-call-notice-actions a{
-					margin-top: 0 !important;
-				}
-				.sm-book-call-btn {
-					justify-content: center !important;
-					margin-top: 0 !important;
-				}
-				.sm-remind-dropdown-wrap {
-					position: relative;
-					display: inline-block;
-				}
-				.sm-remind-dropdown-wrap svg{
-					margin-left: 0.375rem;
-					margin-top: 0.125rem;
-				}
-				.sm-remind-dropdown {
-					display: none;
-					position: absolute;
-					top: 100%%;
-					right: 0;
-					background: #fff;
-					border: 0.0625rem solid #c3c4c7;
-					box-shadow: 0 0.0625rem 0.1875rem rgba(0,0,0,0.1);
-					min-width: max-content;
-					margin-top: 0.0625rem;
-					z-index: 100;
-				}
-				.sm-remind-dropdown-wrap:hover .sm-remind-dropdown {
-					display: block;
-				}
-				.sm-remind-option {
-					gap: 0.5625rem;
-					width: 100%%;
-					padding: 0.5rem 0.5rem 0.5rem 0.375rem;
-					text-align: left;
-					border: none;
-					background: none;
-					cursor: pointer;
-					font-size: 0.8125rem;
-					color: #2c3338;
-				}
-				.sm-remind-option:hover {
-					background: #f0f0f1;
-					color: #3858e9;
-				}
-				.sm-remind-option svg {
-					flex-shrink: 0;
-				}
-			</style>
-			<span class="sm-book-call-notice-wrap">
-				<span style="flex:1;">
-					<strong>💡 %s</strong> %s
-				</span>
-				<span class="sm-book-call-notice-actions">
-					<a href="%s" target="_blank" class="button button-primary">%s%s</a>
-					<span class="sm-remind-dropdown-wrap">
-						<button type="button" class="button">%s <svg width="14" height="7" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M0.665039 0.664978L4.66504 4.66498L8.66504 0.664978" stroke="#3858e9" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path>
-						</svg></button>
-						<span class="sm-remind-dropdown">
-							<button type="button" class="sm-remind-option" data-duration="7days">
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-								%s
-							</button>
-							<button type="button" class="sm-remind-option" data-duration="never">
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
-								%s
-							</button>
-						</span>
-					</span>
-				</span>
-			</span>
-			<script type="text/javascript">
-				jQuery(document).ready(function($) {
-					$(".sm-remind-option").on("click", function(e) {
-						e.preventDefault();
-						var duration = $(this).data("duration");
-						$(this).closest(".notice").fadeOut();
-						$.ajax({
-							url: ajaxurl,
-							type: "POST",
-							data: {
-								action: "sm_book_call_remind_later",
-								duration: duration,
-								security: "%s"
-							}
-						});
-					});
-				});
-			</script>',
-			esc_html__( 'Got ideas to improve Smart Manager?', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'We\'d love to hear your feature requests and feedback. Schedule a quick 15-minute call with our team!', 'smart-manager-for-wp-e-commerce' ),
-			esc_url( $book_call_url ),
-			$phone_svg,
-			esc_html__( 'Book a Call', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Later', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Remind me in 7 days', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Don\'t show this again', 'smart-manager-for-wp-e-commerce' ),
-			esc_js( $nonce )
-		);
-		self::add_admin_notice( 'book_call', $notice_content, false, false );
-	}
-
-	/**
-	 * AJAX handler for book call remind later action.
-	 *
-	 * Handles snooze options: 7 days or never.
-	 *
-	 * @return void
-	 */
-	public function handle_book_call_remind_later() {
-		check_ajax_referer( 'sm_book_call_remind_later_nonce', 'security' );
-
-		$duration = isset( $_POST['duration'] ) ? sanitize_text_field( wp_unslash( $_POST['duration'] ) ) : '7days';
-
-		if ( 'never' === $duration ) {
-			// Dismiss permanently
-			update_option( 'sa_sm_book_call_dismissed', true );
-			delete_option( 'sa_sm_book_call_remind_later' );
-			wp_send_json_success( array( 'message' => 'Notice dismissed permanently' ) );
-		} else {
-			// Snooze for 7 days
-			$remind_date = current_time( 'timestamp' ) + ( 7 * DAY_IN_SECONDS );
-			update_option( 'sa_sm_book_call_remind_later', $remind_date );
-			wp_send_json_success( array( 'message' => 'Notice snoozed for 7 days' ) );
-		}
-	}
-
-	/**
-	 * Display anonymous analytics opt-in notice on Smart Manager pages.
-	 *
-	 * Prompts users to enable 100% anonymous usage data collection.
-	 *
-	 * @return void
-	 */
-	public static function display_analytics_optin_notice() {
+	public static function should_ask_analytics_optin() {
 		if ( ( ! current_user_can( 'manage_options' ) ) || ( get_option( 'sa_sm_hide_analytics_optin_notice', false ) ) ) {
-			return;
+			return false;
 		}
 
 		$remind_later_date = get_option( 'sa_sm_analytics_remind_later', false );
 		if ( ! empty( $remind_later_date ) ) {
 			if ( current_time( 'timestamp' ) < $remind_later_date ) {
-				return; // Still in snooze period.
+				return false; // Still in snooze period.
 			}
 			delete_option( 'sa_sm_analytics_remind_later' );
 		}
 
-		if ( ( class_exists( 'Smart_Manager_Settings' ) ) && ( is_callable( array( 'Smart_Manager_Settings', 'get' ) ) ) && ( 'yes' === Smart_Manager_Settings::get( 'analytics_consent' ) ) ) {
-			return;
-		}
-
-		$notice_content = sprintf(
-			'<style>
-				.sm-analytics-notice-wrap, .sm-analytics-notice-actions, .sm-analytics-remind-option, .sm-analytics-remind-dropdown-wrap button {
-					display: flex !important;
-					align-items: center !important;
-				}
-				#sm-analytics-optin-enable {
-					margin-top: 0px !important;
-				}
-				.sm-analytics-notice-wrap {
-					flex-wrap: wrap;
-					gap: 1.5rem;
-					justify-content: space-between;
-					padding: 4px 0;
-				}
-				.sm-analytics-notice-text {
-					flex: 1;
-					font-size: 13px;
-					color: #2c3338;
-					line-height: 2;
-				}
-				.sm-analytics-notice-actions {
-					gap: 0.625rem;
-					flex-shrink: 0;
-				}
-				.sm-analytics-remind-dropdown-wrap {
-					position: relative;
-					display: inline-block;
-				}
-				.sm-analytics-remind-dropdown-wrap svg {
-					margin-left: 0.375rem;
-					margin-top: 0.125rem;
-				}
-				.sm-analytics-remind-dropdown {
-					display: none;
-					position: absolute;
-					top: 100%%;
-					right: 0;
-					background: #fff;
-					border: 0.0625rem solid #c3c4c7;
-					box-shadow: 0 0.0625rem 0.1875rem rgba(0,0,0,0.1);
-					min-width: max-content;
-					margin-top: 0.0625rem;
-					z-index: 100;
-				}
-				.sm-analytics-remind-dropdown-wrap:hover .sm-analytics-remind-dropdown {
-					display: block;
-				}
-				.sm-analytics-remind-option {
-					gap: 0.5625rem;
-					width: 100%%;
-					padding: 0.5rem 0.5rem 0.5rem 0.375rem;
-					text-align: left;
-					border: none;
-					background: none;
-					cursor: pointer;
-					font-size: 0.8125rem;
-					color: #2c3338;
-				}
-				.sm-analytics-remind-option:hover {
-					background: #f0f0f1;
-					color: #3858e9;
-				}
-				.sm-analytics-remind-option svg {
-					flex-shrink: 0;
-				}
-			</style>
-			<span class="sm-analytics-notice-wrap">
-				<span class="sm-analytics-notice-text">
-					<strong>📊 %s</strong> %s %s <a href="%s" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; margin-left: 4px; font-weight: 500; color: #2271b1;">%s</a>
-				</span>
-				<span class="sm-analytics-notice-actions">
-					<button type="button" id="sm-analytics-optin-enable" class="button button-primary">%s</button>
-					<span class="sm-analytics-remind-dropdown-wrap">
-						<button type="button" class="button">%s <svg width="14" height="7" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M0.665039 0.664978L4.66504 4.66498L8.66504 0.664978" stroke="#3858e9" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"></path>
-						</svg></button>
-						<span class="sm-analytics-remind-dropdown">
-							<button type="button" class="sm-analytics-remind-option" data-choice="remind_later">
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-								%s
-							</button>
-							<button type="button" class="sm-analytics-remind-option" data-choice="dismiss">
-								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
-								%s
-							</button>
-						</span>
-					</span>
-				</span>
-			</span>
-			<script type="text/javascript">
-				jQuery(document).ready(function($) {
-					function sendAnalyticsChoice(choice) {
-						$("#sm_analytics_optin_notice").fadeOut(200);
-						$.ajax({
-							url: ajaxurl,
-							type: "POST",
-							data: {
-								action: "sa_sm_analytics_optin_action",
-								choice: choice,
-								security: "%s"
-							}
-						});
-					}
-
-					$("#sm-analytics-optin-enable").on("click", function(e) {
-						e.preventDefault();
-						sendAnalyticsChoice("enable");
-					});
-
-					$(".sm-analytics-remind-option").on("click", function(e) {
-						e.preventDefault();
-						var choice = $(this).data("choice");
-						sendAnalyticsChoice(choice);
-					});
-				});
-			</script>',
-			esc_html__( 'Help us improve Smart Manager — 100% Anonymous: ', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Share anonymous usage patterns (like UI features clicked and usage stats) to help us optimize your experience.', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Sensitive data like store sales, customer details, and personal info is never shared.', 'smart-manager-for-wp-e-commerce' ),
-			esc_url( 'https://www.storeapps.org/docs/smart-manager/telemetry-privacy/?utm_source=sm&utm_medium=in_app_notice&utm_campaign=telemetry_privacy' ),
-			esc_html__( 'See what gets shared →', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Yes, I\'m In', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Later', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Remind me later', 'smart-manager-for-wp-e-commerce' ),
-			esc_html__( 'Never ask again', 'smart-manager-for-wp-e-commerce' ),
-			esc_js( wp_create_nonce( 'sa_sm_analytics_optin_nonce' ) )
-		);
-
-		self::add_admin_notice( 'analytics_optin', $notice_content, false, false );
+		return ( ! ( ( class_exists( 'Smart_Manager_Settings' ) ) && ( is_callable( array( 'Smart_Manager_Settings', 'get' ) ) ) && ( 'yes' === Smart_Manager_Settings::get( 'analytics_consent' ) ) ) );
 	}
 
 	/**
@@ -3053,30 +2618,255 @@ class Smart_Manager {
 	}
 
 	/**
-	 * Get Freedom Sale parameters for pricing page banner.
+	 * Get the Lite offer parameters: 50% off for 48 hours, then 25% off.
+	 * The 48-hour timer starts the first time a Lite admin opens the dashboard, About page or pricing page (one timer per site).
 	 *
-	 * @return array Freedom Sale parameters including sale status, end date, and banner text.
+	 * @return array Offer status, seconds left in the 50% offer, and the 50% off coupons.
 	 */
-	public static function get_freedom_sale_params() {
-		// Sale end date: 16th July, 2026 at 12:30 PM IST, IST is UTC+5:30, so 12:30 PM IST = 07:00 UTC
-		$sale_end_date = '2026-07-16 07:00:00'; // UTC time
-
-		// Use same approach as SA_OFFER_VISIBLE for consistency
-		$timezone_format = _x( 'Y-m-d H:i:s', 'timezone date format' );
-		$end             = strtotime( $sale_end_date ); // End time in UTC
-
-		// Check if sale is currently live
-		$is_sale_live = ( strtotime( gmdate( $timezone_format ) ) < $end );
-
-		// Convert to milliseconds for JavaScript (Date.now() returns UTC milliseconds)
-		$sale_end_timestamp_ms = $end * 1000;
-
-		return array(
-			'is_sale_live'         => $is_sale_live,
-			'sale_end_timestamp'   => $sale_end_timestamp_ms,
-			'banner_text'          => _x( '🎉 [Freedom Sale] Get 25% Off on Smart Manager Pro. Auto-applied at checkout!', 'pricing banner text', 'smart-manager-for-wp-e-commerce' ),
-			'timer_prefix'         => ''
+	public static function get_lite_offer_params() {
+		// How long the 50% offer runs after the timer starts.
+		$offer_duration = 48 * HOUR_IN_SECONDS;
+		// 50% off coupons. The 50% offer and its timer stay off until both are set.
+		$annual_coupon   = 'sm-50save-a';
+		$lifetime_coupon = 'sm-50save-l';
+		$params          = array(
+			'is_sale_live'      => false,
+			'timer_started'     => false,
+			'sale_seconds_left' => 0,
+			'annual_coupon'     => $annual_coupon,
+			'lifetime_coupon'   => $lifetime_coupon,
 		);
+		// No timer for Pro, during the StoreApps sitewide offer, or before the coupons exist.
+		if ( ( ( defined( 'SMPRO' ) ) && ( true === SMPRO ) ) || ( ( defined( 'SA_OFFER_VISIBLE' ) ) && ( true === SA_OFFER_VISIBLE ) ) || ( empty( $annual_coupon ) ) || ( empty( $lifetime_coupon ) ) ) {
+			return $params;
+		}
+		$timer_start = absint( get_option( 'sa_sm_lite_offer_timer_start', 0 ) );
+		if ( empty( $timer_start ) ) {
+			$timer_start = time();
+			add_option( 'sa_sm_lite_offer_timer_start', $timer_start, '', false );
+		}
+		$params['timer_started']     = true;
+		$params['sale_seconds_left'] = max( 0, ( $timer_start + $offer_duration ) - time() );
+		$params['is_sale_live']      = ( $params['sale_seconds_left'] > 0 );
+		return $params;
+	}
+
+	/**
+	 * Get the direct checkout link for 1 site, annual plan, with the offer coupon applied.
+	 *
+	 * @param array  $offer_params Offer parameters from get_lite_offer_params().
+	 * @param bool   $is_sale_live True for the 50% offer link, false for the 25% offer link.
+	 * @param string $utm_content  Where the link is shown, e.g. 'dashboard_banner'.
+	 * @return string Checkout URL.
+	 */
+	public static function get_lite_offer_checkout_url( $offer_params = array(), $is_sale_live = false, $utm_content = '' ) {
+		$coupon = ( ( ! empty( $is_sale_live ) ) && ( ! empty( $offer_params['annual_coupon'] ) ) ) ? $offer_params['annual_coupon'] : 'sm-25off';
+		return add_query_arg(
+			array_map(
+				'rawurlencode',
+				array(
+					'buy-now'      => '18694',
+					'qty'          => '1',
+					'coupon'       => $coupon,
+					'page'         => '722',
+					'with-cart'    => '1',
+					'utm_source'   => 'sm',
+					'utm_medium'   => 'in_app_pricing',
+					'utm_campaign' => 'single_annual',
+					'utm_term'     => ( ! empty( $is_sale_live ) ) ? 'offer_50' : 'offer_25',
+					'utm_content'  => $utm_content,
+				)
+			),
+			'https://www.storeapps.org/'
+		);
+	}
+
+	/**
+	 * Get the countdown timer HTML (HRS : MIN : SEC boxes). get_lite_offer_timer_script() makes it tick.
+	 *
+	 * @param int $seconds_left Seconds left in the 50% offer.
+	 * @return string Timer HTML.
+	 */
+	public static function get_lite_offer_timer_html( $seconds_left = 0 ) {
+		$seconds_left = absint( $seconds_left );
+		$parts        = array(
+			'h' => array( floor( $seconds_left / HOUR_IN_SECONDS ), _x( 'HRS', 'offer timer', 'smart-manager-for-wp-e-commerce' ) ),
+			'm' => array( floor( ( $seconds_left % HOUR_IN_SECONDS ) / MINUTE_IN_SECONDS ), _x( 'MIN', 'offer timer', 'smart-manager-for-wp-e-commerce' ) ),
+			's' => array( $seconds_left % MINUTE_IN_SECONDS, _x( 'SEC', 'offer timer', 'smart-manager-for-wp-e-commerce' ) ),
+		);
+		$html = '<span class="inline-flex items-start gap-[5px]" role="timer" aria-label="' . esc_attr_x( 'Time left in the offer', 'offer timer', 'smart-manager-for-wp-e-commerce' ) . '" data-sm-offer-timer="' . esc_attr( $seconds_left ) . '">';
+		foreach ( $parts as $key => $part ) {
+			$html .= ( 'h' !== $key ) ? '<span class="text-[17px] font-bold leading-[34px] text-indigo-600" aria-hidden="true">:</span>' : '';
+			$html .= '<span class="inline-flex flex-col items-center gap-[3px]"><span class="inline-block min-w-9 box-border px-[5px] py-[7px] rounded-[5px] bg-white border border-indigo-200 shadow-xs text-center font-mono text-[19px] font-bold leading-none text-indigo-600" data-sm-timer-part="' . esc_attr( $key ) . '">' . esc_html( str_pad( $part[0], 2, '0', STR_PAD_LEFT ) ) . '</span><span class="text-[10px] font-bold tracking-[0.08em] text-gray-500">' . esc_html( $part[1] ) . '</span></span>';
+		}
+		return $html . '</span>';
+	}
+
+	/**
+	 * Get the script that counts down every offer timer on the page.
+	 * When the time is up it hides the 50% parts ([data-sm-offer-state="live"]) and shows the 25% parts ([data-sm-offer-state="ended"]).
+	 *
+	 * @return string Script HTML.
+	 */
+	public static function get_lite_offer_timer_script() {
+		ob_start();
+		?>
+		<script type="text/javascript">
+			(function() {
+				let timers = document.querySelectorAll('[data-sm-offer-timer]');
+				if (!timers.length) {
+					return;
+				}
+				// Count from the seconds left on the server, so a wrong computer clock does not change the timer.
+				// Counted from when the page started loading, so every timer on the page shows the same time.
+				let endTime = ((window.performance) && (performance.timeOrigin) ? performance.timeOrigin : Date.now()) + ((parseInt(timers[0].getAttribute('data-sm-offer-timer'), 10) || 0) * 1000);
+				let pad = function(n) { return String(n).padStart(2, '0'); };
+				let interval = null;
+				let tick = function() {
+					let left = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+					let values = { h: pad(Math.floor(left / 3600)), m: pad(Math.floor((left % 3600) / 60)), s: pad(left % 60) };
+					document.querySelectorAll('[data-sm-timer-part]').forEach(function(el) {
+						el.textContent = values[el.getAttribute('data-sm-timer-part')];
+					});
+					if (left > 0) {
+						return;
+					}
+					clearInterval(interval);
+					document.querySelectorAll('[data-sm-offer-state="live"]').forEach(function(el) { el.hidden = true; });
+					document.querySelectorAll('[data-sm-offer-state="ended"]').forEach(function(el) { el.hidden = false; });
+				};
+				interval = setInterval(tick, 1000);
+			})();
+		</script>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Get the video overlay. Any element with data-sm-video="{YouTube ID}" opens the video in it.
+	 *
+	 * @return string Overlay HTML and script.
+	 */
+	public static function get_video_overlay_html() {
+		ob_start();
+		?>
+		<dialog id="sm_video_overlay" class="w-[min(960px,calc(100%-2rem),calc((100vh-7rem)*16/9))] max-w-none m-auto p-0 border-0 rounded-[14px] bg-black overflow-visible backdrop:bg-gray-900/75" aria-label="<?php echo esc_attr_x( 'Video', 'video overlay', 'smart-manager-for-wp-e-commerce' ); ?>">
+			<button type="button" class="absolute -top-11 right-0 flex items-center justify-center w-9 h-9 p-0 border-0 rounded-lg bg-white/15 text-white text-2xl leading-none cursor-pointer hover:bg-white/25" data-sm-video-close aria-label="<?php echo esc_attr__( 'Close', 'smart-manager-for-wp-e-commerce' ); ?>">&times;</button>
+			<div class="relative w-full aspect-video">
+				<iframe class="absolute inset-0 w-full h-full border-0 rounded-[14px]" title="<?php echo esc_attr_x( 'Smart Manager video', 'video overlay', 'smart-manager-for-wp-e-commerce' ); ?>" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+			</div>
+		</dialog>
+		<script type="text/javascript">
+			(function() {
+				let overlay = document.getElementById('sm_video_overlay');
+				if ((!overlay) || ('function' !== typeof overlay.showModal)) {
+					return;
+				}
+				let iframe = overlay.querySelector('iframe');
+				document.addEventListener('click', function(e) {
+					let trigger = e.target.closest('[data-sm-video]');
+					if (!trigger) {
+						return;
+					}
+					e.preventDefault();
+					iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(trigger.getAttribute('data-sm-video')) + '?autoplay=1&rel=0';
+					overlay.showModal();
+				});
+				// Close on the X or a click outside the video.
+				overlay.addEventListener('click', function(e) {
+					if ((e.target === overlay) || (e.target.closest('[data-sm-video-close]'))) {
+						overlay.close();
+					}
+				});
+				// Clear the src to stop the video.
+				overlay.addEventListener('close', function() {
+					iframe.src = '';
+				});
+			})();
+		</script>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Get the Lite offer banner shown above the dashboard grid.
+	 *
+	 * @return string Banner HTML, or empty string for Pro, during the StoreApps sitewide offer, or when hidden by the user.
+	 */
+	public static function get_lite_offer_banner_html() {
+		if ( ( ( defined( 'SMPRO' ) ) && ( true === SMPRO ) ) || ( ( defined( 'SA_OFFER_VISIBLE' ) ) && ( true === SA_OFFER_VISIBLE ) ) ) {
+			return '';
+		}
+		if ( absint( get_user_meta( get_current_user_id(), 'sa_sm_lite_offer_banner_hidden_until', true ) ) > time() ) {
+			return '';
+		}
+		$offer_params = self::get_lite_offer_params();
+		$is_live      = ( ! empty( $offer_params['is_sale_live'] ) );
+		$button_classes = 'inline-flex items-center justify-center gap-2 min-h-12 box-border px-[22px] py-3.5 rounded-[10px] bg-yellow-400 text-base font-bold text-gray-900 no-underline whitespace-nowrap hover:bg-yellow-500 hover:text-gray-900 focus:text-gray-900 focus:shadow-none';
+		ob_start();
+		?>
+		<div id="sm_lite_offer_banner" class="relative flex flex-wrap items-stretch justify-between gap-x-6 mx-5 mt-4 pr-13 overflow-hidden bg-violet-50 border border-violet-200 rounded-xl text-gray-900">
+			<div class="flex flex-none flex-col items-center justify-center gap-1.5 w-50 box-border p-3.5 border-r border-indigo-100 text-center">
+				<?php if ( $is_live ) { ?>
+					<span class="flex flex-col items-center gap-1.5" data-sm-offer-state="live">
+						<span class="text-[22px] font-extrabold leading-none text-indigo-600"><?php echo esc_html_x( '50% OFF', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></span>
+						<span class="text-[11px] font-bold tracking-[0.06em] uppercase text-gray-600"><?php echo esc_html_x( 'Offer ends in', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></span>
+						<?php echo self::get_lite_offer_timer_html( $offer_params['sale_seconds_left'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the method. ?>
+					</span>
+				<?php } ?>
+				<span class="flex flex-col items-center gap-1.5" data-sm-offer-state="ended" <?php echo ( $is_live ) ? 'hidden' : ''; ?>>
+					<span class="text-[22px] font-extrabold leading-none text-indigo-600"><?php echo esc_html_x( '25% OFF', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></span>
+					<span class="text-[13px] font-semibold leading-snug text-gray-700">
+						<?php if ( ! empty( $offer_params['timer_started'] ) ) { ?>
+							<?php echo esc_html_x( 'You missed the 50% OFF?', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?><br>
+						<?php } ?>
+						<?php echo esc_html_x( 'Don’t pay full price.', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?>
+					</span>
+				</span>
+			</div>
+			<div class="flex flex-col gap-1 grow shrink basis-[380px] min-w-0 self-center py-3.5">
+				<p class="m-0 p-0 text-2xl font-extrabold leading-tight tracking-tight text-gray-900 text-balance"><?php echo esc_html_x( 'Bulk edit anything, in one go.', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></p>
+				<p class="m-0 p-0 text-[13.5px] leading-normal text-gray-700"><?php echo esc_html_x( 'Products, orders, coupons, users, even custom fields. Lite saves 3 rows at once. Pro has no limit, plus undo.', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></p>
+				<a href="https://youtu.be/UnOG4sTvjCI" data-sm-video="UnOG4sTvjCI" class="self-start inline-flex items-center gap-1 text-[15px] font-bold no-underline whitespace-nowrap text-indigo-700 hover:text-indigo-900 focus:shadow-none"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><?php echo esc_html_x( 'Watch 100 minutes of work done in 37 seconds', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></a>
+			</div>
+			<div class="flex flex-none flex-col items-center w-55 self-center py-3.5 text-center">
+				<?php if ( $is_live ) { ?>
+					<span class="flex flex-col items-center gap-1.5" data-sm-offer-state="live">
+						<a class="<?php echo esc_attr( $button_classes ); ?>" href="<?php echo esc_url( self::get_lite_offer_checkout_url( $offer_params, true, 'dashboard_banner' ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( sprintf( /* translators: %s: price */ _x( 'Get Pro for %s/yr', 'offer banner', 'smart-manager-for-wp-e-commerce' ), '$99' ) ); ?></a>
+						<span class="text-[13px] text-gray-600"><s class="text-gray-500">$199</s> &middot; <?php echo esc_html( sprintf( /* translators: %s: price after the offer */ _x( 'then %s/yr after the timer', 'offer banner', 'smart-manager-for-wp-e-commerce' ), '$149' ) ); ?></span>
+					</span>
+				<?php } ?>
+				<span class="flex flex-col items-center gap-1.5" data-sm-offer-state="ended" <?php echo ( $is_live ) ? 'hidden' : ''; ?>>
+					<a class="<?php echo esc_attr( $button_classes ); ?>" href="<?php echo esc_url( self::get_lite_offer_checkout_url( $offer_params, false, 'dashboard_banner' ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( sprintf( /* translators: %s: price */ _x( 'Get Pro for %s/yr', 'offer banner', 'smart-manager-for-wp-e-commerce' ), '$149' ) ); ?></a>
+					<span class="text-[13px] text-gray-600"><s class="text-gray-500">$199</s> &middot; <?php echo esc_html_x( '30-day money-back', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?></span>
+				</span>
+			</div>
+			<button type="button" id="sm_lite_offer_banner_hide" class="absolute top-1.5 right-1.5 flex items-center justify-center w-8 h-8 p-0 border-0 rounded-md bg-transparent text-xl leading-none text-gray-500 cursor-pointer hover:bg-violet-100 hover:text-gray-700" aria-label="<?php echo esc_attr_x( 'Hide this for 7 days', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?>" title="<?php echo esc_attr_x( 'Hide this for 7 days', 'offer banner', 'smart-manager-for-wp-e-commerce' ); ?>">&times;</button>
+		</div>
+		<script type="text/javascript">
+			jQuery(function($) {
+				$('#sm_lite_offer_banner_hide').on('click', function() {
+					$('#sm_lite_offer_banner').remove();
+					$.post(ajaxurl, { action: 'sm_hide_lite_offer_banner', security: '<?php echo esc_js( wp_create_nonce( 'sm_hide_lite_offer_banner' ) ); ?>' });
+				});
+			});
+		</script>
+		<?php
+		return ob_get_clean() . ( ( $is_live ) ? self::get_lite_offer_timer_script() : '' );
+	}
+
+	/**
+	 * AJAX handler to hide the dashboard offer banner for 7 days for the current user.
+	 *
+	 * @return void
+	 */
+	public function hide_lite_offer_banner() {
+		check_ajax_referer( 'sm_hide_lite_offer_banner', 'security' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+		update_user_meta( get_current_user_id(), 'sa_sm_lite_offer_banner_hidden_until', time() + ( 7 * DAY_IN_SECONDS ) );
+		wp_send_json_success();
 	}
 }
 
