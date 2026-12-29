@@ -90,6 +90,12 @@ class Smart_Manager_Admin_Welcome {
 			body.wp-admin.smart-manager-dashboard {
 				background: #fff;
 			}
+			/* Feature notices sit in the page's column below the header: no extra margins. In the utilities layer to beat Tailwind's ml-4. */
+			@layer utilities {
+				body.wp-admin.smart-manager-dashboard .wrap .sm_feature_notice {
+					margin: 0 !important;
+				}
+			}
 		</style>
 		<?php
 	}
@@ -332,7 +338,6 @@ class Smart_Manager_Admin_Welcome {
 		$check_icon           = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 		?>
 		<div class="wrap m-0 -ml-5 bg-[linear-gradient(180deg,#F5F3FF_0,#FFFFFF_360px)] text-gray-900">
-			<hr class="wp-header-end">
 			<div class="flex flex-col gap-7 max-w-[1440px] min-h-[calc(100vh-var(--wp-admin--admin-bar--height,32px))] mx-auto px-6 pt-5 pb-6">
 
 				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -356,6 +361,19 @@ class Smart_Manager_Admin_Welcome {
 						<?php } ?>
 					</nav>
 				</div>
+				<?php // WordPress moves admin notices right after this, so they show below the header. Hidden, so it adds no gap. ?>
+				<hr class="wp-header-end hidden">
+				<?php
+				// Feature notices are printed here, not on admin_notices, so they don't load above the header and then jump down.
+				if ( $is_know ) {
+					if ( is_callable( array( 'Smart_Manager', 'display_wsm_stock_log_import_notice' ) ) ) {
+						Smart_Manager::display_wsm_stock_log_import_notice();
+					}
+					if ( is_callable( array( 'Smart_Manager', 'display_connect_ai_agents_notice' ) ) ) {
+						Smart_Manager::display_connect_ai_agents_notice();
+					}
+				}
+				?>
 
 				<div class="flex flex-col gap-2">
 					<span class="text-[15px] font-semibold text-indigo-700"><?php echo esc_html__( 'Thanks for installing Smart Manager!', 'smart-manager-for-wp-e-commerce' ); ?></span>

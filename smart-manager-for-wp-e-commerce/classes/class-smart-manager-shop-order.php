@@ -929,9 +929,15 @@ if ( ! class_exists( 'Smart_Manager_Shop_Order' ) ) {
 								GROUP BY order_id";
 								break;
 							case 'wc_orders_meta':
-								$queries['meta'] = "SELECT order_id, meta_key AS meta_key, meta_value AS meta_value
-												FROM {$wpdb->prefix}" . $table_nm . " WHERE order_id IN (" . implode( ",", $order_ids ) . ") AND meta_key IN ('" . implode( "','", $values ) . "')
-												GROUP BY order_id";
+								// Meta keys come from stored order meta, so pass them as query values.
+								$queries['meta'] = $wpdb->prepare(
+									"SELECT order_id, meta_key AS meta_key, meta_value AS meta_value
+									FROM {$wpdb->prefix}{$table_nm}
+									WHERE order_id IN (" . implode( ',', array_fill( 0, count( $order_ids ), '%d' ) ) . ")
+										AND meta_key IN (" . implode( ',', array_fill( 0, count( $values ), '%s' ) ) . ")
+									GROUP BY order_id",
+									array_merge( array_map( 'absint', $order_ids ), $values )
+								);
 								break;
 							case 'wc_order_addresses':
 								foreach( $values as $val ) {

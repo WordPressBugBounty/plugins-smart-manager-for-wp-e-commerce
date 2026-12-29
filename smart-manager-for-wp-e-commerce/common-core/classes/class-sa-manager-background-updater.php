@@ -4,7 +4,7 @@
  *
  * @package common-core/
  * @since       8.77.0
- * @version     9.0.0
+ * @version     9.5.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -1098,7 +1098,7 @@ if ( ! class_exists( 'SA_Manager_Background_Updater' ) ) {
 												window.smart_manager?.posthog?.trackEvent?.('wsm_stock_log_sync:completed', {
 													success: true
 												});
-												let stockLogUrl = "<?php echo esc_url( admin_url( 'admin.php?page=smart-manager&dashboard=product_stock_log' ) ); ?>";
+												let stockLogUrl = "<?php echo esc_url( add_query_arg( '_wpnonce', wp_create_nonce( 'sa_sm_switch_dashboard' ), admin_url( 'admin.php?page=smart-manager&dashboard=product_stock_log' ) ) ); ?>";
 												window[pluginKey].notification.message = sprintf(
 													_x( 'Stock logs synced successfully. Go to the %1$s to view the entries.', 'Stock Log Synchronization success msg', 'smart-manager-for-wp-e-commerce' ),
 													'<a href="' + stockLogUrl + '">Product Stock Log dashboard</a>'

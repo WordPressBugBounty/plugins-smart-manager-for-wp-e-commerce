@@ -90,6 +90,9 @@ class Smart_Manager_Install {
 		),
 		'9.3.0' => array(
 			'update_930_register_uninstall_hook'
+		),
+		'9.5.0' => array(
+			'update_950_alter_table'
 		)
 	);
 
@@ -573,7 +576,7 @@ class Smart_Manager_Install {
 								`completed_date` datetime NULL COMMENT 'task completion date',
 								`post_type` text NOT NULL COMMENT 'field post type',
 								`author` int NOT NULL DEFAULT '0' COMMENT 'id of the user who created the task',
-								`type` enum('inline','bulk_edit','external') NOT NULL COMMENT 'edit functionality type',
+								`type` enum('inline','bulk_edit','external','imported','ai_agent') NOT NULL COMMENT 'edit functionality type',
 								`status` enum('in-progress','completed','scheduled') NOT NULL COMMENT 'field updated status',
 								`actions` longtext NOT NULL COMMENT 'serialized string of all actions executed in this task',
 								`record_count` bigint NOT NULL COMMENT 'count of records updated in this task',
@@ -967,6 +970,19 @@ class Smart_Manager_Install {
 		if ( true === ( self::check_table_column_exists( $wpdb->prefix . 'sm_tasks', 'type' ) ) ) {
 			$wpdb->query( $wpdb->prepare( "ALTER TABLE {$wpdb->prefix}sm_tasks MODIFY `type` ENUM(%s,%s,%s,%s) NOT NULL COMMENT 'edit functionality type'", 'inline', 'bulk_edit', 'external', 'imported') );
 		}
+	}
+
+	/**
+	 * Add the 'ai_agent' type (edits made through the Smart Manager abilities) to the 'sm_tasks' table (version 9.5.0).
+	 *
+	 * @return void
+	 */
+	public static function update_950_alter_table() {
+		global $wpdb;
+		if ( true !== self::check_table_column_exists( $wpdb->prefix . 'sm_tasks', 'type' ) ) {
+			return;
+		}
+		$wpdb->query( $wpdb->prepare( "ALTER TABLE {$wpdb->prefix}sm_tasks MODIFY `type` ENUM(%s,%s,%s,%s,%s) NOT NULL COMMENT 'edit functionality type'", 'inline', 'bulk_edit', 'external', 'imported', 'ai_agent' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 }
 

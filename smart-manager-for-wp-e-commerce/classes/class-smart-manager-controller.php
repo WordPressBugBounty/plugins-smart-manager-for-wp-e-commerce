@@ -102,6 +102,13 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 			if ( 'administrator' === $current_user_role ) {
 				return array( 'has_access' => true, 'message' => '' );
 			}
+			// Lite: only administrators can use Smart Manager (same rule as the Lite menu).
+			if ( ! ( defined( 'SMPRO' ) && true === SMPRO ) ) {
+				return array(
+					'has_access' => false,
+					'message'    => _x( 'You do not have access to this dashboard.', 'Security error message', 'smart-manager-for-wp-e-commerce' ),
+				);
+			}
 			// Check access privilege for non-admin users
 			if ( ( defined('SMPRO') && true === SMPRO ) && class_exists( 'Smart_Manager_Pro_Access_Privilege' ) && is_callable( array( 'Smart_Manager_Pro_Access_Privilege', 'is_dashboard_accessible' ) ) ) {
 				if ( ! Smart_Manager_Pro_Access_Privilege::is_dashboard_accessible( $dashboard_key ) ) {
@@ -258,6 +265,10 @@ if ( ! class_exists( 'Smart_Manager_Controller' ) ) {
 					if ( ( class_exists( 'Smart_Manager_Pro_AI_Connector' ) ) && ( is_callable( array( 'Smart_Manager_Pro_AI_Connector', 'verify_cohere_key' ) ) ) ) {
 						Smart_Manager_Pro_AI_Connector::verify_AI_integration_settings( $ai_integration_settings );
 					}
+				}
+				// Only administrators can change Connect AI agents; for other roles keep the saved value.
+				if ( ( ! empty( $settings['general'] ) ) && ( is_array( $settings['general'] ) ) && ( ! current_user_can( 'manage_options' ) ) ) {
+					$settings['general']['toggle']['enable_ai_access'] = Smart_Manager_Settings::get( 'enable_ai_access' );
 				}
 				$result = Smart_Manager_Settings::update( $settings );
 				wp_send_json( array( 'ACK'=> ( ( ! empty( $result ) ) ? 'Success' : 'Failure' ) ) );

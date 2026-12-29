@@ -406,6 +406,7 @@ if ( ! class_exists( 'Smart_Manager_Task' ) ) {
 					return  array(
 						'inline' => __( 'Inline', 'smart-manager-for-wp-e-commerce' ),
 						'bulk_edit' => __( 'Bulk Edit', 'smart-manager-for-wp-e-commerce' ),
+						'ai_agent' => _x( 'AI Agent', 'task type', 'smart-manager-for-wp-e-commerce' ),
 					);
 			}
 		}

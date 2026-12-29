@@ -434,6 +434,17 @@ function sm_task_update( $params = array() ){
 }
 
 /**
+ * Task type for a service call: 'ai_agent' once the 9.5.0 DB update added it, else the default.
+ *
+ * @param string $task_type Requested task type.
+ * @param string $default   Type of the edit: 'inline' or 'bulk_edit'.
+ * @return string Task type.
+ */
+function sm_get_task_type( $task_type = '', $default = 'inline' ) {
+    return ( ( 'ai_agent' === $task_type ) && ( version_compare( (string) get_option( 'sa_sm_db_version', '' ), '9.5.0', '>=' ) ) ) ? $task_type : $default;
+}
+
+/**
  * Updates task details in the database and marks tasks as completed
  *
  * @param array $params Array of parameters containing task details to update
@@ -583,4 +594,42 @@ function sa_sm_format_csv_row( $row = array(), $fields = array(), $select_cols =
 	}
 
 	return implode( ',', $row_data );
+}
+
+/**
+ * Whether Search with AI is on: an AI provider is selected in the AI Integration settings.
+ *
+ * @return bool
+ */
+function sa_sm_is_ai_integration_enabled() {
+	if ( ! class_exists( 'Smart_Manager_Settings' ) ) {
+		return false;
+	}
+	$ai_integration_settings = Smart_Manager_Settings::get( 'ai_integration_settings' );
+	return ( ( is_array( $ai_integration_settings ) ) && ( ! empty( $ai_integration_settings['selectedModel'] ) ) );
+}
+
+/**
+ * Details the settings panel needs to show the AI clients (MCP) connection config.
+ *
+ * @return array MCP URL, current user's login, whether they can change Connect AI agents and use Application Passwords (and whether HTTPS is what blocks them), where to create one, whether WordPress is new enough (6.9, for the Abilities API) and the MCP Adapter plugin's state. Empty array when no user is signed in.
+ */
+function sa_sm_get_ai_apps_connection_params() {
+	$user = wp_get_current_user();
+	if ( ( ! ( $user instanceof WP_User ) ) || ( ! $user->exists() ) ) {
+		return array();
+	}
+	return array(
+		'url'                   => rest_url( 'smart-manager/mcp' ),
+		'username'              => $user->user_login,
+		'canManageAIAccess'     => current_user_can( 'manage_options' ),
+		'appPasswordsAvailable' => ( function_exists( 'wp_is_application_passwords_available_for_user' ) ) ? wp_is_application_passwords_available_for_user( $user ) : false,
+		// WordPress allows Application Passwords only over HTTPS (or on a local environment); when that is met, a plugin or setting turned them off.
+		'appPasswordsNeedHTTPS' => ( function_exists( 'wp_is_application_passwords_supported' ) ) ? ( ! wp_is_application_passwords_supported() ) : false,
+		'appPasswordsURL'       => admin_url( 'profile.php#application-passwords-section' ),
+		'wpVersionSupported'    => is_wp_version_compatible( '6.9' ),
+		'wpVersion'             => get_bloginfo( 'version' ),
+		// MCP Adapter dependency: remove with classes/class-smart-manager-mcp-adapter-setup.php.
+		'mcpAdapter'            => ( is_callable( array( 'Smart_Manager_MCP_Adapter_Setup', 'get_status' ) ) ) ? Smart_Manager_MCP_Adapter_Setup::get_status() : null,
+	);
 }

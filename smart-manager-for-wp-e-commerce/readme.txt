@@ -1,4 +1,4 @@
-﻿=== Smart Manager - Advanced WooCommerce Bulk Edit & Inventory Management ===
+﻿=== Smart Manager - Advanced WooCommerce Bulk Edit, Inventory Management & AI Agents (MCP) ===
 
 Contributors: storeapps, niravmehta, tarunparswani, mansi-shah, ratnakardubey, gomathip, abhaypatel01
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=CPTHCDC382KVA
@@ -8,17 +8,17 @@ Tags: woocommerce bulk edit, woocommerce inventory management, woocommerce order
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 9.4.0
+Stable tag: 9.5.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce Advanced Bulk Edit products, orders, & posts in an Excel-like sheet editor. Get advanced WooCommerce stock, pricing, & order management.
+Bulk edit WooCommerce products, orders, users and any WordPress post type in a sheet editor. Also edit products with AI agents (MCP).
 
 == Description ==
 
 **Manage and bulk edit WooCommerce products, orders, coupons, posts, users, subscriptions; any WordPress post type and taxonomies (including custom) and custom fields using an Excel-like sheet editor**.
 
-Add products, update prices, edit SKUs, change order statuses, manage coupons, edit blog posts - perform hundreds of store operations from one place, instantly.
+Add products, update prices, edit SKUs, change order statuses, manage coupons, edit blog posts - perform hundreds of store operations from one place, instantly. You can also connect AI agents such as Claude, Cursor, ChatGPT, Gemini to find, view and edit products by chat.
 
 [Smart Manager](https://www.storeapps.org/product/smart-manager/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme) helps you stay in control and scale with ease — whether you manage 100,000+ products or just a small shop.
 
@@ -34,7 +34,7 @@ Add products, update prices, edit SKUs, change order statuses, manage coupons, e
 
 🎯 **Eliminates the need for multiple plugins to manage and edit different post types — saving you hundreds of dollars**.
 
-🎯 All-in-one plugin for WooCommerce order management, stock management, product management…
+🎯 All-in-one plugin for WooCommerce order management, stock management, product management...
 
 🎯 Handles bulk edits of 100,000+ records without breaking a sweat.
 
@@ -83,6 +83,9 @@ Plan and automate future updates for prices, stock or other fields. Great for ru
 
 **✅ Undo changes**
 Mistake in bulk or inline editing? Instantly roll back edits to keep your store error-free and consistent.
+
+**✅ Connect AI agents (MCP)**
+Connect an AI agent such as Claude, Cursor, ChatGPT, Gemini to your store to find, view and edit products by chat.
 
 **✅ WooCommerce HPOS Compatible**
 Works seamlessly with High-Performance Order Storage for better speed and scalability.
@@ -141,6 +144,7 @@ Works seamlessly with High-Performance Order Storage for better speed and scalab
 * Edit post types using **search filters, date filters, and column filters**.
 * **Stock log** – see the stock history for each product and identify how quickly it is moving.
 * Sync stock log data from our Stock Manager for WooCommerce plugin into Smart Manager.
+* **Connect AI agents (MCP)**: Find, view and edit products by chatting with an AI agent. Edit up to 3 products at a time, as with Inline Edit. Works with the Products dashboard only. Here's [how to connect](https://www.storeapps.org/docs/smart-manager/how-to-connect-ai-agents-to-smart-manager-using-mcp/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme)
 * **Edit product variations for variable products** after clicking on the "Show Variations" button.
 * **Add new products, orders, coupons, and posts directly** using the spreadsheet.
 * **Import products CSV**
@@ -165,6 +169,7 @@ Works seamlessly with High-Performance Order Storage for better speed and scalab
 ### 🏋️ Smart Manager Pro – More powerful and advanced bulk editor for maximum efficiency
 
 * **Bulk edit/batch update** any post type: products (simple, variable, product variations, subscriptions, bundles, grouped products and even custom ones), orders, coupons, subscriptions, bookings, users, media, courses, events, genres, SEO fields, etc.
+* **Bulk edit products with AI agents**: Preview changes before applying them, check task status and undo changes. AI changes are saved in History with the AI Agent type.
 * **Unlimited inline editing** of records directly from the grid – including order statuses, coupon expiry dates, featured images and more.
 * **Update single/multiple fields** across multiple records in seconds.
 * Perform operations like append, prepend, increase, decrease and search-replace on fields in bulk.
@@ -317,6 +322,10 @@ In Smart Manager Pro, filter the products (by category, attribute, stock status 
 
 Yes. Edit stock quantity, stock status, manage stock and backorders in the grid, with a stock log per product. Pro adds bulk stock updates across many products and variations at once.
 
+= Can I manage my store using AI agents like Claude? =
+
+Yes, for products. Turn on Connect AI agents in Settings > AI Integration. Lite lets you find, view and edit up to 3 products at a time. Pro adds bulk edit and undo.
+
 = Can I edit product variations? =
 
 Yes. Turn on "Show Variations" to edit variations in the grid. Pro adds bulk editing of every variation field and copying values between variations.
@@ -369,6 +378,10 @@ Yes. Smart Manager works with WooCommerce High-Performance Order Storage.
 
 Yes. Smart Manager is GDPR-ready. Usage tracking is optional and turned off by default, and no data is sent unless you opt in. See the Privacy & Usage Tracking section for details.
 
+= Is it safe to let AI agents edit my store? =
+
+The connection is off by default, only admins can set it up, and you can revoke access at any time. Pro also lets you preview bulk edits and undo changes. Product data the agent reads is shared with your AI provider, so check their data policy.
+
 = Where do I report security bugs? =
 
 Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb391-884c-41c9-8f84-e0e334baa3d4).
@@ -382,6 +395,15 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 5. Time savings table - how much time Smart Manager will save you compared to mundane store operations.
 
 == Changelog ==
+
+= 9.5.0 (29.12.2026) =
+* New: WooCommerce 11.4.1 compatible
+* New: Connect AI agents (MCP) - find, view and edit products with Claude, ChatGPT, Cursor, Gemini or any AI app that supports MCP, using the MCP Adapter plugin (one-click install from Smart Manager settings)
+* New: AI agents can bulk edit products with a preview first, and each bulk edit shows in Smart Manager's Edit History with undo (Pro)
+* Fix: Missing permission check allowing non-administrator users to access Smart Manager dashboard data in Lite [Thanks to Faizan Khan]
+* Fix: Stored Cross-Site Scripting (XSS) vulnerability in Smart Manager grid due to improper escaping of serialized and long text values and column names [Thanks to Patchstack team]
+* Fix: SQL Injection vulnerability via custom field names in Smart Manager grid [Thanks to Yubin Jang (Patchstack)]
+* Update: POT file
 
 = 9.4.0 (15.12.2026) =
 * New: WordPress 7.2 compatible
@@ -464,6 +486,9 @@ Through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com
 [Full changelog](https://www.storeapps.org/docs/sm-changelog/?utm_source=wprepo&utm_medium=web&utm_campaign=smwp_readme).
 
 == Upgrade Notice ==
+
+= 9.5.0 =
+Adds Connect AI agents, so AI apps that support MCP can find, view and edit your products through Smart Manager. Also fixes three security issues. Highly recommended upgrade.
 
 = 9.4.0 =
 Fixes default values not saving for new records, the wrong updated records count, user deletion safety checks, WPML Bulk Edit and category issues, and Advanced Search staying active in History. Also faster dashboard loading. Recommended upgrade.

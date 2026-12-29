@@ -430,6 +430,10 @@ class Smart_Manager {
 		if ( file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/classes/class-smart-manager-background-updater.php') ) {
 			include_once 'classes/class-smart-manager-background-updater.php';
 		}
+		// Abilities API (REST and, with the MCP Adapter plugin, MCP), with the Lite limits. Registers nothing on sites without the Abilities API. Pro extends it below.
+		if ( ( ! class_exists( 'Smart_Manager_Abilities' ) ) && ( file_exists( $this->plugin_path . '/classes/class-smart-manager-abilities.php' ) ) ) {
+			include_once $this->plugin_path . '/classes/class-smart-manager-abilities.php';
+		}
 		//for including background updater & other libraries
 		if ( defined('SMPRO') && SMPRO === true ) {
 
@@ -454,6 +458,17 @@ class Smart_Manager {
 			if ( !class_exists( 'Smart_Manager_Pro_Views' ) && file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/classes/class-smart-manager-pro-views.php' ) ) {
 				require_once 'pro/classes/class-smart-manager-pro-views.php';
 			}
+			// Pro abilities: the abilities without the Lite limits, plus bulk edit, task status and undo.
+			if ( ( ! class_exists( 'Smart_Manager_Pro_Abilities' ) ) && ( file_exists( ( dirname( SM_PLUGIN_FILE ) ) . '/pro/classes/class-smart-manager-pro-abilities.php' ) ) ) {
+				include_once 'pro/classes/class-smart-manager-pro-abilities.php';
+			}
+		}
+		if ( ( ! class_exists( 'Smart_Manager_MCP_Server' ) ) && ( file_exists( $this->plugin_path . '/classes/class-smart-manager-mcp-server.php' ) ) ) {
+			include_once $this->plugin_path . '/classes/class-smart-manager-mcp-server.php';
+		}
+		// MCP Adapter plugin setup (install and activate from the settings): remove when the MCP server no longer needs the MCP Adapter plugin.
+		if ( ( is_admin() ) && ( ! class_exists( 'Smart_Manager_MCP_Adapter_Setup' ) ) && ( file_exists( $this->plugin_path . '/classes/class-smart-manager-mcp-adapter-setup.php' ) ) ) {
+			include_once $this->plugin_path . '/classes/class-smart-manager-mcp-adapter-setup.php';
 		}
 
 		if ( is_admin() ) {
@@ -677,15 +692,12 @@ class Smart_Manager {
 			}
 		}
 
-		if ( ! empty($_GET['page']) && $_GET['page'] == "smart-manager" && ! empty( $_GET['dashboard'] ) ) {
-			if( ! empty( $_GET['is_view'] ) ) {
-				update_option('sm_wp_dashboard_view_'.get_current_user_id(), $_GET['dashboard'], 'no' );
-				wp_safe_redirect( remove_query_arg(array( 'dashboard', 'is_view' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
-			} else {
-				update_option('sm_wp_dashboard_post_type_'.get_current_user_id(), $_GET['dashboard'], 'no' );
-				wp_safe_redirect( remove_query_arg('dashboard', wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
+		if ( ( is_admin() ) && ( ! empty( $_GET['page'] ) ) && ( 'smart-manager' === $_GET['page'] ) && ( ! empty( $_GET['dashboard'] ) ) ) {
+			// Save the dashboard to open only for links made by Smart Manager (valid nonce), so a link or image on another page cannot switch it for the user.
+			if ( ( ! empty( $_GET['_wpnonce'] ) ) && ( wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'sa_sm_switch_dashboard' ) ) ) {
+				update_option( ( ( ! empty( $_GET['is_view'] ) ) ? 'sm_wp_dashboard_view_' : 'sm_wp_dashboard_post_type_' ) . get_current_user_id(), sanitize_text_field( wp_unslash( $_GET['dashboard'] ) ), 'no' );
 			}
-
+			wp_safe_redirect( remove_query_arg( array( 'dashboard', 'is_view', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
 			exit;
 		}
 	}
@@ -1054,12 +1066,7 @@ class Smart_Manager {
 
 	// Function to handle SM admin notices
 	function add_admin_notices() {
-		if ( ( ! empty( $_GET['page'] ) ) && ( ( ( 'smart-manager' === $_GET['page'] ) && ( ! empty( $_GET['landing-page'] ) && ( 'sm-about' === $_GET['landing-page'] ) ) ) ) ) {
-			if( is_callable( array( $this, 'display_wsm_stock_log_import_notice' ) ) ) {
-				self::display_wsm_stock_log_import_notice();
-			}
-			// The About page shows its own book-a-call link, analytics opt-in and Pro offer.
-		}
+		// The About page prints its feature notices itself, below its header (see render_welcome_page()), and shows its own book-a-call link, analytics opt-in and Pro offer.
 		if( !( !empty( $_GET['page'] ) && ( 'smart-manager' === $_GET['page'] ) ) ) {
 			return;
 		}
@@ -1436,6 +1443,7 @@ class Smart_Manager {
 							'SM_IS_WOO21' => self::$sm_is_woo21,
 							'SM_BETA_PRO' => SMPRO,
 							'SM_APP_ADMIN_URL' => SM_APP_ADMIN_URL,
+							'switchDashboardNonce' => wp_create_nonce( 'sa_sm_switch_dashboard' ),
 							'record_per_page' => Smart_Manager_Settings::get( 'per_page_record_limit' ),
 							'sm_admin_email' => apply_filters( 'sm_admin_email', get_option( 'admin_email' ) ),
 							'batch_background_process' => $batch_background_process,
@@ -1472,7 +1480,8 @@ class Smart_Manager {
 							'subscriptionsAcceptManualRenewals' => ( get_option( 'woocommerce_subscriptions_accept_manual_renewals', 'no' ) === 'yes' ) ? true : false,
 							'subscriptionsExist' => ( class_exists( 'WC_Subscriptions' ) && function_exists( 'wcs_do_subscriptions_exist' ) ) ? wcs_do_subscriptions_exist() : false,
 							'isStripeGatewayActive' => sm_is_stripe_gateway_active(),
-							'is_ai_integration_enabled' => self::is_ai_integration_enabled(),
+							'is_ai_integration_enabled' => ( function_exists( 'sa_sm_is_ai_integration_enabled' ) ) ? sa_sm_is_ai_integration_enabled() : false,
+							'aiAppsConnection' => ( function_exists( 'sa_sm_get_ai_apps_connection_params' ) ) ? sa_sm_get_ai_apps_connection_params() : array(),
 							'review_link'  => SM_REVIEW_URL,
 							'support_link' => SM_CONTACT_SUPPORT_URL,
 							'calendly_link' => defined( 'SM_CALENDLY_URL' ) ? SM_CALENDLY_URL : '#',
@@ -1866,6 +1875,9 @@ class Smart_Manager {
 			if( is_callable( array( $this, 'display_wsm_stock_log_import_notice' ) ) ) {
 				self::display_wsm_stock_log_import_notice();
 			}
+			if ( is_callable( array( __CLASS__, 'display_connect_ai_agents_notice' ) ) ) {
+				self::display_connect_ai_agents_notice();
+			}
 			if ( ( ! empty( self::$sa_offer_instance ) ) && ( is_callable( array( self::$sa_offer_instance, 'is_show' ) ) ) && ( ! empty( self::$sa_offer_instance->is_show() ) ) && ( is_callable( array( self::$sa_offer_instance, 'show_offer_content' ) ) ) && ( ! $is_pricing_page ) ) {
 				?> <div class="sa_offer_container"><?php self::$sa_offer_instance->show_offer_content(); ?></div> <?php
 			}
@@ -2072,7 +2084,7 @@ class Smart_Manager {
 			wp_register_script( 'manage_with_sm', plugins_url( '/assets/js/manage-with-smart-manager.js', SM_PLUGIN_FILE ), array(), self::get_version(), true );
 			wp_enqueue_script( 'manage_with_sm' );
 			$sm_params = array(
-				'url' => admin_url( 'admin.php?page=smart-manager' ) . '&dashboard=' . $dashboard,
+				'url' => add_query_arg( array( 'dashboard' => $dashboard, '_wpnonce' => wp_create_nonce( 'sa_sm_switch_dashboard' ) ), admin_url( 'admin.php?page=smart-manager' ) ),
 				'string' => '<img src="' . SM_IMG_URL . 'menu-icon-16x16.png" /> Manage with Smart Manager',
 				'active_dashboard' => $dashboard,
 			);
@@ -2376,9 +2388,10 @@ class Smart_Manager {
 	 * Generic function to show admin notice about new features on Smart Manager pages.
 	 *
 	 * @param string $notice_key Unique identifier for the feature (e.g., 'sku_generation', 'bulk_edit').
+	 * @param string $type       Notice type: success (default), info, warning or error.
 	 * @return void
 	 */
-	public static function add_admin_notice( $notice_key = '', $description = '', $pro_only = false, $is_dismissible = true) {
+	public static function add_admin_notice( $notice_key = '', $description = '', $pro_only = false, $is_dismissible = true, $type = 'success' ) {
 		if ( ( empty( $notice_key ) ) || ( empty( $description ) ) ) {
 			return;
 		}
@@ -2408,7 +2421,7 @@ class Smart_Manager {
 
 		printf(
 			'<div class="ml-4 sm_feature_notice notice notice-%s '.($is_dismissible ? 'is-dismissible' : '').'" id="sm_%s_notice" style="display:block !important;"><p> %s </p></div>',
-			'success',
+			( in_array( $type, array( 'success', 'info', 'warning', 'error' ), true ) ) ? $type : 'success',
 			esc_attr( $notice_key ),
 			$description
 		);
@@ -2540,15 +2553,6 @@ class Smart_Manager {
 		$plugin_data = ( function_exists( 'get_plugin_data' ) ) ? get_plugin_data( self::$plugin_file ) : array();
 		wp_enqueue_style( 'smart-manager-footer-css', plugins_url ( '/assets/css/smart-manager-footer.css', SM_PLUGIN_FILE ), array(), ( ! empty( $plugin_data['Version'] ) ) ? $plugin_data['Version'] : false );
 	}
-	/**
-	 * Check if AI integration is enabled and a model is selected.
-	 *
-	 * @return bool True if AI integration is enabled and a model is selected, false otherwise.
-	 */
-	public function is_ai_integration_enabled() {
-		$ai_integration_settings = Smart_Manager_Settings::get('ai_integration_settings');
-		return ( is_array( $ai_integration_settings ) && ! empty( $ai_integration_settings['selectedModel'] ) );
-	}
 
 	/**
 	 * Check if stock log import from WSM is required.
@@ -2604,6 +2608,32 @@ class Smart_Manager {
 				__( 'Smart Manager has detected stock logs from an earlier installation of <a href="https://wordpress.org/plugins/woocommerce-stock-manager/" target="_blank">Stock Manager for WooCommerce</a> plugin. %s to sync and import them into Smart Manager.', 'smart-manager-for-wp-e-commerce' ),
 				'<a href="javascript:void(0)" class="sa-sm-import-wsm-stock-log">' . esc_html__( 'Click here', 'smart-manager-for-wp-e-commerce' ) . '</a>'
         	)
+		);
+	}
+
+	/**
+	 * Show the "Connect AI agents" notice to administrators until dismissed or the setting is on.
+	 *
+	 * @return void
+	 */
+	public static function display_connect_ai_agents_notice() {
+		// Smart Manager pages only (dashboard and Docs & Support), not the StoreApps Marketplace page.
+		if ( ( empty( $_GET['page'] ) ) || ( 'smart-manager' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) || ( ! current_user_can( 'manage_options' ) ) || ( ! class_exists( 'Smart_Manager_Settings' ) ) || ( 'yes' === Smart_Manager_Settings::get( 'enable_ai_access' ) ) ) {
+			return;
+		}
+		self::add_admin_notice(
+			'connect_ai_agents',
+			'<span aria-hidden="true">🎉</span> ' . wp_kses_post(
+				sprintf(
+					/* translators: 1: "Set it up" link, 2: "Read the guide" link */
+					_x( '<strong>New:</strong> Connect AI agents to Smart Manager. Find, view and edit products with Claude, ChatGPT, Cursor, or Gemini. %1$s | %2$s', 'admin notice', 'smart-manager-for-wp-e-commerce' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=smart-manager#!/settings' ) ) . '" style="font-weight: 600;">' . esc_html_x( 'Set it up', 'admin notice', 'smart-manager-for-wp-e-commerce' ) . '</a>',
+					'<a href="' . esc_url( 'https://www.storeapps.org/docs/smart-manager/how-to-connect-ai-agents-to-smart-manager-using-mcp/?utm_source=sm&utm_medium=admin_notice&utm_campaign=connect_ai_agents' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html_x( 'Read the guide', 'admin notice', 'smart-manager-for-wp-e-commerce' ) . '</a>'
+				)
+			),
+			false,
+			true,
+			'info'
 		);
 	}
 

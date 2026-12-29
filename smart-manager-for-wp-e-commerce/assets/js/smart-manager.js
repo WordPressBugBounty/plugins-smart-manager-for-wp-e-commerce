@@ -142,6 +142,7 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 		this.sm_is_woo21 = sm_beta_params.SM_IS_WOO21;
 		this.sm_beta_pro = sm_beta_params.SM_BETA_PRO;
 		this.smAppAdminURL = sm_beta_params.SM_APP_ADMIN_URL;
+		this.switchDashboardNonce = sm_beta_params.switchDashboardNonce || '';
 		this.wooPriceDecimalPlaces = ( typeof sm_beta_params.woo_price_decimal_places != 'undefined' ) ? sm_beta_params.woo_price_decimal_places : 2;
 		this.wooPriceDecimalSeparator = ( typeof sm_beta_params.woo_price_decimal_separator != 'undefined' ) ? sm_beta_params.woo_price_decimal_separator : '.';
 		this.wpDbPrefix = sm_beta_params.wpdb_prefix;
@@ -2610,7 +2611,7 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 
 				window.smart_manager.sendRequest(params, function (response) {
 					let dashboardURLParams = (viewSlug) ? viewSlug + "&is_view=1" : window.smart_manager.dashboardKey;
-					window.location.href = (window.smart_manager.smAppAdminURL || window.location.href) + ((window.location.href.indexOf("?") === -1) ? "?" : "&") + "dashboard=" + dashboardURLParams;
+					window.location.href = (window.smart_manager.smAppAdminURL || window.location.href) + ((window.location.href.indexOf("?") === -1) ? "?" : "&") + "dashboard=" + dashboardURLParams + "&_wpnonce=" + encodeURIComponent(window.smart_manager.switchDashboardNonce);
 				})
 			})
 
@@ -3406,7 +3407,7 @@ if (typeof wp !== 'undefined' && wp.i18n) {
 					}
 					let name = ('undefined' !== typeof (colObj.name)) ? colObj.name.trim() : '';
 
-					window.smart_manager.column_names[index] = colObj.name_display; //Array for column headers
+					window.smart_manager.column_names[index] = window.smart_manager.getSafeColumnHeader(colObj.name_display); //Array for column headers
 					window.smart_manager.currentVisibleColumns[index] = colObj;
 
 					index++;
@@ -4328,9 +4329,12 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 				displayValue = displayValue.charAt(0).toUpperCase() + displayValue.slice(1).replace(/_/g, ' ');
 				badgeClasses = 'inline-block px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-xs font-medium text-[#2563EB]';
 			} else if (prop === 'sm_tasks_type') {
-				// Type - bordered badge
-				displayValue = displayValue.charAt(0).toUpperCase() + displayValue.slice(1).replace(/_/g, ' ');
-				badgeClasses = 'inline-block px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white text-xs font-normal text-sm-base-foreground';
+				// Type - bordered badge: the column's label (e.g. 'AI Agent'), else the value with each word capitalized.
+				let typeOption = (Array.isArray(cellProperties.search_values)) ? cellProperties.search_values.find(function(option) {
+					return option && option.key === value;
+				}) : undefined;
+				displayValue = (typeOption && typeOption.value) ? typeOption.value : displayValue.charAt(0).toUpperCase() + displayValue.slice(1).replace(/_/g, ' ');
+				badgeClasses = 'inline-block px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white text-xs font-normal text-sm-base-foreground' + ((typeOption && typeOption.value) ? '' : ' capitalize');
 			} else if (prop === 'sm_tasks_status') {
 				// Status - colored based on status value
 				displayValue = displayValue.charAt(0).toUpperCase() + displayValue.slice(1).replace(/_/g, ' ');
@@ -4493,7 +4497,12 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 			if(colType && colType.length && ['dropdown', 'sm.multilist'].includes(colType)){
 				return window.smart_manager.renderMultilistValuesInGrid(td.innerText, td);
 			}
-			td.innerHTML = '<div class="wrapper mr-4">' + window.smart_manager?.decodeHTMLString(td.innerHTML, ('terms_product_cat' === prop)) + '</div>';
+			// Set the decoded value as text, so stored HTML is never parsed.
+			const wrapper = document.createElement('div');
+			wrapper.className = 'wrapper mr-4';
+			wrapper.textContent = window.smart_manager?.decodeHTMLString(td.textContent, ('terms_product_cat' === prop));
+			td.textContent = '';
+			td.appendChild(wrapper);
 			return td;
 		}
 
@@ -5915,6 +5924,16 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 		return (isCategoryName === true) ? decodedStr.replace(/\u0080\?/g, '>') : decodedStr;
 	}
 
+	/**
+	 * Returns a column name escaped once for the grid header, which renders it as HTML.
+	 *
+	 * @param {string} name Column name, raw or already escaped.
+	 * @returns {string} Escaped column name.
+	 */
+	SmartManager.prototype.getSafeColumnHeader = function (name = '') {
+		return window.smart_manager.escapeHtmlAttr(window.smart_manager.decodeHTMLString(String(name || '')));
+	}
+
 	SmartManager.prototype.showWSMStockLogImportModal = function(recordCount = 150) {
 		let params = {};
 		params.btnParams = {};
@@ -6276,7 +6295,7 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 				labelSpan.textContent = newName;
 				
 				// Update column headers in grid
-				window.smart_manager.column_names[colIndex] = newName;
+				window.smart_manager.column_names[colIndex] = window.smart_manager.getSafeColumnHeader(newName);
 				if (window.smart_manager.hot) {
 					window.smart_manager.hot.render();
 				}
@@ -6395,7 +6414,7 @@ jQuery.widget('ui.dialog', jQuery.extend({}, jQuery.ui.dialog.prototype, {
 			const hidden = (typeof colObj.hidden !== 'undefined') ? colObj.hidden : true;
 			
 			if (hidden === false) {
-				window.smart_manager.column_names[index] = colObj.name_display || colObj.name || '';
+				window.smart_manager.column_names[index] = window.smart_manager.getSafeColumnHeader(colObj.name_display || colObj.name || '');
 				window.smart_manager.currentVisibleColumns[index] = colObj;
 				index++;
 			}

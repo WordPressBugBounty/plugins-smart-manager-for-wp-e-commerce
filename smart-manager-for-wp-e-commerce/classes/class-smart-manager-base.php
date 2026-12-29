@@ -41,6 +41,13 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			$plugin_path = '';
 			public static $update_task_details_params = array(),
 			$previous_vals = array();
+
+		/**
+			 * True while a service function runs: return results and skip grid side effects.
+			 *
+			 * @var bool
+			 */
+			protected $is_service_call = false;
 		// include_once $this->plugin_path . '/class-smart-manager-utils.php';
 			/**
 			 * Instance of the class
@@ -1053,6 +1060,267 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 		}
 
 		/**
+		 * Whether to return results instead of sending the AJAX response (outside admin-ajax, or in a service function).
+		 *
+		 * @return bool
+		 */
+		public function is_return_mode() {
+			return ( ( ! wp_doing_ajax() ) || $this->is_service_call );
+		}
+
+		/**
+		 * Set the request params on this object and its helper objects.
+		 *
+		 * @param array $req_params Request params.
+		 * @return void
+		 */
+		public function set_req_params( $req_params = array() ) {
+			$this->req_params = ( is_array( $req_params ) ) ? $req_params : array();
+			foreach ( get_object_vars( $this ) as $property ) {
+				if ( ( $property instanceof SA_Manager_Base ) && ( $property !== $this ) ) {
+					$property->req_params = $this->req_params;
+				}
+			}
+		}
+
+		/**
+		 * Get clean request params for this dashboard. Nothing is read from $_REQUEST.
+		 *
+		 * @param array $params Optional. Extra or overriding params.
+		 * @return array Request params.
+		 */
+		protected function get_default_req_params( $params = array() ) {
+			return array_merge(
+				array(
+					'active_module'         => $this->dashboard_key,
+					'active_module_title'   => $this->dashboard_title,
+					'is_taxonomy'           => 0,
+					'is_view'               => 0,
+					'SM_IS_WOO30'           => ( defined( 'SM_IS_WOO30' ) ) ? SM_IS_WOO30 : '',
+					'table_model'           => array(),
+					'sort_params'           => array(
+						'orderby' => 'ID',
+						'order'   => 'DESC',
+						'default' => true,
+					),
+					'search_text'           => '',
+					'advanced_search_query' => '',
+					'selected_ids'          => '',
+					'storewide_option'      => '',
+					'columnsToBeExported'   => 'selected',
+					'start'                 => 0,
+					'sm_page'               => 1,
+					'sm_limit'              => 20,
+				),
+				( is_array( $params ) ) ? $params : array()
+			);
+		}
+
+		/**
+		 * Replace the params of the current request with clean ones, for use outside the grid.
+		 *
+		 * @param string $title Dashboard title.
+		 * @return void
+		 */
+		public function reset_req_params( $title = '' ) {
+			$this->dashboard_title = $title;
+			$this->set_req_params( $this->get_default_req_params() );
+		}
+
+		/**
+		 * Run engine code with the given request params, then restore the previous ones (also on errors).
+		 *
+		 * @param array    $req_params Request params.
+		 * @param callable $callback   Engine code to run.
+		 * @return mixed Result of the callback.
+		 */
+		protected function run_service_call( $req_params = array(), $callback = null ) {
+			if ( ! is_callable( $callback ) ) {
+				return null;
+			}
+			$previous_params       = $this->req_params;
+			$previous_flag         = $this->is_service_call;
+			$this->is_service_call = true;
+			$this->set_req_params( $req_params );
+			try {
+				return call_user_func( $callback );
+			} finally {
+				$this->is_service_call = $previous_flag;
+				$this->set_req_params( $previous_params );
+			}
+		}
+
+		/**
+		 * Find the IDs of all records matching an advanced search. The grid's own search results are left alone.
+		 *
+		 * @param array $search Advanced search query (rule groups), as the grid sends it.
+		 * @param array $args   Optional. 'all_records' (bool, instead of a search), 'store_model'.
+		 * @return array|WP_Error Record IDs.
+		 */
+		public function search_record_ids( $search = array(), $args = array() ) {
+			$all_records = ( ! empty( $args['all_records'] ) );
+			if ( ( ! is_array( $search ) ) || ( empty( $search ) !== $all_records ) ) {
+				return new WP_Error( 'sm_search_required', _x( 'Send either a search or all_records.', 'search error', 'smart-manager-for-wp-e-commerce' ) );
+			}
+			$store_model = ( ( ! empty( $args['store_model'] ) ) && ( is_array( $args['store_model'] ) ) ) ? $args['store_model'] : $this->get_dashboard_model( true );
+			if ( ( ! is_array( $store_model ) ) || empty( $store_model['columns'] ) || ( ! is_array( $store_model['columns'] ) ) ) {
+				return new WP_Error( 'sm_search_failed', _x( 'The dashboard columns could not be loaded.', 'search error', 'smart-manager-for-wp-e-commerce' ) );
+			}
+			$params = array( 'table_model' => ( ! empty( $store_model['tables'] ) ) ? $store_model['tables'] : array() );
+			if ( $all_records ) {
+				$ids = $this->run_service_call(
+					$this->get_default_req_params( array_merge( $params, array( 'storewide_option' => 'entire_store' ) ) ),
+					array( $this, 'get_entire_store_ids' )
+				);
+				return ( is_array( $ids ) ) ? array_values( array_filter( wp_parse_id_list( $ids ) ) ) : array();
+			}
+			// Only the ID is read; the other columns stay in the model for their search types.
+			$col_model = array_filter( $store_model['columns'], 'is_array' );
+			foreach ( $col_model as $index => $column ) {
+				$col_model[ $index ]['hidden'] = ( empty( $column['src'] ) || ( 'posts/ID' !== $column['src'] ) );
+			}
+			// get_data_model() saves the matching IDs in a transient all users share: take them from there, keep the grid's value.
+			$matched_ids = null;
+			$capture_ids = function( $value ) use ( &$matched_ids ) {
+				$matched_ids = $value;
+				$grid_value  = get_transient( 'sa_sm_search_post_ids' );
+				return ( false === $grid_value ) ? '' : $grid_value;
+			};
+			add_filter( 'pre_set_transient_sa_sm_search_post_ids', $capture_ids, PHP_INT_MAX );
+			try {
+				$this->run_service_call(
+					$this->get_default_req_params(
+						array_merge(
+							$params,
+							array(
+								'advanced_search_query' => wp_slash( wp_json_encode( $search ) ),
+								'sm_limit'              => 1,
+							)
+						)
+					),
+					function() use ( $col_model ) {
+						return $this->get_data_model( array_values( $col_model ) );
+					}
+				);
+			} finally {
+				remove_filter( 'pre_set_transient_sa_sm_search_post_ids', $capture_ids, PHP_INT_MAX );
+			}
+			return ( null === $matched_ids ) ? new WP_Error( 'sm_search_failed', _x( 'The search did not run.', 'search error', 'smart-manager-for-wp-e-commerce' ) ) : array_values( array_filter( wp_parse_id_list( $matched_ids ) ) );
+		}
+
+		/**
+		 * Read records by ID in export format. Used by Export CSV and the abilities.
+		 *
+		 * @param array $ids     Record IDs.
+		 * @param array $columns Optional. Column 'data' keys to read. Default: visible columns.
+		 * @param array $args    Optional. 'col_model', 'sort_params', 'id_key' (default 'posts_id').
+		 * @return array 'rows' and 'skipped' (IDs not found).
+		 */
+		public function get_records_by_ids( $ids = array(), $columns = array(), $args = array() ) {
+			$ids = ( is_array( $ids ) ) ? array_values( array_filter( wp_parse_id_list( $ids ) ) ) : array();
+			if ( empty( $ids ) ) {
+				return array(
+					'rows'    => array(),
+					'skipped' => array(),
+				);
+			}
+			$col_model = ( ( ! empty( $args['col_model'] ) ) && ( is_array( $args['col_model'] ) ) ) ? $args['col_model'] : array();
+			if ( empty( $col_model ) ) {
+				$store_model = $this->get_dashboard_model( true );
+				$col_model   = ( ( ! empty( $store_model['columns'] ) ) && ( is_array( $store_model['columns'] ) ) ) ? $store_model['columns'] : array();
+			}
+			if ( ( ! empty( $columns ) ) && ( is_array( $columns ) ) ) {
+				// Keep all columns in the model; read only the requested ones.
+				foreach ( $col_model as $index => $column ) {
+					if ( is_array( $column ) ) {
+						$col_model[ $index ]['hidden'] = ( empty( $column['data'] ) || ( ! in_array( $column['data'], $columns, true ) ) );
+					}
+				}
+			}
+			$data_model = $this->run_service_call(
+				array_merge(
+					$this->get_default_req_params(),
+					( is_array( $this->req_params ) ) ? $this->req_params : array(),
+					array(
+						'cmd'                   => 'get_export_csv', // Export format + filter by selected_ids.
+						'selected_ids'          => wp_json_encode( $ids ),
+						'storewide_option'      => '',
+						'search_text'           => '',
+						'advanced_search_query' => '',
+						'start'                 => 0,
+						'sm_page'               => 1,
+						'sm_limit'              => count( $ids ),
+					),
+					( ! empty( $args['sort_params'] ) ) ? array( 'sort_params' => $args['sort_params'] ) : array()
+				),
+				function() use ( $col_model ) {
+					return $this->get_data_model( $col_model );
+				}
+			);
+			$rows = ( ( ! empty( $data_model['items'] ) ) && ( is_array( $data_model['items'] ) ) ) ? array_values( $data_model['items'] ) : array();
+			return array(
+				'rows'    => $rows,
+				'skipped' => array_values( array_diff( $ids, array_map( 'absint', wp_list_pluck( $rows, ( ! empty( $args['id_key'] ) ) ? $args['id_key'] : 'posts_id' ) ) ) ),
+			);
+		}
+
+		/**
+		 * Inline edit of a few records. All or nothing: an unknown ID refuses the whole call.
+		 *
+		 * @param array $records New values in the grid's inline edit format: array( ID => array( column src => value ) ).
+		 * @param array $args    Optional. 'title' (Pro: creates a task, so the edit can be undone), 'store_model', 'task_type' ('ai_agent').
+		 * @return array|WP_Error 'updated_count', 'task_id' and 'records': array( ID => array( column src => array( old, new ) ) ).
+		 */
+		public function update_records( $records = array(), $args = array() ) {
+			$records = ( is_array( $records ) ) ? array_filter( $records, 'is_array' ) : array();
+			$ids     = array_keys( $records );
+			// Only existing records: the grid's 'sm_temp_' keys would insert new ones.
+			if ( empty( $ids ) || ( array_values( array_filter( wp_parse_id_list( $ids ) ) ) !== $ids ) ) {
+				return new WP_Error( 'sm_inline_update_no_data', _x( 'Nothing to update: send record IDs with their new values.', 'inline update error', 'smart-manager-for-wp-e-commerce' ) );
+			}
+			$store_model = ( ( ! empty( $args['store_model'] ) ) && ( is_array( $args['store_model'] ) ) ) ? $args['store_model'] : $this->get_dashboard_model( true );
+			$columns     = ( ( is_array( $store_model ) ) && ( ! empty( $store_model['columns'] ) ) && ( is_array( $store_model['columns'] ) ) ) ? $store_model['columns'] : array();
+			$changes     = array_merge( ...array_values( $records ) );
+			$data_keys   = array_intersect_key( array_column( $columns, 'data', 'src' ), $changes );
+			if ( empty( $changes ) || ( count( $data_keys ) !== count( $changes ) ) ) {
+				return new WP_Error( 'sm_unknown_columns', _x( 'Unknown columns. Nothing was updated.', 'inline update error', 'smart-manager-for-wp-e-commerce' ) );
+			}
+			$read_args   = array( 'col_model' => $columns );
+			$before      = $this->get_records_by_ids( $ids, array_values( $data_keys ), $read_args );
+			if ( ! empty( $before['skipped'] ) ) {
+				/* translators: %s: list of record IDs */
+				return new WP_Error( 'sm_unknown_records', sprintf( _x( 'Records not found: %s. Nothing was updated.', 'inline update error', 'smart-manager-for-wp-e-commerce' ), implode( ', ', $before['skipped'] ) ) );
+			}
+			$result = $this->run_service_call(
+				$this->get_default_req_params(
+					array(
+						'cmd'         => 'inline_update',
+						'edited_data' => $records,
+						'title'       => ( ! empty( $args['title'] ) ) ? sanitize_text_field( $args['title'] ) : '',
+						'task_type'   => ( ! empty( $args['task_type'] ) ) ? sanitize_key( $args['task_type'] ) : '',
+					)
+				),
+				array( $this, 'inline_update' )
+			);
+			if ( ! is_array( $result ) ) {
+				return ( is_wp_error( $result ) ) ? $result : new WP_Error( 'sm_inline_update_failed', _x( 'The records could not be updated.', 'inline update error', 'smart-manager-for-wp-e-commerce' ) );
+			}
+			$after             = $this->get_records_by_ids( $ids, array_values( $data_keys ), $read_args );
+			$old_rows          = array_column( $before['rows'], null, 'posts_id' );
+			$new_rows          = array_column( $after['rows'], null, 'posts_id' );
+			$result['records'] = array();
+			foreach ( $records as $id => $record ) {
+				foreach ( array_intersect_key( $data_keys, $record ) as $src => $data_key ) {
+					$result['records'][ $id ][ $src ] = array(
+						( isset( $old_rows[ $id ][ $data_key ] ) ) ? $old_rows[ $id ][ $data_key ] : '',
+						( isset( $new_rows[ $id ][ $data_key ] ) ) ? $new_rows[ $id ][ $data_key ] : '',
+					);
+				}
+			}
+			return $result;
+		}
+
+		/**
 	     * Function to get the data model for the dashboard.
 		 * @param  array $col_model column model array.
 		 * @return array $data_model updated data model array.
@@ -1066,7 +1334,8 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			$dashboard_slug = ( ! empty ( $this->req_params['active_module'] ) ) ? $this->req_params['active_module'] : '';
 			$view_slug = ( ! empty ( $this->req_params['active_view'] ) ) ? $this->req_params['active_view'] : '';
 			$slug = ( ! empty( $is_view ) ) ? $view_slug : $dashboard_slug;
-			if ( ! empty( $dashboard_type ) ) {
+			// Update recent dashboards only for grid reads.
+			if ( ( ! empty( $dashboard_type ) ) && ( ! $this->is_return_mode() ) ) {
 				// Code to update the recent accessed dashboards
 				sa_sm_update_recent_dashboards( ( ( 'taxonomy' === $dashboard_type ) ? 'taxonomies' : $dashboard_type.'s' ), $slug );
 				// code to update recently accessed dashboard type
@@ -1288,8 +1557,8 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				$search = "";
 				$search_condn = "";
 
-		        //Code to clear the advanced search temp table
-		        if( empty($this->req_params['advanced_search_query'])) {
+		        //Code to clear the advanced search temp table (not on records read).
+		        if( empty($this->req_params['advanced_search_query']) && ( ! $this->is_service_call ) ) {
 		            $wpdb->query("DELETE FROM {$wpdb->base_prefix}sm_advanced_search_temp");
 		            delete_option('sm_advanced_search_query');
 		        }
@@ -1514,37 +1783,24 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 	        		}
 
 					$postmeta_data = array();
-					//TODO: Check Not working on client site
-					if( count( $post_ids ) > 100 ) {
-
-
-
-						$post_id_chunks = array_chunk( $post_ids, 100 );
-
-						foreach( $post_id_chunks as $id_chunk ){
-							$results = $wpdb->get_results( $wpdb->prepare( "SELECT post_id as post_id,
-											                              meta_key AS meta_key,
-											                              meta_value AS meta_value
-											                    FROM {$wpdb->prefix}postmeta as prod_othermeta 
-											                    WHERE post_id IN (". implode(",",$id_chunk) .")
-											                    	AND meta_key IN ('". implode("','", $postmeta_cols) ."')
-											                    	AND 1=%d
-																GROUP BY post_id, meta_key", 1 ), 'ARRAY_A' );
-
-							if( ! empty( $results ) ) {
-								$postmeta_data = array_merge( $postmeta_data, $results );
-							}
+					// Meta keys come from stored post meta, so pass them as query values (never inside the SQL text). Loaded in chunks of 100 posts.
+					foreach ( array_chunk( array_map( 'absint', $post_ids ), 100 ) as $id_chunk ) {
+						$results = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+							$wpdb->prepare(
+								"SELECT post_id AS post_id,
+									meta_key AS meta_key,
+									meta_value AS meta_value
+								FROM {$wpdb->prefix}postmeta AS prod_othermeta
+								WHERE post_id IN (" . implode( ',', array_fill( 0, count( $id_chunk ), '%d' ) ) . ")
+									AND meta_key IN (" . implode( ',', array_fill( 0, count( $postmeta_cols ), '%s' ) ) . ")
+								GROUP BY post_id, meta_key",
+								array_merge( $id_chunk, $postmeta_cols )
+							),
+							'ARRAY_A'
+						);
+						if ( ( ! empty( $results ) ) && ( is_array( $results ) ) ) {
+							$postmeta_data = array_merge( $postmeta_data, $results );
 						}
-
-					} else {
-						$postmeta_data = $wpdb->get_results( $wpdb->prepare( "SELECT post_id as post_id,
-											                              meta_key AS meta_key,
-											                              meta_value AS meta_value
-											                    FROM {$wpdb->prefix}postmeta as prod_othermeta 
-											                    WHERE post_id IN (". implode(",",$post_ids) .")
-											                    	AND meta_key IN ('". implode("','", $postmeta_cols) ."')
-											                    	AND 1=%d
-																GROUP BY post_id, meta_key", 1 ), 'ARRAY_A' );
 					}
 
 	        		if( !empty( $postmeta_data ) ) {
@@ -1692,12 +1948,10 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			}
         	//Filter to modify the data model.
 			$data_model = apply_filters( 'sm_data_model', $data_model, $data_col_params );
-			if( ( ! empty( $this->req_params['cmd'] ) ) && ( 'get_export_csv' === $this->req_params['cmd'] || 'get_print_invoice' === $this->req_params['cmd'] ) ) {
+			if ( ( $this->is_return_mode() ) || ( ( ! empty( $this->req_params['cmd'] ) ) && ( 'get_export_csv' === $this->req_params['cmd'] || 'get_print_invoice' === $this->req_params['cmd'] ) ) ) {
 				return $data_model;
-			} else {
-				wp_send_json( $data_model );
 			}
-
+			wp_send_json( $data_model );
 		}
 
 		public function save_state() {
@@ -1774,16 +2028,24 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			wp_send_json( array( 'ACK'=> 'Success' ) );
 		}
 
+		/**
+		 * Inline update of the edited records. 'edited_data' can be a JSON string or an array.
+		 *
+		 * @return array|WP_Error|void In return mode: 'updated_count' and 'task_id', or WP_Error.
+		 */
 		public function inline_update() {
 			global $wpdb, $current_user;
+			$this->task_id = 0; // Don't reuse an earlier call's task.
 			$is_advanced_search  = ( ( ! empty( $this->req_params['is_advanced_search'] ) ) && ( sanitize_text_field( $this->req_params['is_advanced_search'] ) === 'true' ) ) ? true : false;
-			$edited_data = ( ! empty( $this->req_params['edited_data'] ) ) ? json_decode( stripslashes( $this->req_params['edited_data'] ), true ) : array();
-			$updated_edited_data = apply_filters( 'sm_filter_updated_edited_data', ( ! empty( $this->req_params['updatedEditedData'] ) ) ? json_decode( stripslashes( $this->req_params['updatedEditedData'] ), true ) : $edited_data );
+			$edited_data = ( ! empty( $this->req_params['edited_data'] ) ) ? ( is_array( $this->req_params['edited_data'] ) ? $this->req_params['edited_data'] : json_decode( stripslashes( $this->req_params['edited_data'] ), true ) ) : array();
+			$updated_edited_data = apply_filters( 'sm_filter_updated_edited_data', ( ! empty( $this->req_params['updatedEditedData'] ) ) ? ( is_array( $this->req_params['updatedEditedData'] ) ? $this->req_params['updatedEditedData'] : json_decode( stripslashes( $this->req_params['updatedEditedData'] ), true ) ) : $edited_data );
 			$store_model_transient = $store_model_transient = get_transient( 'sa_sm_' . $this->dashboard_key );
 			$store_model_transient = ( ! empty( $store_model_transient ) && ! is_array( $store_model_transient ) ) ? json_decode( $store_model_transient, true ) : $this->get_dashboard_model( true );
 			$table_model = ( ! empty( $store_model_transient['tables'] ) ) ? $store_model_transient['tables'] : array();
 			$col_model = ( ! empty( $store_model_transient['columns'] ) ) ? $store_model_transient['columns'] : array();
-			if ( empty( $edited_data ) || empty( $table_model ) || empty( $col_model ) ) return;
+			if ( empty( $edited_data ) || ( ! is_array( $edited_data ) ) || empty( $table_model ) || empty( $col_model ) ) {
+				return ( $this->is_return_mode() ) ? new WP_Error( 'sm_inline_update_no_data', _x( 'Nothing to update: no edited records, or the dashboard model could not be loaded.', 'inline update error', 'smart-manager-for-wp-e-commerce' ) ) : null;
+			}
 			if ( function_exists( 'sm_task_update' ) && ( is_array( $updated_edited_data ) && ( ! empty( $updated_edited_data ) ) ) && ( ! empty( $this->req_params['title'] ) ) && ( ! empty( $this->dashboard_key ) ) ) {
 				$this->task_id = sm_task_update(
 					array(
@@ -1791,7 +2053,8 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 						'created_date' => date( 'Y-m-d H:i:s' ),
 						'completed_date' => '0000-00-00 00:00:00',
 						'post_type' => $this->dashboard_key,
-						'type' => 'inline',
+						// Only a service call (not the grid's AJAX request) sets its own task type.
+						'type' => ( ( $this->is_service_call ) && ( ! empty( $this->req_params['task_type'] ) ) && ( function_exists( 'sm_get_task_type' ) ) ) ? sm_get_task_type( $this->req_params['task_type'], 'inline' ) : 'inline',
 						'status' => 'in-progress',
 						'actions' => array_values( $updated_edited_data ),
 						'record_count' => count( $updated_edited_data )
@@ -2179,6 +2442,13 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			}
 			//Update man-hrs data in DB
 			Smart_Manager::sm_update_man_hours_data( $is_advanced_search ? 'advanced_search_inline' : 'inline', sizeof( $edited_data ) );
+			// Outside the grid: return the result; the rest is grid UI.
+			if ( $this->is_return_mode() ) {
+				return array(
+					'updated_count' => sizeof( $edited_data ),
+					'task_id'       => absint( $this->task_id ),
+				);
+			}
 			$resp = array();
 			if ( ( defined( 'SM_SKU' ) ) && ( class_exists( 'SA_Manager_Feedback' ) ) && ( is_callable( array( 'SA_Manager_Feedback', 'handle_feedback_tracking' ) ) ) ) {
 				SA_Manager_Feedback::handle_feedback_tracking( SM_SKU, 'inline_edit' );
@@ -2234,14 +2504,26 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			exit;
 		}
 
-		// Function to handle the delete data functionality
-		public function delete() {
+		/**
+		 * Move records to trash.
+		 *
+		 * @param array $ids Optional. Record IDs. Default: the 'ids' request param.
+		 * @return int|void In return mode: number of deleted records.
+		 */
+		public function delete( $ids = array() ) {
 
 			global $wpdb;
 
+			if ( ( ! empty( $ids ) ) && ( is_array( $ids ) ) ) {
+				// 'sm_deleter' callbacks read the IDs from here.
+				$this->req_params['ids'] = wp_json_encode( array_values( array_filter( wp_parse_id_list( $ids ) ) ) );
+			}
+
 			$delete_ids = (!empty($this->req_params['ids'])) ? json_decode(stripslashes($this->req_params['ids']), true) : array();
 
-			if( empty( $delete_ids ) ) return;
+			if ( empty( $delete_ids ) || ( ! is_array( $delete_ids ) ) ) {
+				return ( $this->is_return_mode() ) ? 0 : null;
+			}
 
 			$default_process = apply_filters( 'sm_default_process_delete_records', true );
 
@@ -2261,6 +2543,9 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			}
 
 			$delete_ids_count = apply_filters( 'sm_default_process_delete_records_result', sizeof( $delete_ids ), array( 'ids' => $delete_ids, 'this' => $this ) );
+			if ( $this->is_return_mode() ) {
+				return absint( $delete_ids_count );
+			}
 			echo sprintf(
 				/* translators: %1$d: number of updated record %2$s: record update message */
 				esc_html__( '%1$d record%2$s deleted successfully!', 'smart-manager-for-wp-e-commerce' ), $delete_ids_count, ( ( $delete_ids_count > 1 ) ? 's' : '' ) );
@@ -3078,14 +3363,23 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 			global $wpdb;
 			$table_nm = $wpdb->prefix.''.$args['table_nm'];
 			$meta_table_nm = $wpdb->prefix.''.$args['meta_table_nm'];
-			$post_type_cond = ( is_array( $this->post_type ) ) ? " AND " . $table_nm . "." . $args['post_type'] . "IN ('" . implode( "','", $this->post_type ) . "')" : " AND {$wpdb->prefix}" . $args['table_nm'] . "." . $args['post_type'] . " = '" . $this->post_type . "'";
-			$results = $wpdb->get_results( "SELECT DISTINCT " . $meta_table_nm . ".meta_key,
-												" . $meta_table_nm . ".meta_value
-											FROM " . $meta_table_nm . "
-												JOIN " . $table_nm . " ON (" . $table_nm . ".{$args['parent_id']} = " . $meta_table_nm . "." . $args['child_id'] . ") WHERE " . $meta_table_nm . ".meta_key != '' 
-												AND " . $meta_table_nm . ".meta_key NOT LIKE 'free-%'
-												AND " . $meta_table_nm . ".meta_key NOT LIKE '_oembed%'" . $post_type_cond . "
-											GROUP BY ". $meta_table_nm . ".meta_key", 'ARRAY_A');
+			$post_types = ( is_array( $this->post_type ) ) ? $this->post_type : array( $this->post_type );
+			// Table & column names come from code; post types are passed as query values.
+			$results = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT DISTINCT {$meta_table_nm}.meta_key,
+						{$meta_table_nm}.meta_value
+					FROM {$meta_table_nm}
+						JOIN {$table_nm} ON ({$table_nm}.{$args['parent_id']} = {$meta_table_nm}.{$args['child_id']})
+					WHERE {$meta_table_nm}.meta_key != ''
+						AND {$meta_table_nm}.meta_key NOT LIKE %s
+						AND {$meta_table_nm}.meta_key NOT LIKE %s
+						AND {$table_nm}.{$args['post_type']} IN (" . implode( ',', array_fill( 0, count( $post_types ), '%s' ) ) . ")
+					GROUP BY {$meta_table_nm}.meta_key",
+					array_merge( array( 'free-%', '_oembed%' ), $post_types )
+				),
+				'ARRAY_A'
+			);
 			$num_rows = $wpdb->num_rows;
 			if( ! empty( $results ) && $num_rows > 0 ) {
 				$meta_keys = array();
@@ -3098,14 +3392,20 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				}
 				//not in 0 added for handling empty date columns
 				if ( ! empty( $meta_keys ) ) {
-					$results_meta_value = $wpdb->get_results ( "SELECT " . $meta_table_nm . ".meta_key,
-																	" . $meta_table_nm . ".meta_value
-																FROM " . $meta_table_nm."
-																	JOIN " . $table_nm . " ON (" . $table_nm . ".{$args['parent_id']} = " . $meta_table_nm . ".{$args['child_id']})
-																WHERE " . $table_nm . "." . $args['post_type'] . " = '" . $this->dashboard_key . "'
-																	AND " . $meta_table_nm . ".meta_value NOT IN ('','0','0.00','1')
-																	AND " . $meta_table_nm . ".meta_key IN ('" . implode( "','",$meta_keys ) . "')
-																GROUP BY " . $meta_table_nm . ".meta_key", 'ARRAY_A' );
+					$results_meta_value = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						$wpdb->prepare(
+							"SELECT {$meta_table_nm}.meta_key,
+								{$meta_table_nm}.meta_value
+							FROM {$meta_table_nm}
+								JOIN {$table_nm} ON ({$table_nm}.{$args['parent_id']} = {$meta_table_nm}.{$args['child_id']})
+							WHERE {$table_nm}.{$args['post_type']} = %s
+								AND {$meta_table_nm}.meta_value NOT IN ('','0','0.00','1')
+								AND {$meta_table_nm}.meta_key IN (" . implode( ',', array_fill( 0, count( $meta_keys ), '%s' ) ) . ")
+							GROUP BY {$meta_table_nm}.meta_key",
+							array_merge( array( $this->dashboard_key ), $meta_keys )
+						),
+						'ARRAY_A'
+					);
 					$num_rows_meta_value = $wpdb->num_rows;
 					if( ! empty( $results_meta_value ) && $num_rows_meta_value > 0 ) {
 						foreach ( $results_meta_value as $result_meta_value ) {
@@ -3441,7 +3741,13 @@ if ( ! class_exists( 'Smart_Manager_Base' ) ) {
 				Smart_Manager_Pro_Batch_Export::initiate_batch_export_process( $batch_params );
 				return;
 			}
-			$data = $this->get_data_model( $col_model );
+			// Selected records: read by ID. Otherwise: the dashboard query.
+			if ( ( ! empty( $selected_ids ) ) && ( is_array( $selected_ids ) ) && ( empty( $this->req_params['storewide_option'] ) ) ) {
+				$records = $this->get_records_by_ids( $selected_ids, array(), array( 'col_model' => $col_model ) );
+				$data    = array( 'items' => $records['rows'] );
+			} else {
+				$data = $this->get_data_model( $col_model );
+			}
 			if ( empty( $data ) && is_callable( 'sa_manager_log' ) ) {
 				sa_manager_log( 'error', _x( 'Export CSV: no data found ', 'export data model', 'smart-manager-for-wp-e-commerce' ) );
 			}

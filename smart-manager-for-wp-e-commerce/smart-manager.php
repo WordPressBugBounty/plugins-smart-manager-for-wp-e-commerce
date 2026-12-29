@@ -1,9 +1,9 @@
 <?php
 /*
-* Plugin Name: Smart Manager - Advanced WooCommerce Bulk Edit & Inventory Management
+* Plugin Name: Smart Manager - Advanced WooCommerce Bulk Edit, Inventory Management & AI Agents (MCP)
 * Plugin URI: https://www.storeapps.org/product/smart-manager/
 * Description: <strong>Lite Version Installed</strong>. The #1 tool for WooCommerce inventory management, stock management, bulk edit, export, delete, duplicate...from one place using an Excel-like sheet editor.
-* Version: 9.4.0
+* Version: 9.5.0
 * Author: StoreApps
 * Author URI: https://www.storeapps.org/
 * Text Domain: smart-manager-for-wp-e-commerce
@@ -12,7 +12,7 @@
 * Tested up to: 7.2
 * Requires PHP: 7.2
 * WC requires at least: 3.0.0
-* WC tested up to: 11.3.2
+* WC tested up to: 11.4.1
 * Copyright (c) 2010 - 2026 StoreApps. All rights reserved.
 * License: GNU General Public License v2.0
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html

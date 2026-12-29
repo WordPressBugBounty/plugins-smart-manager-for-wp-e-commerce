@@ -484,7 +484,7 @@ if ( ! class_exists( 'Smart_Manager_Product' ) ) {
 
 		        if( $col_value != "''" && !empty( $col_value ) ) {
 		        	$sm_search_query_terms_where .= " OR ({$wpdb->prefix}postmeta.meta_key ". ($col_value == "''" || empty( $col_value ) ? 'LIKE' : $col_op) ." '".trim($col_name) .
-                                                        "' AND {$wpdb->prefix}postmeta.meta_value ". $col_op ." '". trim($col_value)."') ";
+                                                        "' AND {$wpdb->prefix}postmeta.meta_value ". $col_op . $wpdb->prepare( ' %s', trim( $col_value ) ) .") ";
 		        }
 
 		        $sm_search_query_terms_where .= " ) ";
@@ -544,7 +544,7 @@ if ( ! class_exists( 'Smart_Manager_Product' ) ) {
 		            if( $index !== false ){
 		            	$sm_search_query_postmeta_where = substr($sm_search_query_postmeta_where, ($index + 5) );
 		            }
-		        	$sm_search_query_postmeta_where = " WHERE ( (". $sm_search_query_postmeta_where .") OR ({$wpdb->prefix}postmeta.meta_key LIKE 'attribute%' AND {$wpdb->prefix}postmeta.meta_value ". $search_params['cond_postmeta_operator'] ." '%". $search_params['cond_postmeta_col_value'] ."%') ) ";
+		        	$sm_search_query_postmeta_where = " WHERE ( (". $sm_search_query_postmeta_where .") OR ({$wpdb->prefix}postmeta.meta_key LIKE 'attribute%' AND {$wpdb->prefix}postmeta.meta_value ". $search_params['cond_postmeta_operator'] . $wpdb->prepare( ' %s', '%' . $wpdb->esc_like( $search_params['cond_postmeta_col_value'] ) . '%' ) .") ) ";
 	            }
 			}
 

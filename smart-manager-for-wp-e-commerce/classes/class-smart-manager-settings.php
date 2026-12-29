@@ -63,7 +63,8 @@ if ( ! class_exists( 'Smart_Manager_Settings' ) ) {
                             'view_trash_records'                        => 'no',
                             'show_manage_with_smart_manager_button'     => 'yes',
                             'show_smart_manager_menu_in_admin_bar'      => 'yes',
-                            'analytics_consent'                         => 'no'
+                            'analytics_consent'                         => 'no',
+                            'enable_ai_access'                          => 'no',
                         ),
                         'numeric' => array(
                             'per_page_record_limit' => 50,

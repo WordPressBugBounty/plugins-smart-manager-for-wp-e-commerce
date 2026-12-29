@@ -66,6 +66,10 @@ if ( ! class_exists( 'Smart_Manager_Uninstall' ) ) {
             delete_option( 'sa_sm_dashboard_load_count' );
             delete_option( 'sa_sm_feedback_responses' );
             // delete_option( 'sa_sm_feedback_done' );
+            // Selections of the AI abilities and their cleanup.
+            global $wpdb;
+            $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'sa_sm_ai_selection_' ) . '%' ) );
+            wp_clear_scheduled_hook( 'sa_sm_ai_delete_expired_selections' );
 	    }
 
     }
